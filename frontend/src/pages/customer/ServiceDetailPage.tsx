@@ -1,0 +1,112 @@
+import { ArrowLeft, Building2, Compass, MapPin } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { SafeImage } from "@/components/common/SafeImage";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingSpinner,
+} from "@/components/common/StateFeedback";
+import { ServiceDetailMeta } from "@/components/service/ServiceDetailMeta";
+import { ServiceOptionList } from "@/components/service/ServiceOptionList";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { ROUTES } from "@/constants/appConfig";
+import { useServiceDetail } from "@/hooks/useServiceDetail";
+import { formatServiceTypeLabel } from "@/utils/formatCurrency";
+
+export function ServiceDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { service, loading, error, notFound, retry } = useServiceDetail(id);
+
+  if (loading) {
+    return <LoadingSpinner label="Đang tải chi tiết dịch vụ..." />;
+  }
+
+  if (notFound) {
+    return (
+      <EmptyState
+        title="Không tìm thấy dịch vụ"
+        description="Dịch vụ này không tồn tại hoặc đã ngừng cung cấp trên hệ thống."
+        actionLabel="Quay lại danh sách dịch vụ"
+        onAction={() => navigate(ROUTES.SERVICES)}
+      />
+    );
+  }
+
+  if (error || !service) {
+    return (
+      <ErrorState
+        message={error || "Không thể tải thông tin dịch vụ."}
+        onRetry={retry}
+      />
+    );
+  }
+
+  const isHotel = service.type === "HOTEL";
+  const backRoute = isHotel ? ROUTES.HOTELS : ROUTES.TOURS;
+  const backLabel = isHotel
+    ? "Quay lại danh sách khách sạn"
+    : "Quay lại danh sách tour";
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <Button variant="ghost" size="sm" asChild>
+          <Link to={backRoute}>
+            <ArrowLeft className="h-4 w-4" />
+            <span>{backLabel}</span>
+          </Link>
+        </Button>
+      </div>
+
+      {/* Tiêu đề & Ảnh minh họa */}
+      <section className="surface-card overflow-hidden">
+        <div className="relative aspect-[16/9] max-h-[420px] w-full bg-muted">
+          <SafeImage
+            src={service.imageUrl}
+            alt={service.name}
+            className="h-full w-full object-cover"
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 p-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={isHotel ? "default" : "secondary"}>
+              {isHotel ? (
+                <Building2 className="h-3.5 w-3.5" />
+              ) : (
+                <Compass className="h-3.5 w-3.5" />
+              )}
+              <span>{formatServiceTypeLabel(service.type)}</span>
+            </Badge>
+            <Badge variant="outline">
+              <MapPin className="h-3.5 w-3.5 text-primary" />
+              <span>{service.area}</span>
+            </Badge>
+          </div>
+
+          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {service.name}
+          </h1>
+
+          {service.imageAttribution?.author && (
+            <p className="text-xs text-muted-foreground">
+              Ảnh minh họa: {service.imageAttribution.title || "Ảnh khu vực"} — Tác
+              giả: {service.imageAttribution.author}
+              {service.imageAttribution.license
+                ? ` (${service.imageAttribution.license})`
+                : ""}
+              .
+            </p>
+          )}
+        </div>
+      </section>
+
+      <ServiceDetailMeta service={service} />
+
+      <ServiceOptionList serviceType={service.type} options={service.options} />
+    </div>
+  );
+}
+

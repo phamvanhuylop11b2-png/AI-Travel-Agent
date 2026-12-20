@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Bảng 3.1: Tài khoản khách hàng và quản trị viên
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  fullName     String    @map("full_name") @db.VarChar(120)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @map("password_hash") @db.Text
+  role         String    @default("CUSTOMER") @db.VarChar(10) // CUSTOMER | ADMIN
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+/// Bảng 3.2: Danh mục tour và khách sạn (kèm nguồn minh chứng và giấy phép ảnh)
+model Service {
+  id                  String          @id @default(uuid()) @db.Uuid
+  code                String          @unique @db.VarChar(60)
+  type                String          @db.VarChar(10) // TOUR | HOTEL
+  name                String          @db.VarChar(160)
+  area                String          @db.VarChar(100)
+  address             String?         @db.VarChar(255)
+  addressNote         String?         @map("address_note") @db.Text
+  contactPhone        String?         @map("contact_phone") @db.VarChar(30)
+  contactEmail        String?         @map("contact_email") @db.VarChar(254)
+  latitude            Decimal?        @db.Decimal(9, 6)
+  longitude           Decimal?        @db.Decimal(9, 6)
+  coordinatesVerified Boolean         @default(false) @map("coordinates_verified")
+  description         String?         @db.Text
+  amenities           Json?
+  destinations        Json?
+  durationDays        Int?            @map("duration_days")
+  itinerary           Json?
+  conditions          String?         @db.Text
+  imageUrl            String?         @map("image_url") @db.Text
+  imageAttribution    Json?           @map("image_attribution")
+  sourceUrls          Json?           @map("source_urls")
+  isActive            Boolean         @default(true) @map("is_active")
+
+  options             ServiceOption[]
+
+  @@index([type, area, isActive])
+  @@map("services")
+}
+
+/// Bảng 3.3: Đơn vị đặt được (suất tour hoặc loại phòng)
+model ServiceOption {
+  id           String         @id @default(uuid()) @db.Uuid
+  code         String         @unique @db.VarChar(80)
+  serviceId    String         @map("service_id") @db.Uuid
+  name         String         @db.VarChar(120)
+  unitPriceVnd BigInt?        @map("unit_price_vnd") @db.BigInt // null nếu priceStatus = UNVERIFIED
+  priceStatus  String         @default("REFERENCE") @map("price_status") @db.VarChar(20) // VERIFIED | REFERENCE | UNVERIFIED
+  priceNote    String?        @map("price_note") @db.Text
+  sourceUrl    String?        @map("source_url") @db.Text
+  isActive     Boolean        @default(true) @map("is_active")
+
+  service      Service        @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  availability Availability[]
+  bookings     Booking[]
+
+  @@unique([serviceId, name])
+  @@map("service_options")
+}
+
+/// Bảng 3.4: Tồn chỗ của một phương án theo ngày (có cờ đánh dấu dữ liệu mô phỏng)
+model Availability {
+  optionId      String        @map("option_id") @db.Uuid
+  serviceDate   DateTime      @map("service_date") @db.Date
+  capacity      Int
+  reservedCount Int           @default(0) @map("reserved_count")
+  isSimulated   Boolean       @default(true) @map("is_simulated")
+  note          String?       @db.VarChar(160)
+
+  option        ServiceOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@id([optionId, serviceDate])
+  @@map("availability")
+}
+
+/// Bảng 3.5: Đơn đặt đã xác nhận (dùng chung cho luồng MANUAL và CHAT)
+model Booking {
+  id             String        @id @default(uuid()) @db.Uuid
+  optionId       String        @map("option_id") @db.Uuid
+  userId         String?       @map("user_id") @db.Uuid
+  source         String        @db.VarChar(10) // MANUAL | CHAT
+  startDate      DateTime      @map("start_date") @db.Date
+  endDate        DateTime?     @map("end_date") @db.Date
+  quantity       Int
+  contactName    String        @map("contact_name") @db.VarChar(120)
+  contactPhone   String        @map("contact_phone") @db.VarChar(20)
+  contactEmail   String?       @map("contact_email") @db.VarChar(254)
+  unitPriceVnd   BigInt        @map("unit_price_vnd") @db.BigInt
+  totalAmountVnd BigInt        @map("total_amount_vnd") @db.BigInt
+  status         String        @default("CONFIRMED") @db.VarChar(16)
+  requestKey     String        @unique @map("request_key") @db.Uuid
+  requestOwner   String        @map("request_owner") @db.Text
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  option         ServiceOption @relation(fields: [optionId], references: [id], onDelete: Restrict)
+  user           User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("bookings")
+}

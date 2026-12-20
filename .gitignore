@@ -1,0 +1,30 @@
+# Biến môi trường & khóa bí mật (tuyệt đối không đẩy lên GitHub)
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Thư viện & bản build
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+
+# Thư mục POC Tuần 1 (đã có repo Git riêng)
+test-llm/
+
+# Tài liệu báo cáo & file tạm Office
+*.docx
+*.xlsx
+*.pdf
+~$*
+
+# Logs & tệp hệ điều hành
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+

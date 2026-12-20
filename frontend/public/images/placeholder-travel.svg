@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#134e4a" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)" />
+  <circle cx="620" cy="120" r="52" fill="#99f6e4" fill-opacity="0.25" />
+  <path d="M0 365 L180 230 L340 330 L520 190 L800 355 L800 500 L0 500 Z" fill="#115e59" />
+  <path d="M0 405 L240 285 L430 380 L650 265 L800 390 L800 500 L0 500 Z" fill="#0d9488" fill-opacity="0.65" />
+  <text x="400" y="452" text-anchor="middle" fill="#ccfbf1" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">
+    Hình ảnh minh họa dịch vụ du lịch
+  </text>
+</svg>
+

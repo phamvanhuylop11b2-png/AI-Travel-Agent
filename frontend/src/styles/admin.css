@@ -1,0 +1,14 @@
+/* Kiểu dùng riêng cho giao diện quản trị dịch vụ và tồn chỗ (UI-07) */
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+

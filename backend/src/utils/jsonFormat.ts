@@ -1,0 +1,144 @@
+import type {
+  Availability,
+  Booking,
+  Prisma,
+  Service,
+  ServiceOption,
+} from "@prisma/client";
+import { formatIsoDate } from "./dateRange";
+
+export function toNumberOrNull(
+  value: bigint | Prisma.Decimal | null | undefined
+): number | null {
+  if (value === null || value === undefined) return null;
+  return Number(value);
+}
+
+export function getPriceUnit(serviceType: string): string {
+  return serviceType === "HOTEL" ? "VND_PER_ROOM_NIGHT" : "VND_PER_PERSON";
+}
+
+export function serializeOption(option: ServiceOption, serviceType: string) {
+  return {
+    id: option.id,
+    code: option.code,
+    serviceId: option.serviceId,
+    name: option.name,
+    unitPriceVnd: toNumberOrNull(option.unitPriceVnd),
+    priceUnit: getPriceUnit(serviceType),
+    priceStatus: option.priceStatus,
+    priceNote: option.priceNote,
+    sourceUrl: option.sourceUrl,
+    isActive: option.isActive,
+  };
+}
+
+export function serializeServiceSummary(
+  service: Service & { options: ServiceOption[] }
+) {
+  const verifiedPrices = service.options
+    .map((opt) => toNumberOrNull(opt.unitPriceVnd))
+    .filter((price): price is number => price !== null);
+
+  const fromPriceVnd =
+    verifiedPrices.length > 0 ? Math.min(...verifiedPrices) : null;
+
+  return {
+    id: service.id,
+    code: service.code,
+    type: service.type,
+    name: service.name,
+    area: service.area,
+    address: service.address,
+    imageUrl: service.imageUrl,
+    fromPriceVnd,
+    priceUnit: getPriceUnit(service.type),
+    hasUnverifiedPrice: service.options.some(
+      (opt) => opt.priceStatus === "UNVERIFIED"
+    ),
+    isActive: service.isActive,
+    optionCount: service.options.length,
+  };
+}
+
+export function serializeServiceDetail(
+  service: Service & { options: ServiceOption[] }
+) {
+  return {
+    id: service.id,
+    code: service.code,
+    type: service.type,
+    name: service.name,
+    area: service.area,
+    address: service.address,
+    addressNote: service.addressNote,
+    contactPhone: service.contactPhone,
+    contactEmail: service.contactEmail,
+    latitude: toNumberOrNull(service.latitude),
+    longitude: toNumberOrNull(service.longitude),
+    coordinatesVerified: service.coordinatesVerified,
+    description: service.description,
+    amenities: service.amenities,
+    destinations: service.destinations,
+    durationDays: service.durationDays,
+    itinerary: service.itinerary,
+    conditions: service.conditions,
+    imageUrl: service.imageUrl,
+    imageAttribution: service.imageAttribution,
+    sourceUrls: service.sourceUrls,
+    isActive: service.isActive,
+    options: service.options.map((opt) => serializeOption(opt, service.type)),
+  };
+}
+
+export function serializeAvailability(row: Availability) {
+  return {
+    optionId: row.optionId,
+    serviceDate: formatIsoDate(row.serviceDate),
+    capacity: row.capacity,
+    reservedCount: row.reservedCount,
+    remainingQuantity: row.capacity - row.reservedCount,
+    isSimulated: row.isSimulated,
+    note: row.note,
+  };
+}
+
+export function serializeBooking(
+  booking: Booking & {
+    option: ServiceOption & { service: Service };
+  }
+) {
+  return {
+    id: booking.id,
+    optionId: booking.optionId,
+    userId: booking.userId,
+    source: booking.source,
+    status: booking.status,
+    startDate: formatIsoDate(booking.startDate),
+    endDate: booking.endDate ? formatIsoDate(booking.endDate) : null,
+    quantity: booking.quantity,
+    unitPriceVnd: Number(booking.unitPriceVnd),
+    totalAmountVnd: Number(booking.totalAmountVnd),
+    contact: {
+      name: booking.contactName,
+      phone: booking.contactPhone,
+      email: booking.contactEmail,
+    },
+    service: {
+      id: booking.option.service.id,
+      code: booking.option.service.code,
+      type: booking.option.service.type,
+      name: booking.option.service.name,
+      area: booking.option.service.area,
+    },
+    option: {
+      id: booking.option.id,
+      code: booking.option.code,
+      name: booking.option.name,
+      priceStatus: booking.option.priceStatus,
+    },
+    requestKey: booking.requestKey,
+    createdAt: booking.createdAt.toISOString(),
+  };
+}
+

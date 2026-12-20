@@ -1,0 +1,3250 @@
+{
+  "metadata": {
+    "sourceFile": "Du_lich_Thai_Nguyen.xlsx",
+    "dateRange": "2026-12-21..2027-01-19",
+    "isSimulated": true,
+    "note": "Toàn bộ tồn chỗ phòng và tour là dữ liệu mô phỏng phục vụ kiểm thử (remaining = 0 nghĩa là hết chỗ)."
+  },
+  "records": [
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-21",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-22",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-23",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-24",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-25",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-26",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-27",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-28",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-29",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-30",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2026-12-31",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-01",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-02",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-03",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-04",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-05",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-06",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-07",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-08",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-09",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-10",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-11",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-12",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-13",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-14",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-15",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-16",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-17",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-18",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-twin",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dulichcongdoan-family",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-double",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "mayplazahotel-twin",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-superior",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 4,
+      "reservedCount": 1,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "nnkimthai-triple",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 5,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-twin",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 0,
+      "reservedCount": 5,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "dahuong-suite",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 1,
+      "reservedCount": 4,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-double",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 2,
+      "reservedCount": 3,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "habana-twin",
+      "serviceDate": "2027-01-19",
+      "capacity": 5,
+      "remaining": 3,
+      "reservedCount": 2,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Lịch phòng 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-21",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-21",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-22",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-22",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-23",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-23",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-24",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-24",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-25",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-25",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-26",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-26",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-27",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-27",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-28",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-28",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-29",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-29",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-30",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-30",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2026-12-31",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2026-12-31",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-01",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-01",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-02",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-02",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-03",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-03",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-04",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-04",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-05",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-05",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-06",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-06",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-07",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-07",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-08",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-08",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-09",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-09",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-10",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-10",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-11",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-11",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-12",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-12",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-13",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-13",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-14",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-14",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-15",
+      "capacity": 60,
+      "remaining": 0,
+      "reservedCount": 60,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-15",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-16",
+      "capacity": 60,
+      "remaining": 42,
+      "reservedCount": 18,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-16",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-17",
+      "capacity": 60,
+      "remaining": 52,
+      "reservedCount": 8,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-17",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-18",
+      "capacity": 60,
+      "remaining": 35,
+      "reservedCount": 25,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-18",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "hvg-standard",
+      "serviceDate": "2027-01-19",
+      "capacity": 60,
+      "remaining": 60,
+      "reservedCount": 0,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    },
+    {
+      "optionCode": "atk-standard",
+      "serviceDate": "2027-01-19",
+      "capacity": 60,
+      "remaining": 1,
+      "reservedCount": 59,
+      "isSimulated": true,
+      "note": "Mô phỏng kiểm thử (Sheet Chỗ tour 21/12/2026 - 19/01/2027)"
+    }
+  ]
+}
