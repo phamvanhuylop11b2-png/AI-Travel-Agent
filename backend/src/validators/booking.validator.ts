@@ -2,7 +2,15 @@ import { z } from "zod";
 
 const isoDateString = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Ngày phải có định dạng YYYY-MM-DD.");
+  .regex(
+    /^\d{4}-\d{2}-\d{2}$/,
+    "Ngày phải có định dạng YYYY-MM-DD (VD: 2027-01-15)."
+  );
+
+const nonNegativeVnd = z
+  .number({ message: "Giá dự kiến phải là số nguyên không âm." })
+  .int("Giá dự kiến phải là số nguyên.")
+  .min(0, "Giá dự kiến không được âm.");
 
 export const availabilityCheckSchema = z.object({
   optionId: z.string().uuid("Mã phương án (optionId) phải là UUID hợp lệ."),
@@ -22,6 +30,8 @@ export const createBookingSchema = z.object({
     .number()
     .int("Số lượng phải là số nguyên.")
     .min(1, "Số lượng đặt phải lớn hơn hoặc bằng 1."),
+  expectedTotalVnd: nonNegativeVnd.optional(),
+  expectedTotal: nonNegativeVnd.optional(),
   source: z
     .enum(["MANUAL", "CHAT"], {
       message: "Nguồn đặt (source) chỉ chấp nhận MANUAL hoặc CHAT.",
@@ -58,4 +68,3 @@ export const adminBookingListQuerySchema = z.object({
 export type AvailabilityCheckInput = z.infer<typeof availabilityCheckSchema>;
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 export type AdminBookingListQuery = z.infer<typeof adminBookingListQuerySchema>;
-

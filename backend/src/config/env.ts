@@ -18,6 +18,9 @@ const envSchema = z.object({
   GEMINI_API_KEY: z.string().optional().default(""),
   GEMINI_MODEL: z.string().default("gemini-3.1-flash-lite"),
   SEARCH_API_KEY: z.string().optional().default(""),
+  MAX_ADVANCE_BOOKING_DAYS: z.coerce.number().int().min(30).max(730).default(180),
+  IDEMPOTENCY_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(24),
+  BOOKING_TX_MAX_RETRIES: z.coerce.number().int().min(1).max(10).default(3),
 });
 
 const parsed = envSchema.safeParse(process.env);

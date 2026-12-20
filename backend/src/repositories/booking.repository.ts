@@ -23,6 +23,16 @@ export async function findBookingByRequestKey(requestKey: string) {
   });
 }
 
+export async function findBookingByRequestKeyTx(
+  tx: Prisma.TransactionClient,
+  requestKey: string
+) {
+  return tx.booking.findUnique({
+    where: { requestKey },
+    include: bookingInclude,
+  });
+}
+
 export async function createBookingTx(
   tx: Prisma.TransactionClient,
   data: Prisma.BookingUncheckedCreateInput

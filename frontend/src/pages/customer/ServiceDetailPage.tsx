@@ -1,5 +1,8 @@
 import { ArrowLeft, Building2, Compass, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { HotelBookingForm } from "@/components/booking/HotelBookingForm";
+import { TourBookingForm } from "@/components/booking/TourBookingForm";
 import { SafeImage } from "@/components/common/SafeImage";
 import {
   EmptyState,
@@ -18,6 +21,20 @@ export function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { service, loading, error, notFound, retry } = useServiceDetail(id);
+  const [selectedOptionId, setSelectedOptionId] = useState<string>("");
+  const [tourBookingOpen, setTourBookingOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTourBookingOpen(false);
+    if (!service || service.options.length === 0) {
+      setSelectedOptionId("");
+      return;
+    }
+    const defaultOption =
+      service.options.find((opt) => opt.unitPriceVnd !== null) ??
+      service.options[0];
+    setSelectedOptionId(defaultOption.id);
+  }, [service]);
 
   if (loading) {
     return <LoadingSpinner label="Đang tải chi tiết dịch vụ..." />;
@@ -49,6 +66,16 @@ export function ServiceDetailPage() {
     ? "Quay lại danh sách khách sạn"
     : "Quay lại danh sách tour";
 
+  const openTourBooking = (optionId?: string) => {
+    if (optionId) setSelectedOptionId(optionId);
+    setTourBookingOpen(true);
+    window.setTimeout(() => {
+      document
+        .getElementById("tour-booking-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -60,7 +87,6 @@ export function ServiceDetailPage() {
         </Button>
       </div>
 
-      {/* Tiêu đề & Ảnh minh họa */}
       <section className="surface-card overflow-hidden">
         <div className="relative aspect-[16/9] max-h-[420px] w-full bg-muted">
           <SafeImage
@@ -71,19 +97,28 @@ export function ServiceDetailPage() {
         </div>
 
         <div className="flex flex-col gap-3 p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={isHotel ? "default" : "secondary"}>
-              {isHotel ? (
-                <Building2 className="h-3.5 w-3.5" />
-              ) : (
-                <Compass className="h-3.5 w-3.5" />
-              )}
-              <span>{formatServiceTypeLabel(service.type)}</span>
-            </Badge>
-            <Badge variant="outline">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
-              <span>{service.area}</span>
-            </Badge>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant={isHotel ? "default" : "secondary"}>
+                {isHotel ? (
+                  <Building2 className="h-3.5 w-3.5" />
+                ) : (
+                  <Compass className="h-3.5 w-3.5" />
+                )}
+                <span>{formatServiceTypeLabel(service.type)}</span>
+              </Badge>
+              <Badge variant="outline">
+                <MapPin className="h-3.5 w-3.5 text-primary" />
+                <span>{service.area}</span>
+              </Badge>
+            </div>
+
+            {!isHotel && service.options.length > 0 && (
+              <Button type="button" onClick={() => openTourBooking()}>
+                <Compass className="h-4 w-4" />
+                <span>Đặt tour</span>
+              </Button>
+            )}
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -105,8 +140,41 @@ export function ServiceDetailPage() {
 
       <ServiceDetailMeta service={service} />
 
-      <ServiceOptionList serviceType={service.type} options={service.options} />
+      <ServiceOptionList
+        serviceType={service.type}
+        options={service.options}
+        selectedOptionId={selectedOptionId}
+        onSelectOption={(optId) => {
+          if (isHotel) {
+            setSelectedOptionId(optId);
+            document
+              .getElementById("hotel-booking-section")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            openTourBooking(optId);
+          }
+        }}
+      />
+
+      {isHotel && (
+        <HotelBookingForm
+          hotelName={service.name}
+          options={service.options}
+          selectedOptionId={selectedOptionId}
+          onSelectOptionId={setSelectedOptionId}
+        />
+      )}
+
+      {!isHotel && tourBookingOpen && (
+        <TourBookingForm
+          tourName={service.name}
+          durationDays={service.durationDays}
+          conditions={service.conditions}
+          options={service.options}
+          selectedOptionId={selectedOptionId}
+          onSelectOptionId={setSelectedOptionId}
+        />
+      )}
     </div>
   );
 }
-

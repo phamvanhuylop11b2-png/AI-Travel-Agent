@@ -22,6 +22,13 @@ export interface ItineraryStep {
   activity: string;
 }
 
+export interface TourScheduleDate {
+  date: string;
+  capacity: number;
+  remainingQuantity: number;
+  isSimulated: boolean;
+}
+
 export interface ServiceOption {
   id: string;
   code: string;
@@ -33,6 +40,7 @@ export interface ServiceOption {
   priceNote: string | null;
   sourceUrl: string | null;
   isActive: boolean;
+  scheduleDates?: TourScheduleDate[];
 }
 
 export interface ServiceSummary {

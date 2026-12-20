@@ -123,7 +123,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Mã lỗi INVALID_INPUT', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                  "pm.test('Mã lỗi INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
                 ]
               }
             }
@@ -216,7 +216,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Mã lỗi INVALID_INPUT', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                  "pm.test('Mã lỗi INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
                 ]
               }
             }
@@ -510,7 +510,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Mã lỗi INVALID_INPUT', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                  "pm.test('Mã lỗi INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
                 ]
               }
             }
@@ -704,6 +704,728 @@
             "method": "GET",
             "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/v1/admin/bookings?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.1 Đặt phòng khách sạn (Nhiều đêm & Kiểm tra phòng)",
+      "item": [
+        {
+          "name": "PUT /api/v1/admin/options/:id/availability/2027-01-16 - Mở 3 phòng đêm 1 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 3,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdOptionId}}/availability/2027-01-16"
+          }
+        },
+        {
+          "name": "PUT /api/v1/admin/options/:id/availability/2027-01-17 - Mở 3 phòng đêm 2 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 3,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdOptionId}}/availability/2027-01-17"
+          }
+        },
+        {
+          "name": "POST /api/v1/availability/check - Còn phòng 2 đêm x 2 phòng (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Còn phòng và tổng tiền 2 đêm x 2 phòng x 550.000 = 2.200.000', () => {",
+                  "  pm.expect(d.available).to.eql(true);",
+                  "  pm.expect(d.nights).to.eql(2);",
+                  "  pm.expect(d.remainingQuantity).to.eql(3);",
+                  "  pm.expect(d.totalAmountVnd).to.eql(2200000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-16\",\n  \"endDate\": \"2027-01-18\",\n  \"quantity\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/availability/check"
+          }
+        },
+        {
+          "name": "POST /api/v1/availability/check - Không đủ phòng khi đặt 5 phòng (200 available=false)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Báo hết/không đủ phòng', () => {",
+                  "  pm.expect(d.available).to.eql(false);",
+                  "  pm.expect(d.reason).to.eql('INSUFFICIENT_AVAILABILITY');",
+                  "  pm.expect(d.remainingQuantity).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-16\",\n  \"endDate\": \"2027-01-18\",\n  \"quantity\": 5\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/availability/check"
+          }
+        },
+        {
+          "name": "POST /api/v1/bookings - Đặt phòng nhiều đêm thành công MANUAL (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Đúng 2 đêm, nguồn MANUAL, tổng tiền 2.200.000', () => {",
+                  "  pm.expect(d.nights).to.eql(2);",
+                  "  pm.expect(d.quantity).to.eql(2);",
+                  "  pm.expect(d.source).to.eql('MANUAL');",
+                  "  pm.expect(d.totalAmountVnd).to.eql(2200000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-16\",\n  \"endDate\": \"2027-01-18\",\n  \"quantity\": 2,\n  \"source\": \"MANUAL\",\n  \"contact\": {\n    \"name\": \"Khách Nhiều Đêm\",\n    \"phone\": \"0933444555\",\n    \"email\": \"nhieudem@example.com\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.2 Đặt tour (Kiểm tra chỗ & Đặt nhiều người)",
+      "item": [
+        {
+          "name": "POST /api/v1/admin/services - Tạo tour kiểm thử 6.2 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('createdTourId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"TOUR\",\n  \"name\": \"Tour Kiểm Thử Postman 6.2\",\n  \"area\": \"Hồ Núi Cốc\",\n  \"durationDays\": 1,\n  \"description\": \"Tour tạo bởi Postman để kiểm thử kiểm tra chỗ và đặt tour nhiều người.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/services"
+          }
+        },
+        {
+          "name": "POST /api/v1/admin/services/:id/options - Tạo suất tour 580.000 đ/người (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('createdTourOptionId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Suất khách tiêu chuẩn (1 ngày)\",\n  \"unitPriceVnd\": 580000,\n  \"priceStatus\": \"REFERENCE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/services/{{createdTourId}}/options"
+          }
+        },
+        {
+          "name": "PUT /api/v1/admin/options/:id/availability/2027-01-18 - Mở 5 chỗ tour (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 5,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdTourOptionId}}/availability/2027-01-18"
+          }
+        },
+        {
+          "name": "POST /api/v1/availability/check - Kiểm tra tour còn chỗ 3 người (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Còn chỗ và tổng 3 người x 580.000 = 1.740.000', () => {",
+                  "  pm.expect(d.available).to.eql(true);",
+                  "  pm.expect(d.remainingQuantity).to.eql(5);",
+                  "  pm.expect(d.nights).to.eql(null);",
+                  "  pm.expect(d.totalAmountVnd).to.eql(1740000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdTourOptionId}}\",\n  \"startDate\": \"2027-01-18\",\n  \"quantity\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/availability/check"
+          }
+        },
+        {
+          "name": "POST /api/v1/availability/check - Kiểm tra tour không đủ chỗ 10 người (200 available=false)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Báo không đủ chỗ', () => {",
+                  "  pm.expect(d.available).to.eql(false);",
+                  "  pm.expect(d.reason).to.eql('INSUFFICIENT_AVAILABILITY');",
+                  "  pm.expect(d.remainingQuantity).to.eql(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdTourOptionId}}\",\n  \"startDate\": \"2027-01-18\",\n  \"quantity\": 10\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/availability/check"
+          }
+        },
+        {
+          "name": "POST /api/v1/bookings - Đặt tour nhiều người thành công MANUAL (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Đúng 3 người, nguồn MANUAL, tổng tiền 1.740.000', () => {",
+                  "  pm.expect(d.service.type).to.eql('TOUR');",
+                  "  pm.expect(d.quantity).to.eql(3);",
+                  "  pm.expect(d.endDate).to.eql(null);",
+                  "  pm.expect(d.nights).to.eql(null);",
+                  "  pm.expect(d.source).to.eql('MANUAL');",
+                  "  pm.expect(d.totalAmountVnd).to.eql(1740000);",
+                  "});",
+                  "pm.environment.set('tourBookingId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdTourOptionId}}\",\n  \"startDate\": \"2027-01-18\",\n  \"quantity\": 3,\n  \"source\": \"MANUAL\",\n  \"contact\": {\n    \"name\": \"Khách Đặt Tour\",\n    \"phone\": \"0944555666\",\n    \"email\": \"dattour@example.com\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "GET /api/v1/bookings/:id - Xem chi tiết đơn tour vừa tạo (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Đúng mã đơn tour và tổng tiền 1.740.000', () => {",
+                  "  pm.expect(d.id).to.eql(pm.environment.get('tourBookingId'));",
+                  "  pm.expect(d.totalAmountVnd).to.eql(1740000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/bookings/{{tourBookingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.3 Xử lý ngoại lệ (6 ca - Phòng & Tour)",
+      "item": [
+        {
+          "name": "Setup 6.3a - Mở 3 phòng đêm 2027-01-19 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 3,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdOptionId}}/availability/2027-01-19"
+          }
+        },
+        {
+          "name": "Setup 6.3b - Mở 1 phòng cuối đêm 2027-01-20 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 1,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdOptionId}}/availability/2027-01-20"
+          }
+        },
+        {
+          "name": "Setup 6.3c - Mở 1 chỗ cuối tour ngày 2027-01-19 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"capacity\": 1,\n  \"isSimulated\": true\n}" },
+            "url": "{{baseUrl}}/api/v1/admin/options/{{createdTourOptionId}}/availability/2027-01-19"
+          }
+        },
+        {
+          "name": "Ca 1 - Hết phòng (đêm 2 chỉ còn 1, đặt 2 phòng -> 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const err = pm.response.json().error;",
+                  "pm.test('INSUFFICIENT_AVAILABILITY kèm remainingQuantity = 1', () => {",
+                  "  pm.expect(err.code).to.eql('INSUFFICIENT_AVAILABILITY');",
+                  "  pm.expect(err.details.remainingQuantity).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 2,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Hết Phòng\", \"phone\": \"0955111222\", \"email\": \"c1@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 2 - Hết chỗ tour (còn 1 chỗ, đặt 2 người -> 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const err = pm.response.json().error;",
+                  "pm.test('INSUFFICIENT_AVAILABILITY kèm remainingQuantity = 1', () => {",
+                  "  pm.expect(err.code).to.eql('INSUFFICIENT_AVAILABILITY');",
+                  "  pm.expect(err.details.remainingQuantity).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdTourOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"quantity\": 2,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Hết Chỗ\", \"phone\": \"0955111333\", \"email\": \"c2@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 3a - Ngày quá khứ (400 INVALID_DATE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mã INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-01-02\",\n  \"quantity\": 1,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Quá Khứ\", \"phone\": \"0955111444\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 3b - Ngày trả phòng không sau nhận phòng (400 INVALID_DATE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mã INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-19\",\n  \"quantity\": 1,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Trả Trước Nhận\", \"phone\": \"0955111444\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 3c - Ngày vượt giới hạn đặt trước > 180 ngày (400 INVALID_DATE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mã INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-10-01\",\n  \"endDate\": \"2027-10-02\",\n  \"quantity\": 1,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Quá Xa\", \"phone\": \"0955111444\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 3d - Ngày khởi hành tour không thuộc lịch (400 INVALID_DATE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mã INVALID_DATE', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_DATE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdTourOptionId}}\",\n  \"startDate\": \"2027-02-20\",\n  \"quantity\": 1,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Ngoài Lịch\", \"phone\": \"0955111444\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 4a - Giá thay đổi khi xác nhận (409 PRICE_CHANGED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409 PRICE_CHANGED', () => pm.response.to.have.status(409));",
+                  "const err = pm.response.json().error;",
+                  "pm.test('Trả mã PRICE_CHANGED kèm giá mới 1.100.000', () => {",
+                  "  pm.expect(err.code).to.eql('PRICE_CHANGED');",
+                  "  pm.expect(err.details.expectedTotalVnd).to.eql(900000);",
+                  "  pm.expect(err.details.currentTotalAmountVnd).to.eql(1100000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"expectedTotalVnd\": 900000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Giá Đổi\", \"phone\": \"0955111555\", \"email\": \"c4@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 4b & 5 - Xác nhận với giá mới 1.100.000 (201, lưu idemKey63)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('idemKey63', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Đúng tổng tiền mới 1.100.000', () => pm.expect(d.totalAmountVnd).to.eql(1100000));",
+                  "pm.environment.set('bookingId63', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"expectedTotalVnd\": 1100000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Giá Đổi\", \"phone\": \"0955111555\", \"email\": \"c4@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 5a - Gửi lại cùng Idempotency-Key & cùng nội dung (200 Replay)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 Replay', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Trả lại đúng đơn cũ không tạo đơn thứ 2', () => {",
+                  "  pm.expect(json.data.id).to.eql(pm.environment.get('bookingId63'));",
+                  "  pm.expect(json.meta.idempotentReplay).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"expectedTotalVnd\": 1100000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Giá Đổi\", \"phone\": \"0955111555\", \"email\": \"c4@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 5b - Gửi lại cùng Idempotency-Key nhưng khác nội dung (409 IDEMPOTENCY_KEY_REUSED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Mã IDEMPOTENCY_KEY_REUSED', () => pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_KEY_REUSED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 2,\n  \"expectedTotalVnd\": 2200000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Đổi Nội Dung\", \"phone\": \"0955111555\", \"email\": \"c4@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Ca 6 - Khách thứ 2 tranh phòng cuối cùng đã bị lấy (409 INSUFFICIENT_AVAILABILITY)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409 Hết phòng cuối', () => pm.response.to.have.status(409));",
+                  "const err = pm.response.json().error;",
+                  "pm.test('Mã INSUFFICIENT_AVAILABILITY và còn 0 phòng', () => {",
+                  "  pm.expect(err.code).to.eql('INSUFFICIENT_AVAILABILITY');",
+                  "  pm.expect(err.details.remainingQuantity).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"expectedTotalVnd\": 1100000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Đến Sau\", \"phone\": \"0955999888\", \"email\": \"race@example.com\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
           }
         }
       ]

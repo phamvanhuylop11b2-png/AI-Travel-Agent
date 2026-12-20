@@ -41,4 +41,5 @@ npm run build
 - `/hotels` — Danh sách khách sạn (tìm kiếm, lọc khu vực/giá, phân trang)
 - `/tours` — Danh sách tour du lịch (tìm kiếm, lọc khu vực/giá, phân trang)
 - `/services` — Kết quả tìm kiếm tổng hợp (hỗ trợ lọc theo loại, khu vực, khoảng giá)
-- `/services/:id` — Chi tiết khách sạn / tour kèm danh sách phương án đặt (options)
+- `/services/:id` — Chi tiết khách sạn / tour kèm danh sách phương án đặt (options), đặt phòng khách sạn (6.1) và đặt tour (6.2)
+- `/bookings/:id` — Trang xác nhận & hiển thị mã đơn đặt phòng / đặt tour thành công (lấy từ Backend API)

@@ -1,6 +1,5 @@
-import crypto from "node:crypto";
 import { Prisma } from "@prisma/client";
-import { z } from "zod";
+import { env } from "../config/env";
 import { prisma } from "../config/prisma";
 import {
   incrementReservedCountTx,
@@ -12,56 +11,34 @@ import {
   findAdminBookings,
   findBookingById,
   findBookingByRequestKey,
+  findBookingByRequestKeyTx,
 } from "../repositories/booking.repository";
 import { AppError } from "../utils/appError";
-import { formatIsoDate, parseCalendarDate } from "../utils/dateRange";
+import {
+  formatDateVnIso,
+  formatIsoDate,
+  parseCalendarDate,
+} from "../utils/dateRange";
 import { serializeBooking } from "../utils/jsonFormat";
+import { runWithDeadlockRetry } from "../utils/txRetry";
 import type {
   AdminBookingListQuery,
   CreateBookingInput,
 } from "../validators/booking.validator";
 import { resolveServiceDates } from "./availability.service";
-
-const uuidSchema = z.string().uuid();
+import {
+  resolveExistingIdempotentBooking,
+  resolveExpectedTotalVnd,
+  resolveRequestKey,
+} from "./bookingIdempotency";
 
 export interface BookingRequestContext {
   userId?: string;
   idempotencyKeyHeader?: string;
 }
 
-function matchesIdempotentBooking(
-  existing: NonNullable<Awaited<ReturnType<typeof findBookingByRequestKey>>>,
-  input: CreateBookingInput,
-  requestOwner: string
-): boolean {
-  const existingEnd = existing.endDate ? formatIsoDate(existing.endDate) : null;
-  const inputEnd = input.endDate ?? null;
-
-  return (
-    existing.optionId === input.optionId &&
-    formatIsoDate(existing.startDate) === input.startDate &&
-    existingEnd === inputEnd &&
-    existing.quantity === input.quantity &&
-    existing.source === input.source &&
-    existing.contactPhone === input.contact.phone &&
-    existing.requestOwner === requestOwner
-  );
-}
-
-function resolveRequestKey(headerValue?: string): string {
-  if (headerValue === undefined) {
-    return crypto.randomUUID();
-  }
-  const trimmed = headerValue.trim();
-  if (!uuidSchema.safeParse(trimmed).success) {
-    throw new AppError(
-      400,
-      "INVALID_INPUT",
-      "Header Idempotency-Key phải là chuỗi UUID hợp lệ.",
-      [{ field: "Idempotency-Key", message: "Phải đúng định dạng UUID." }]
-    );
-  }
-  return trimmed;
+function formatVndText(amount: number): string {
+  return `${new Intl.NumberFormat("vi-VN").format(amount)} ₫`;
 }
 
 export async function createBooking(
@@ -73,125 +50,205 @@ export async function createBooking(
     ? `user:${context.userId}`
     : `guest:${input.contact.phone}`;
 
-  // Kiểm tra Idempotency-Key trước khi tạo giao dịch ghi
   const existingBeforeTx = await findBookingByRequestKey(requestKey);
   if (existingBeforeTx) {
-    if (matchesIdempotentBooking(existingBeforeTx, input, requestOwner)) {
-      return {
-        booking: serializeBooking(existingBeforeTx),
-        replayed: true,
-      };
-    }
-    throw new AppError(
-      409,
-      "IDEMPOTENCY_CONFLICT",
-      "Idempotency-Key đã được dùng cho một yêu cầu đặt dịch vụ khác."
+    return resolveExistingIdempotentBooking(
+      existingBeforeTx,
+      input,
+      requestOwner
     );
   }
 
   try {
-    const created = await prisma.$transaction(
-      async (tx) => {
-        const lockedOption = await lockOptionWithServiceTx(tx, input.optionId);
-        if (
-          !lockedOption ||
-          !lockedOption.option_is_active ||
-          !lockedOption.service_is_active
-        ) {
-          throw new AppError(
-            404,
-            "OPTION_NOT_FOUND",
-            "Không tìm thấy phương án đặt hoặc dịch vụ đã ngừng cung cấp."
-          );
-        }
-
-        if (
-          lockedOption.unit_price_vnd === null ||
-          lockedOption.price_status === "UNVERIFIED"
-        ) {
-          throw new AppError(
-            409,
-            "PRICE_UNVERIFIED",
-            "Hạng phòng này chưa có giá xác minh, không thể tạo đơn tự động."
-          );
-        }
-
-        const { dates, nights, endDateObj } = resolveServiceDates(
-          lockedOption.service_type,
-          input.startDate,
-          input.endDate
-        );
-
-        // Khóa các dòng tồn chỗ theo thứ tự ngày (SELECT ... FOR UPDATE) để chống race condition
-        const lockedAvailability = await lockAvailabilityRowsTx(
-          tx,
-          lockedOption.option_id,
-          dates
-        );
-
-        if (lockedAvailability.length < dates.length) {
-          throw new AppError(
-            409,
-            "SCHEDULE_NOT_OPEN",
-            "Ngày bạn chọn chưa mở lịch đặt hoặc thiếu tồn chỗ."
-          );
-        }
-
-        for (const row of lockedAvailability) {
-          const remaining = row.capacity - row.reserved_count;
-          if (remaining < input.quantity) {
-            throw new AppError(
-              409,
-              "INSUFFICIENT_AVAILABILITY",
-              `Không đủ chỗ trống vào ngày ${formatIsoDate(row.service_date)} (còn ${remaining}, yêu cầu ${input.quantity}).`
+    return await runWithDeadlockRetry(
+      () =>
+        prisma.$transaction(
+          async (tx) => {
+            const lockedOption = await lockOptionWithServiceTx(
+              tx,
+              input.optionId
             );
-          }
-        }
+            if (
+              !lockedOption ||
+              !lockedOption.option_is_active ||
+              !lockedOption.service_is_active
+            ) {
+              throw new AppError(
+                404,
+                "OPTION_NOT_FOUND",
+                "Không tìm thấy phương án đặt hoặc dịch vụ đã ngừng cung cấp."
+              );
+            }
 
-        // Cập nhật nguyên tử có điều kiện chống đặt vượt sức chứa
-        const updatedRows = await incrementReservedCountTx(
-          tx,
-          lockedOption.option_id,
-          dates,
-          input.quantity
-        );
-        if (updatedRows !== dates.length) {
-          throw new AppError(
-            409,
-            "INSUFFICIENT_AVAILABILITY",
-            "Số chỗ trống vừa thay đổi, không đủ để hoàn tất đơn đặt."
-          );
-        }
+            // Kiểm tra lại Idempotency-Key sau khi giành được khóa để chống 2 request trùng key chạy song song tranh chỗ cuối
+            const existingInsideTx = await findBookingByRequestKeyTx(
+              tx,
+              requestKey
+            );
+            if (existingInsideTx) {
+              return resolveExistingIdempotentBooking(
+                existingInsideTx,
+                input,
+                requestOwner
+              );
+            }
 
-        // Tính tổng tiền hoàn toàn ở server từ đơn giá trong CSDL
-        const unitPriceVnd = lockedOption.unit_price_vnd;
-        const totalAmountVnd =
-          unitPriceVnd * BigInt(input.quantity) * BigInt(nights ?? 1);
+            if (
+              lockedOption.unit_price_vnd === null ||
+              lockedOption.price_status === "UNVERIFIED"
+            ) {
+              throw new AppError(
+                409,
+                "PRICE_UNVERIFIED",
+                "Hạng phòng này chưa có giá xác minh, không thể tạo đơn tự động."
+              );
+            }
 
-        return createBookingTx(tx, {
-          optionId: lockedOption.option_id,
-          userId: context.userId ?? null,
-          source: input.source,
-          startDate: parseCalendarDate(input.startDate, "startDate"),
-          endDate: endDateObj,
-          quantity: input.quantity,
-          contactName: input.contact.name,
-          contactPhone: input.contact.phone,
-          contactEmail: input.contact.email ?? null,
-          unitPriceVnd,
-          totalAmountVnd,
-          status: "CONFIRMED",
-          requestKey,
-          requestOwner,
-        });
-      },
-      { maxWait: 5000, timeout: 10000 }
+            const isTour = lockedOption.service_type === "TOUR";
+            const { dates, nights, endDateObj } = resolveServiceDates(
+              lockedOption.service_type,
+              input.startDate,
+              input.endDate
+            );
+
+            // Khóa các dòng tồn chỗ theo thứ tự ngày cố định (ORDER BY service_date ASC FOR UPDATE) để tránh deadlock
+            const lockedAvailability = await lockAvailabilityRowsTx(
+              tx,
+              lockedOption.option_id,
+              dates
+            );
+
+            if (lockedAvailability.length < dates.length) {
+              if (isTour) {
+                throw new AppError(
+                  400,
+                  "INVALID_DATE",
+                  `Ngày khởi hành ${formatDateVnIso(input.startDate)} không nằm trong lịch khởi hành của tour.`,
+                  [
+                    {
+                      field: "startDate",
+                      message: "Ngày không thuộc lịch khởi hành đang mở.",
+                    },
+                  ],
+                  { reason: "NOT_IN_TOUR_SCHEDULE", date: input.startDate }
+                );
+              }
+              const openedSet = new Set(
+                lockedAvailability.map((row) => formatIsoDate(row.service_date))
+              );
+              const missingDates = dates.filter((d) => !openedSet.has(d));
+              throw new AppError(
+                409,
+                "SCHEDULE_NOT_OPEN",
+                `Chưa mở lịch phòng cho đêm ${formatDateVnIso(missingDates[0])}.`,
+                undefined,
+                { serviceType: "HOTEL", missingDates }
+              );
+            }
+
+            // Kiểm tra đủ số lượng trên TỪNG ngày/đêm; chỉ cần 1 đêm thiếu là từ chối toàn bộ đơn
+            const minRemaining = Math.min(
+              ...lockedAvailability.map((row) => row.capacity - row.reserved_count)
+            );
+            const firstShortRow = lockedAvailability.find(
+              (row) => row.capacity - row.reserved_count < input.quantity
+            );
+            if (firstShortRow) {
+              const failedDate = formatIsoDate(firstShortRow.service_date);
+              const rowRemaining =
+                firstShortRow.capacity - firstShortRow.reserved_count;
+              throw new AppError(
+                409,
+                "INSUFFICIENT_AVAILABILITY",
+                isTour
+                  ? `Không đủ chỗ tour cho ngày ${formatDateVnIso(failedDate)} (chỉ còn ${rowRemaining} chỗ, bạn chọn ${input.quantity} người).`
+                  : `Không đủ phòng trống vào đêm ${formatDateVnIso(failedDate)} (chỉ còn ${rowRemaining} phòng, bạn chọn ${input.quantity} phòng).`,
+                undefined,
+                {
+                  serviceType: lockedOption.service_type,
+                  remainingQuantity: Math.max(0, minRemaining),
+                  requestedQuantity: input.quantity,
+                  failedDate,
+                }
+              );
+            }
+
+            // Tính lại tổng tiền ở server và kiểm tra thay đổi giá so với số khách đã xem
+            const unitPriceVnd = lockedOption.unit_price_vnd;
+            const totalAmountVnd =
+              unitPriceVnd * BigInt(input.quantity) * BigInt(nights ?? 1);
+            const expectedTotal = resolveExpectedTotalVnd(input);
+
+            if (
+              expectedTotal !== undefined &&
+              BigInt(expectedTotal) !== totalAmountVnd
+            ) {
+              const currentTotal = Number(totalAmountVnd);
+              const currentUnit = Number(unitPriceVnd);
+              throw new AppError(
+                409,
+                "PRICE_CHANGED",
+                `Giá dịch vụ đã thay đổi từ ${formatVndText(expectedTotal)} thành ${formatVndText(currentTotal)}. Vui lòng kiểm tra và xác nhận lại với giá mới.`,
+                undefined,
+                {
+                  expectedTotalVnd: expectedTotal,
+                  currentUnitPriceVnd: currentUnit,
+                  currentTotalAmountVnd: currentTotal,
+                  nights,
+                  quantity: input.quantity,
+                }
+              );
+            }
+
+            // Cập nhật nguyên tử có điều kiện để tuyệt đối không bao giờ vượt sức chứa
+            const updatedRows = await incrementReservedCountTx(
+              tx,
+              lockedOption.option_id,
+              dates,
+              input.quantity
+            );
+            if (updatedRows !== dates.length) {
+              throw new AppError(
+                409,
+                "INSUFFICIENT_AVAILABILITY",
+                isTour
+                  ? "Số chỗ tour vừa thay đổi và không còn đủ để hoàn tất đơn."
+                  : "Số phòng trống vừa thay đổi và không còn đủ để hoàn tất đơn.",
+                undefined,
+                {
+                  serviceType: lockedOption.service_type,
+                  remainingQuantity: 0,
+                  requestedQuantity: input.quantity,
+                }
+              );
+            }
+
+            const created = await createBookingTx(tx, {
+              optionId: lockedOption.option_id,
+              userId: context.userId ?? null,
+              source: input.source,
+              startDate: parseCalendarDate(input.startDate, "startDate"),
+              endDate: endDateObj,
+              quantity: input.quantity,
+              contactName: input.contact.name,
+              contactPhone: input.contact.phone,
+              contactEmail: input.contact.email ?? null,
+              unitPriceVnd,
+              totalAmountVnd,
+              status: "CONFIRMED",
+              requestKey,
+              requestOwner,
+            });
+
+            return {
+              booking: serializeBooking(created),
+              replayed: false,
+            };
+          },
+          { maxWait: 15000, timeout: 15000 }
+        ),
+      env.BOOKING_TX_MAX_RETRIES
     );
-
-    return {
-      booking: serializeBooking(created),
-      replayed: false,
-    };
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -199,16 +256,10 @@ export async function createBooking(
     ) {
       const committed = await findBookingByRequestKey(requestKey);
       if (committed) {
-        if (matchesIdempotentBooking(committed, input, requestOwner)) {
-          return {
-            booking: serializeBooking(committed),
-            replayed: true,
-          };
-        }
-        throw new AppError(
-          409,
-          "IDEMPOTENCY_CONFLICT",
-          "Idempotency-Key đã được dùng cho một yêu cầu đặt dịch vụ khác."
+        return resolveExistingIdempotentBooking(
+          committed,
+          input,
+          requestOwner
         );
       }
     }

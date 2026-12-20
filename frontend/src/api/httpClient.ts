@@ -12,6 +12,7 @@ interface BackendErrorEnvelope {
     code?: string;
     message?: string;
     fields?: ApiErrorField[];
+    details?: Record<string, unknown>;
   };
 }
 
@@ -19,6 +20,7 @@ export class ApiClientError extends Error {
   public readonly statusCode: number;
   public readonly code: string;
   public readonly fields?: ApiErrorField[];
+  public readonly details?: Record<string, unknown>;
   public readonly isCanceled: boolean;
 
   constructor(params: {
@@ -26,6 +28,7 @@ export class ApiClientError extends Error {
     code: string;
     message: string;
     fields?: ApiErrorField[];
+    details?: Record<string, unknown>;
     isCanceled?: boolean;
   }) {
     super(params.message);
@@ -33,6 +36,7 @@ export class ApiClientError extends Error {
     this.statusCode = params.statusCode;
     this.code = params.code;
     this.fields = params.fields;
+    this.details = params.details;
     this.isCanceled = params.isCanceled ?? false;
   }
 }
@@ -108,6 +112,7 @@ httpClient.interceptors.response.use(
         code: apiErr?.code || `HTTP_${status}`,
         message: apiErr?.message || fallbackMsg,
         fields: apiErr?.fields,
+        details: apiErr?.details,
       })
     );
   }

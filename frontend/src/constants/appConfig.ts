@@ -9,6 +9,7 @@ export const ROUTES = {
   HOTELS: "/hotels",
   TOURS: "/tours",
   SERVICE_DETAIL: "/services/:id",
+  BOOKING_DETAIL: "/bookings/:id",
 } as const;
 
 export const FALLBACK_IMAGE_URL = "/images/placeholder-travel.svg";

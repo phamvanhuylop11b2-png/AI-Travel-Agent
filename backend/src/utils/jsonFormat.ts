@@ -18,7 +18,24 @@ export function getPriceUnit(serviceType: string): string {
   return serviceType === "HOTEL" ? "VND_PER_ROOM_NIGHT" : "VND_PER_PERSON";
 }
 
-export function serializeOption(option: ServiceOption, serviceType: string) {
+type OptionWithOptionalAvailability = ServiceOption & {
+  availability?: Availability[];
+};
+
+export function serializeOption(
+  option: OptionWithOptionalAvailability,
+  serviceType: string
+) {
+  const scheduleDates =
+    serviceType === "TOUR" && Array.isArray(option.availability)
+      ? option.availability.map((row) => ({
+          date: formatIsoDate(row.serviceDate),
+          capacity: row.capacity,
+          remainingQuantity: row.capacity - row.reservedCount,
+          isSimulated: row.isSimulated,
+        }))
+      : undefined;
+
   return {
     id: option.id,
     code: option.code,
@@ -30,6 +47,7 @@ export function serializeOption(option: ServiceOption, serviceType: string) {
     priceNote: option.priceNote,
     sourceUrl: option.sourceUrl,
     isActive: option.isActive,
+    ...(scheduleDates !== undefined ? { scheduleDates } : {}),
   };
 }
 
@@ -62,7 +80,7 @@ export function serializeServiceSummary(
 }
 
 export function serializeServiceDetail(
-  service: Service & { options: ServiceOption[] }
+  service: Service & { options: OptionWithOptionalAvailability[] }
 ) {
   return {
     id: service.id,
@@ -108,6 +126,13 @@ export function serializeBooking(
     option: ServiceOption & { service: Service };
   }
 ) {
+  const nights = booking.endDate
+    ? Math.round(
+        (booking.endDate.getTime() - booking.startDate.getTime()) /
+          (24 * 60 * 60 * 1000)
+      )
+    : null;
+
   return {
     id: booking.id,
     optionId: booking.optionId,
@@ -116,6 +141,7 @@ export function serializeBooking(
     status: booking.status,
     startDate: formatIsoDate(booking.startDate),
     endDate: booking.endDate ? formatIsoDate(booking.endDate) : null,
+    nights,
     quantity: booking.quantity,
     unitPriceVnd: Number(booking.unitPriceVnd),
     totalAmountVnd: Number(booking.totalAmountVnd),

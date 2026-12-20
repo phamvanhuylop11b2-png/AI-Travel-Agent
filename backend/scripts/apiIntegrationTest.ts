@@ -187,6 +187,7 @@ async function runIntegrationTests() {
         : { ...basePayload, contact: { name: "Khách Thứ Hai", phone: "0922222222" } };
     const loser = resA.status === 409 ? resA : resB;
 
+    assert.equal(winner.body.data.nights, 2);
     assert.equal(winner.body.data.totalAmountVnd, 1200000);
     assert.equal(loser.body.error.code, "INSUFFICIENT_AVAILABILITY");
     tempBookingIds.push(winner.body.data.id);
@@ -205,7 +206,7 @@ async function runIntegrationTests() {
       headers: { "Idempotency-Key": winnerKey },
     });
     assert.equal(conflict.status, 409);
-    assert.equal(conflict.body.error.code, "IDEMPOTENCY_CONFLICT");
+    assert.equal(conflict.body.error.code, "IDEMPOTENCY_KEY_REUSED");
 
     // Giảm sức chứa xuống thấp hơn số đã đặt -> 409 CAPACITY_BELOW_RESERVED
     const belowCap = await apiRequest(
@@ -220,6 +221,7 @@ async function runIntegrationTests() {
     // GET đơn đặt (200) và không tồn tại (404)
     const getBooking = await apiRequest(baseUrl, "GET", `/api/v1/bookings/${winner.body.data.id}`);
     assert.equal(getBooking.status, 200);
+    assert.equal(getBooking.body.data.nights, 2);
     assert.equal(getBooking.body.data.totalAmountVnd, 1200000);
     assert.equal(
       (await apiRequest(baseUrl, "GET", "/api/v1/bookings/00000000-0000-4000-8000-000000000000"))

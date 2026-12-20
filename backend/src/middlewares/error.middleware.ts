@@ -30,6 +30,7 @@ export function errorHandler(
         code: err.code,
         message: err.message,
         ...(err.fields ? { fields: err.fields } : {}),
+        ...(err.details ? { details: err.details } : {}),
       },
     });
     return;

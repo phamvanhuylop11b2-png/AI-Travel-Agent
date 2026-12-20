@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma";
+import { getTodayVietnamIso, parseCalendarDate } from "../utils/dateRange";
 
 export interface PublicServiceFilter {
   keyword?: string;
@@ -80,12 +81,20 @@ export async function findPublicServices(filter: PublicServiceFilter) {
 }
 
 export async function findPublicServiceById(id: string) {
+  const todayDate = parseCalendarDate(getTodayVietnamIso(), "today");
   return prisma.service.findFirst({
     where: { id, isActive: true },
     include: {
       options: {
         where: { isActive: true },
         orderBy: [{ unitPriceVnd: "asc" }, { name: "asc" }],
+        include: {
+          availability: {
+            where: { serviceDate: { gte: todayDate } },
+            orderBy: { serviceDate: "asc" },
+            take: 60,
+          },
+        },
       },
     },
   });

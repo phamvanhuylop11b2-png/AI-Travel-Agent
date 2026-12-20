@@ -21,11 +21,17 @@ export function validate<T>(
         message: issue.message,
       }));
 
+      const isOnlyDateError =
+        fields.length > 0 &&
+        fields.every((f) => f.field === "startDate" || f.field === "endDate");
+
       next(
         new AppError(
           400,
-          "INVALID_INPUT",
-          "Dữ liệu đầu vào không hợp lệ.",
+          isOnlyDateError ? "INVALID_DATE" : "INVALID_INPUT",
+          isOnlyDateError
+            ? fields[0].message
+            : "Dữ liệu đầu vào không hợp lệ.",
           fields
         )
       );

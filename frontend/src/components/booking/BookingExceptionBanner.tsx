@@ -1,0 +1,110 @@
+import { AlertCircle } from "lucide-react";
+import { ApiClientError, getErrorMessage } from "@/api/httpClient";
+import type { ServiceType } from "@/api/serviceApi";
+
+interface BookingExceptionBannerProps {
+  serviceType: ServiceType;
+  error: unknown;
+}
+
+function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
+  title: string;
+  message: string;
+  suggestion: string | null;
+} {
+  const fallbackMessage = getErrorMessage(error);
+  const isHotel = serviceType === "HOTEL";
+
+  if (!(error instanceof ApiClientError)) {
+    return {
+      title: "Không thể hoàn tất đặt dịch vụ",
+      message: fallbackMessage,
+      suggestion: null,
+    };
+  }
+
+  if (error.code === "INSUFFICIENT_AVAILABILITY") {
+    const remaining =
+      typeof error.details?.remainingQuantity === "number"
+        ? error.details.remainingQuantity
+        : null;
+
+    const remainingSuffix =
+      remaining !== null
+        ? isHotel
+          ? ` (hiện còn ${remaining} phòng)`
+          : ` (hiện còn ${remaining} chỗ)`
+        : "";
+
+    return {
+      title: isHotel
+        ? `Không đủ phòng trống${remainingSuffix}`
+        : `Hết chỗ / Không đủ chỗ tour${remainingSuffix}`,
+      message: error.message,
+      suggestion: isHotel
+        ? "Gợi ý: Bạn hãy đổi ngày nhận/trả phòng, chọn loại phòng khác hoặc giảm số phòng (thông tin bạn nhập vẫn được giữ nguyên)."
+        : "Gợi ý: Bạn hãy đổi ngày khởi hành khác hoặc giảm số người tham gia (thông tin bạn nhập vẫn được giữ nguyên).",
+    };
+  }
+
+  if (error.code === "INVALID_DATE") {
+    return {
+      title: "Ngày đặt chưa hợp lệ",
+      message: error.message,
+      suggestion: isHotel
+        ? "Gợi ý: Hãy kiểm tra lại ngày nhận phòng (từ hôm nay) và ngày trả phòng (phải sau ngày nhận phòng)."
+        : "Gợi ý: Hãy chọn một ngày nằm trong lịch khởi hành đang mở của tour.",
+    };
+  }
+
+  if (
+    error.code === "IDEMPOTENCY_KEY_REUSED" ||
+    error.code === "IDEMPOTENCY_KEY_EXPIRED"
+  ) {
+    return {
+      title: "Phiên xác nhận cần làm mới",
+      message: error.message,
+      suggestion:
+        "Hệ thống đã tự cấp lại mã giao dịch mới, bạn chỉ cần bấm xác nhận lại một lần nữa.",
+    };
+  }
+
+  if (error.code === "NETWORK_ERROR" || error.code === "REQUEST_TIMEOUT") {
+    return {
+      title: "Kết nối mạng bị gián đoạn",
+      message: error.message,
+      suggestion:
+        "Bạn có thể bấm xác nhận lại an toàn — hệ thống giữ nguyên mã giao dịch (Idempotency-Key) để tránh tạo trùng đơn.",
+    };
+  }
+
+  return {
+    title: "Không thể hoàn tất đặt dịch vụ",
+    message: error.message,
+    suggestion: null,
+  };
+}
+
+export function BookingExceptionBanner({
+  serviceType,
+  error,
+}: BookingExceptionBannerProps) {
+  if (!error) return null;
+
+  const { title, message, suggestion } = getExceptionPresentation(
+    serviceType,
+    error
+  );
+
+  return (
+    <div className="exception-banner" role="alert">
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+      <div className="flex flex-col gap-1 text-sm">
+        <p className="font-semibold text-red-800">{title}</p>
+        <p className="text-red-700">{message}</p>
+        {suggestion && <p className="text-xs text-red-700/90">{suggestion}</p>}
+      </div>
+    </div>
+  );
+}
+
