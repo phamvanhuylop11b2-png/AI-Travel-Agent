@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ảnh minh họa tạm Khách sạn Kim Thái">
+  <defs>
+    <linearGradient id="bg-kt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-kt)" />
+  <rect x="290" y="130" width="220" height="205" rx="10" fill="#eff6ff" opacity="0.93" />
+  <rect x="240" y="205" width="50" height="130" rx="6" fill="#dbeafe" opacity="0.7" />
+  <rect x="510" y="190" width="55" height="145" rx="6" fill="#dbeafe" opacity="0.7" />
+  <g fill="#2563eb">
+    <rect x="320" y="160" width="32" height="24" rx="3" />
+    <rect x="384" y="160" width="32" height="24" rx="3" />
+    <rect x="448" y="160" width="32" height="24" rx="3" />
+    <rect x="320" y="205" width="32" height="24" rx="3" />
+    <rect x="384" y="205" width="32" height="24" rx="3" />
+    <rect x="448" y="205" width="32" height="24" rx="3" />
+  </g>
+  <rect x="372" y="265" width="56" height="70" rx="4" fill="#1e3a8a" />
+  <path d="M0 365 Q220 340 440 365 T800 355 L800 500 L0 500 Z" fill="#1d4ed8" opacity="0.55" />
+  <text x="400" y="425" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Khách sạn Kim Thái</text>
+  <text x="400" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#dbeafe">Ảnh minh họa tạm — 03 Hoàng Văn Thụ, Đô thị Thái Nguyên</text>
+</svg>
+

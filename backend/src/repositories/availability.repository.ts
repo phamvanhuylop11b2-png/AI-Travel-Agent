@@ -8,6 +8,9 @@ export interface LockedOptionRow {
   option_is_active: boolean;
   unit_price_vnd: bigint | null;
   price_status: string;
+  min_guests: number;
+  max_guests: number | null;
+  booking_rules: unknown;
   service_id: string;
   service_type: string;
   service_is_active: boolean;
@@ -47,6 +50,9 @@ export async function lockOptionWithServiceTx(
       o.is_active AS option_is_active,
       o.unit_price_vnd,
       o.price_status,
+      o.min_guests,
+      o.max_guests,
+      o.booking_rules,
       s.id::text AS service_id,
       s.type AS service_type,
       s.is_active AS service_is_active

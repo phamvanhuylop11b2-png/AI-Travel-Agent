@@ -1,5 +1,5 @@
 import { Clock, Compass, Loader2 } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import type { ServiceOption } from "@/api/serviceApi";
 import { BookingContactFields } from "@/components/booking/BookingContactFields";
 import { BookingExceptionBanner } from "@/components/booking/BookingExceptionBanner";
@@ -10,12 +10,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useManualBookingSubmit } from "@/hooks/useManualBookingSubmit";
 import { useTourAvailability } from "@/hooks/useTourAvailability";
+import { useTourSelectionState } from "@/hooks/useTourSelectionState";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
-import { getTodayVietnamIso } from "@/utils/formatDate";
 import { validateContactFields } from "@/utils/validateBookingForm";
 import {
   validateTourBookingForm,
-  validateTourSelection,
   type TourBookingFieldErrors,
 } from "@/utils/validateTourBooking";
 
@@ -36,53 +35,34 @@ export function TourBookingForm({
   selectedOptionId,
   onSelectOptionId,
 }: TourBookingFormProps) {
-  const todayIso = useMemo(() => getTodayVietnamIso(), []);
+  const {
+    todayIso,
+    selectedOption,
+    minGuests,
+    maxGuests,
+    bookingRules,
+    scheduleDates,
+    allowedDates,
+    selectedSchedule,
+    guestPolicy,
+    startDate,
+    setStartDate,
+    quantityText,
+    setQuantityText,
+    selectionErrors,
+  } = useTourSelectionState(options, selectedOptionId);
 
-  const selectedOption = useMemo(
-    () => options.find((opt) => opt.id === selectedOptionId) ?? null,
-    [options, selectedOptionId]
-  );
-
-  const scheduleDates = useMemo(
-    () =>
-      (selectedOption?.scheduleDates ?? []).filter((item) => item.date >= todayIso),
-    [selectedOption, todayIso]
-  );
-
-  const allowedDates = useMemo(
-    () => scheduleDates.map((item) => item.date),
-    [scheduleDates]
-  );
-
-  const defaultDepartureDate = useMemo(() => {
-    const firstAvailable = scheduleDates.find((d) => d.remainingQuantity > 0);
-    return firstAvailable?.date ?? scheduleDates[0]?.date ?? todayIso;
-  }, [scheduleDates, todayIso]);
-
-  const [startDate, setStartDate] = useState<string>(defaultDepartureDate);
-  const [quantityText, setQuantityText] = useState<string>("1");
   const [contactName, setContactName] = useState<string>("");
   const [contactPhone, setContactPhone] = useState<string>("");
   const [contactEmail, setContactEmail] = useState<string>("");
   const [fieldErrors, setFieldErrors] = useState<TourBookingFieldErrors>({});
 
-  useEffect(() => {
-    if (allowedDates.length > 0 && !allowedDates.includes(startDate)) {
-      setStartDate(defaultDepartureDate);
-    }
-  }, [allowedDates, defaultDepartureDate, startDate]);
-
-  const selectionErrors = useMemo(
-    () =>
-      validateTourSelection(
-        { optionId: selectedOptionId, startDate, quantity: quantityText },
-        allowedDates.length > 0 ? allowedDates : undefined
-      ),
-    [selectedOptionId, startDate, quantityText, allowedDates]
-  );
-
-  const isSelectionValid = Object.keys(selectionErrors).length === 0;
-  const parsedQuantity = Number(quantityText) || 1;
+  const parsedQuantity = Number(quantityText);
+  const canQueryBackend =
+    Boolean(selectedOptionId) &&
+    !selectionErrors.startDate &&
+    Number.isInteger(parsedQuantity) &&
+    parsedQuantity >= 1;
 
   const {
     result: availability,
@@ -92,8 +72,8 @@ export function TourBookingForm({
   } = useTourAvailability({
     optionId: selectedOptionId,
     startDate,
-    quantity: parsedQuantity,
-    enabled: isSelectionValid,
+    quantity: canQueryBackend ? parsedQuantity : 1,
+    enabled: canQueryBackend,
   });
 
   const contentFingerprint = useMemo(
@@ -106,14 +86,7 @@ export function TourBookingForm({
         contactPhone.trim(),
         contactEmail.trim(),
       ].join("|"),
-    [
-      selectedOptionId,
-      startDate,
-      quantityText,
-      contactName,
-      contactPhone,
-      contactEmail,
-    ]
+    [selectedOptionId, startDate, quantityText, contactName, contactPhone, contactEmail]
   );
 
   const {
@@ -165,7 +138,8 @@ export function TourBookingForm({
         contactPhone,
         contactEmail,
       },
-      allowedDates.length > 0 ? allowedDates : undefined
+      allowedDates.length > 0 ? allowedDates : undefined,
+      guestPolicy
     );
     setFieldErrors(allErrors);
     if (Object.keys(allErrors).length > 0) return;
@@ -173,7 +147,7 @@ export function TourBookingForm({
     if (!availability?.available || availability.totalAmountVnd === null) {
       setSubmitError(
         availability?.message ||
-          "Ngày khởi hành đã chọn không đủ chỗ hoặc chưa mở lịch đặt."
+          "Ngày khởi hành hoặc số lượng khách chưa đủ điều kiện đặt trực tuyến."
       );
       return;
     }
@@ -203,12 +177,15 @@ export function TourBookingForm({
               <span>{durationDays} ngày</span>
             </Badge>
           )}
+          {selectedOption?.priceStatus === "REFERENCE" && (
+            <Badge variant="secondary">Giá tham khảo</Badge>
+          )}
         </div>
         <p className="text-sm text-muted-foreground">
           <strong className="text-foreground">{tourName}</strong>
           {selectedOption?.unitPriceVnd !== null &&
           selectedOption?.unitPriceVnd !== undefined
-            ? ` — Đơn giá: ${formatCurrencyVnd(selectedOption.unitPriceVnd)} / người.`
+            ? ` — Đơn giá tham khảo: ${formatCurrencyVnd(selectedOption.unitPriceVnd)} / người lớn.`
             : "."}{" "}
           {conditions ?? ""}
         </p>
@@ -227,6 +204,10 @@ export function TourBookingForm({
             todayIso={todayIso}
             startDate={startDate}
             quantityText={quantityText}
+            minGuests={minGuests}
+            maxGuests={maxGuests}
+            remainingForSelectedDate={selectedSchedule?.remainingQuantity ?? null}
+            bookingRules={bookingRules}
             errors={selectionErrors}
             onSelectOptionId={onSelectOptionId}
             onStartDateChange={setStartDate}
@@ -265,7 +246,8 @@ export function TourBookingForm({
                 submitting ||
                 checkingAvailability ||
                 !availability?.available ||
-                Boolean(priceChange)
+                Boolean(priceChange) ||
+                Object.keys(selectionErrors).length > 0
               }
             >
               {submitting ? (
@@ -286,7 +268,7 @@ export function TourBookingForm({
             durationDays={durationDays}
             selectedOption={selectedOption}
             startDate={startDate}
-            quantity={parsedQuantity}
+            quantity={Number.isInteger(parsedQuantity) && parsedQuantity > 0 ? parsedQuantity : 1}
             availability={availability}
             loading={checkingAvailability}
             error={availabilityError}

@@ -1,9 +1,11 @@
+import "./setupTestEnv";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import type { AddressInfo } from "node:net";
 import { createApp } from "../src/app";
 import { prisma } from "../src/config/prisma";
 import { apiRequest, runAuthAndCatalogChecks } from "./httpTestClient";
+import { testDatabaseContext } from "./setupTestEnv";
 
 async function runIntegrationTests() {
   const app = createApp();
@@ -21,6 +23,11 @@ async function runIntegrationTests() {
   const tempBookingIds: string[] = [];
 
   try {
+    const dbRows = await prisma.$queryRaw<Array<{ current_database: string }>>`
+      SELECT current_database()
+    `;
+    assert.equal(dbRows[0]?.current_database, testDatabaseContext.testDbName);
+
     const { adminToken } = await runAuthAndCatalogChecks(
       baseUrl,
       adminEmail,

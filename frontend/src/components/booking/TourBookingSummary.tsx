@@ -29,6 +29,21 @@ export function TourBookingSummary({
   error,
   onRecheck,
 }: TourBookingSummaryProps) {
+  const priceStatus = availability?.priceStatus ?? selectedOption?.priceStatus;
+
+  const getUnavailableLabel = (res: AvailabilityCheckResult) => {
+    if (res.reason === "BELOW_MIN_GUESTS") {
+      return `Áp dụng từ ${res.minGuests ?? 1} khách — Liên hệ báo giá`;
+    }
+    if (res.reason === "EXCEEDS_MAX_GUESTS") {
+      return `Vượt quá tối đa ${res.maxGuests} khách`;
+    }
+    if (res.reason === "SCHEDULE_NOT_OPEN") {
+      return "Chưa mở lịch khởi hành";
+    }
+    return `Hết chỗ / Không đủ chỗ (còn ${res.remainingQuantity} chỗ)`;
+  };
+
   return (
     <div className="booking-summary-box flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -59,8 +74,8 @@ export function TourBookingSummary({
         </div>
       ) : !availability ? (
         <p className="text-sm text-muted-foreground">
-          Chọn ngày khởi hành và số người hợp lệ để xem số chỗ còn lại và tổng
-          tiền dự kiến.
+          Chọn ngày khởi hành và số người lớn hợp lệ để xem số chỗ còn lại và
+          tổng tiền dự kiến.
         </p>
       ) : (
         <>
@@ -75,16 +90,15 @@ export function TourBookingSummary({
             ) : (
               <Badge variant="destructive">
                 <AlertCircle className="h-3.5 w-3.5" />
-                <span>
-                  {availability.reason === "SCHEDULE_NOT_OPEN"
-                    ? "Chưa mở lịch khởi hành"
-                    : `Hết chỗ / Không đủ chỗ (còn ${availability.remainingQuantity} chỗ)`}
-                </span>
+                <span>{getUnavailableLabel(availability)}</span>
               </Badge>
             )}
 
+            {priceStatus === "REFERENCE" && (
+              <Badge variant="secondary">Giá tham khảo</Badge>
+            )}
             {availability.isSimulated && (
-              <Badge variant="outline">Tồn chỗ mô phỏng kiểm thử</Badge>
+              <Badge variant="outline">Tồn chỗ mô phỏng</Badge>
             )}
           </div>
 
@@ -110,7 +124,7 @@ export function TourBookingSummary({
             {selectedOption && (
               <div className="booking-summary-row">
                 <dt className="text-muted-foreground">Suất tour</dt>
-                <dd className="font-medium text-foreground">
+                <dd className="text-right font-medium text-foreground">
                   {selectedOption.name}
                 </dd>
               </div>
@@ -130,11 +144,13 @@ export function TourBookingSummary({
               </dd>
             </div>
             <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Số người</dt>
-              <dd className="font-medium text-foreground">{quantity} khách</dd>
+              <dt className="text-muted-foreground">Số người lớn</dt>
+              <dd className="font-medium text-foreground">
+                {quantity} người lớn
+              </dd>
             </div>
             <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Đơn giá / người</dt>
+              <dt className="text-muted-foreground">Đơn giá / người lớn</dt>
               <dd className="font-medium text-foreground">
                 {availability.unitPriceVnd !== null
                   ? formatCurrencyVnd(availability.unitPriceVnd)
@@ -143,12 +159,12 @@ export function TourBookingSummary({
             </div>
             <div className="booking-summary-row booking-summary-total">
               <dt className="font-bold text-foreground">
-                Tổng tiền (máy chủ tính)
+                Tổng tiền ({priceStatus === "REFERENCE" ? "giá tham khảo" : "máy chủ tính"})
               </dt>
               <dd className="text-lg font-bold text-primary">
                 {availability.totalAmountVnd !== null
                   ? formatCurrencyVnd(availability.totalAmountVnd)
-                  : "Chưa thể tính"}
+                  : "Liên hệ / Chưa thể tính"}
               </dd>
             </div>
           </dl>
@@ -157,4 +173,3 @@ export function TourBookingSummary({
     </div>
   );
 }
-

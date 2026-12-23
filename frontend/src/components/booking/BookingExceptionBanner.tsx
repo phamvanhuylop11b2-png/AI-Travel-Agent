@@ -47,6 +47,33 @@ function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
     };
   }
 
+  if (error.code === "MIN_GUESTS_NOT_MET") {
+    return {
+      title: "Chưa đạt số khách tối thiểu cho đơn giá tham khảo",
+      message: error.message,
+      suggestion:
+        "Gợi ý: Bạn có thể tăng số lượng khách đạt ngưỡng áp dụng hoặc liên hệ trực tiếp để nhận báo giá đoàn riêng.",
+    };
+  }
+
+  if (error.code === "MAX_GUESTS_EXCEEDED") {
+    return {
+      title: "Vượt số khách tối đa cho một đơn",
+      message: error.message,
+      suggestion:
+        "Gợi ý: Bạn hãy giảm số khách trong giới hạn cho phép hoặc liên hệ đặt đoàn riêng.",
+    };
+  }
+
+  if (error.code === "PRICE_UNVERIFIED") {
+    return {
+      title: "Hạng phòng chưa có giá xác minh",
+      message: error.message,
+      suggestion:
+        "Vui lòng chọn hạng phòng đã có giá hoặc liên hệ trực tiếp khách sạn để nhận báo giá.",
+    };
+  }
+
   if (error.code === "INVALID_DATE") {
     return {
       title: "Ngày đặt chưa hợp lệ",

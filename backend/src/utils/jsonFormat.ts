@@ -5,6 +5,7 @@ import type {
   Service,
   ServiceOption,
 } from "@prisma/client";
+import { parseOptionBookingRules } from "../services/guestPolicy";
 import { formatIsoDate } from "./dateRange";
 
 export function toNumberOrNull(
@@ -46,6 +47,9 @@ export function serializeOption(
     priceStatus: option.priceStatus,
     priceNote: option.priceNote,
     sourceUrl: option.sourceUrl,
+    minGuests: option.minGuests,
+    maxGuests: option.maxGuests,
+    bookingRules: parseOptionBookingRules(option.bookingRules),
     isActive: option.isActive,
     ...(scheduleDates !== undefined ? { scheduleDates } : {}),
   };
@@ -54,12 +58,17 @@ export function serializeOption(
 export function serializeServiceSummary(
   service: Service & { options: ServiceOption[] }
 ) {
-  const verifiedPrices = service.options
-    .map((opt) => toNumberOrNull(opt.unitPriceVnd))
-    .filter((price): price is number => price !== null);
+  const pricedOptions = service.options
+    .filter((opt) => opt.unitPriceVnd !== null)
+    .sort((a, b) => Number(a.unitPriceVnd) - Number(b.unitPriceVnd));
 
-  const fromPriceVnd =
-    verifiedPrices.length > 0 ? Math.min(...verifiedPrices) : null;
+  const cheapestOption = pricedOptions[0] ?? null;
+  const fromPriceVnd = cheapestOption
+    ? toNumberOrNull(cheapestOption.unitPriceVnd)
+    : null;
+  const fromPriceStatus = cheapestOption
+    ? cheapestOption.priceStatus
+    : "UNVERIFIED";
 
   return {
     id: service.id,
@@ -69,7 +78,9 @@ export function serializeServiceSummary(
     area: service.area,
     address: service.address,
     imageUrl: service.imageUrl,
+    imageAttribution: service.imageAttribution,
     fromPriceVnd,
+    fromPriceStatus,
     priceUnit: getPriceUnit(service.type),
     hasUnverifiedPrice: service.options.some(
       (opt) => opt.priceStatus === "UNVERIFIED"

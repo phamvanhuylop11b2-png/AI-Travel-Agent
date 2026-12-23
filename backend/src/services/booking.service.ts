@@ -31,6 +31,7 @@ import {
   resolveExpectedTotalVnd,
   resolveRequestKey,
 } from "./bookingIdempotency";
+import { assertGuestPolicy, parseOptionBookingRules } from "./guestPolicy";
 
 export interface BookingRequestContext {
   userId?: string;
@@ -110,6 +111,15 @@ export async function createBooking(
               input.startDate,
               input.endDate
             );
+
+            assertGuestPolicy({
+              serviceType: lockedOption.service_type,
+              quantity: input.quantity,
+              minGuests: lockedOption.min_guests,
+              maxGuests: lockedOption.max_guests,
+              remainingQuantity: input.quantity,
+              bookingRules: parseOptionBookingRules(lockedOption.booking_rules),
+            });
 
             // Khóa các dòng tồn chỗ theo thứ tự ngày cố định (ORDER BY service_date ASC FOR UPDATE) để tránh deadlock
             const lockedAvailability = await lockAvailabilityRowsTx(

@@ -159,8 +159,21 @@ export const createOptionSchema = z
     priceStatus: priceStatusEnum.default("REFERENCE"),
     priceNote: z.string().trim().max(500).nullable().optional(),
     sourceUrl: z.string().trim().url().max(1000).nullable().optional(),
+    minGuests: z.number().int().min(1).default(1),
+    maxGuests: z.number().int().min(1).nullable().optional(),
+    bookingRules: z.record(z.string(), z.unknown()).nullable().optional(),
     isActive: z.boolean().default(true),
   })
+  .refine(
+    (opt) =>
+      opt.maxGuests === undefined ||
+      opt.maxGuests === null ||
+      opt.maxGuests >= opt.minGuests,
+    {
+      message: "maxGuests phải lớn hơn hoặc bằng minGuests.",
+      path: ["maxGuests"],
+    }
+  )
   .refine(
     (opt) =>
       (opt.priceStatus === "UNVERIFIED" && opt.unitPriceVnd === null) ||
@@ -184,6 +197,9 @@ export const updateOptionSchema = z
     priceStatus: priceStatusEnum.optional(),
     priceNote: z.string().trim().max(500).nullable().optional(),
     sourceUrl: z.string().trim().url().max(1000).nullable().optional(),
+    minGuests: z.number().int().min(1).optional(),
+    maxGuests: z.number().int().min(1).nullable().optional(),
+    bookingRules: z.record(z.string(), z.unknown()).nullable().optional(),
     isActive: z.boolean().optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {

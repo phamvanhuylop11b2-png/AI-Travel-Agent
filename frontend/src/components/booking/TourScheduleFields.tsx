@@ -1,12 +1,14 @@
-import type { ServiceOption, TourScheduleDate } from "@/api/serviceApi";
+import { Info } from "lucide-react";
+import type {
+  OptionBookingRules,
+  ServiceOption,
+  TourScheduleDate,
+} from "@/api/serviceApi";
 import { cn } from "@/utils/classNames";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { addDaysIso, formatDateVn } from "@/utils/formatDate";
 import { MAX_ADVANCE_BOOKING_DAYS } from "@/utils/validateBookingForm";
-import {
-  MAX_TOUR_GUESTS,
-  type TourBookingFieldErrors,
-} from "@/utils/validateTourBooking";
+import type { TourBookingFieldErrors } from "@/utils/validateTourBooking";
 
 interface TourScheduleFieldsProps {
   options: ServiceOption[];
@@ -15,6 +17,10 @@ interface TourScheduleFieldsProps {
   todayIso: string;
   startDate: string;
   quantityText: string;
+  minGuests: number;
+  maxGuests: number | null;
+  remainingForSelectedDate: number | null;
+  bookingRules: OptionBookingRules | null;
   errors: Pick<TourBookingFieldErrors, "optionId" | "startDate" | "quantity">;
   onSelectOptionId: (optionId: string) => void;
   onStartDateChange: (value: string) => void;
@@ -28,11 +34,29 @@ export function TourScheduleFields({
   todayIso,
   startDate,
   quantityText,
+  minGuests,
+  maxGuests,
+  remainingForSelectedDate,
+  bookingRules,
   errors,
   onSelectOptionId,
   onStartDateChange,
   onQuantityChange,
 }: TourScheduleFieldsProps) {
+  const effectiveMax =
+    maxGuests !== null && remainingForSelectedDate !== null
+      ? Math.min(maxGuests, remainingForSelectedDate)
+      : maxGuests ?? (remainingForSelectedDate && remainingForSelectedDate > 0 ? remainingForSelectedDate : undefined);
+
+  const guestHintParts: string[] = [];
+  if (minGuests > 1) guestHintParts.push(`tối thiểu ${minGuests}`);
+  if (maxGuests !== null) guestHintParts.push(`tối đa ${maxGuests}`);
+  if (remainingForSelectedDate !== null) {
+    guestHintParts.push(`còn ${remainingForSelectedDate} chỗ`);
+  }
+  const guestRangeHint =
+    guestHintParts.length > 0 ? ` (${guestHintParts.join(", ")})` : "";
+
   return (
     <>
       {options.length > 1 && (
@@ -47,7 +71,7 @@ export function TourScheduleFields({
               <option key={opt.id} value={opt.id}>
                 {opt.name} —{" "}
                 {opt.unitPriceVnd !== null
-                  ? `${formatCurrencyVnd(opt.unitPriceVnd)} / người`
+                  ? `${formatCurrencyVnd(opt.unitPriceVnd)} / người lớn`
                   : "Chưa xác minh giá"}
               </option>
             ))}
@@ -92,11 +116,11 @@ export function TourScheduleFields({
         </label>
 
         <label className="flex flex-col gap-1 text-sm font-medium text-foreground">
-          <span>Số người (1–{MAX_TOUR_GUESTS}) *</span>
+          <span>Số người lớn{guestRangeHint} *</span>
           <input
             type="number"
             min={1}
-            max={MAX_TOUR_GUESTS}
+            max={effectiveMax}
             step={1}
             value={quantityText}
             onChange={(e) => onQuantityChange(e.target.value)}
@@ -107,7 +131,20 @@ export function TourScheduleFields({
           )}
         </label>
       </div>
+
+      {(bookingRules?.childPricingNotice || bookingRules?.optionalAddon) && (
+        <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+          <div className="flex flex-col gap-1">
+            {bookingRules.childPricingNotice && (
+              <p>{bookingRules.childPricingNotice}</p>
+            )}
+            {bookingRules.optionalAddon && (
+              <p>{bookingRules.optionalAddon.note}</p>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }
-

@@ -1,9 +1,12 @@
+import "./setupTestEnv";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import type { AddressInfo } from "node:net";
 import { createApp } from "../src/app";
 import { prisma } from "../src/config/prisma";
 import { apiRequest } from "./httpTestClient";
+import { testDatabaseContext } from "./setupTestEnv";
+import { runTourGuestBoundaryChecks } from "./tourGuestBoundaryChecks";
 
 async function runTourBookingTests() {
   const app = createApp();
@@ -16,11 +19,15 @@ async function runTourBookingTests() {
   const adminEmail = process.env.ADMIN_EMAIL || "admin@travelai.local";
   const adminPassword = process.env.ADMIN_PASSWORD || "Admin@2026";
 
-  let tempTourId: string | null = null;
-  let tempOptionId: string | null = null;
+  const tempTourIds: string[] = [];
+  const tempOptionIds: string[] = [];
   const tempBookingIds: string[] = [];
 
   try {
+    const dbRows = await prisma.$queryRaw<Array<{ current_database: string }>>`
+      SELECT current_database()
+    `;
+    assert.equal(dbRows[0]?.current_database, testDatabaseContext.testDbName);
     // 1. Kiểm tra chi tiết tour thật (hvg) trả về scheduleDates mà không ảnh hưởng hotel
     const hvgService = await prisma.service.findUniqueOrThrow({
       where: { code: "hvg" },
@@ -59,7 +66,8 @@ async function runTourBookingTests() {
       },
     });
     assert.equal(createdTour.status, 201);
-    tempTourId = createdTour.body.data.id;
+    const tempTourId: string = createdTour.body.data.id;
+    tempTourIds.push(tempTourId);
 
     const createdOpt = await apiRequest(
       baseUrl,
@@ -75,7 +83,8 @@ async function runTourBookingTests() {
       }
     );
     assert.equal(createdOpt.status, 201);
-    tempOptionId = createdOpt.body.data.id;
+    const tempOptionId: string = createdOpt.body.data.id;
+    tempOptionIds.push(tempOptionId);
 
     assert.equal(
       (
@@ -181,17 +190,26 @@ async function runTourBookingTests() {
     assert.equal(fetched.body.data.service.type, "TOUR");
     assert.equal(fetched.body.data.totalAmountVnd, 1740000);
 
-    console.log("PASS: Toàn bộ kiểm thử đặt tour 6.2 (lịch khởi hành, còn/hết chỗ, đặt nhiều người MANUAL, chống vượt chỗ) đều đạt!");
+    // 8. Kiểm thử biên số khách 0, 1, 30, 31, 50, 51, 60, 61 & remaining < requested (7.1.h)
+    await runTourGuestBoundaryChecks(
+      baseUrl,
+      adminToken,
+      tempTourIds,
+      tempOptionIds,
+      tempBookingIds
+    );
+
+    console.log("PASS: Toàn bộ kiểm thử đặt tour 6.2 + biên số khách 7.1.h (0, 1, 30, 31, 50, 51, 60, 61 & thiếu chỗ) đều đạt!");
   } finally {
     if (tempBookingIds.length > 0) {
       await prisma.booking.deleteMany({ where: { id: { in: tempBookingIds } } });
     }
-    if (tempOptionId) {
-      await prisma.availability.deleteMany({ where: { optionId: tempOptionId } });
-      await prisma.serviceOption.deleteMany({ where: { id: tempOptionId } });
+    if (tempOptionIds.length > 0) {
+      await prisma.availability.deleteMany({ where: { optionId: { in: tempOptionIds } } });
+      await prisma.serviceOption.deleteMany({ where: { id: { in: tempOptionIds } } });
     }
-    if (tempTourId) {
-      await prisma.service.deleteMany({ where: { id: tempTourId } });
+    if (tempTourIds.length > 0) {
+      await prisma.service.deleteMany({ where: { id: { in: tempTourIds } } });
     }
     server.close();
     await prisma.$disconnect();

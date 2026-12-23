@@ -70,6 +70,9 @@ export function BookingSuccessPage() {
             Trạng thái: Đã xác nhận ({booking.status})
           </Badge>
           <Badge variant="outline">Nguồn đặt: {booking.source}</Badge>
+          {booking.option.priceStatus === "REFERENCE" && (
+            <Badge variant="secondary">Giá tham khảo</Badge>
+          )}
         </div>
 
         <div className="mt-2 w-full rounded-lg border border-border bg-muted px-4 py-3">
@@ -137,18 +140,19 @@ export function BookingSuccessPage() {
 
           <div className="booking-summary-row">
             <dt className="text-muted-foreground">
-              {isTour ? "Số người" : "Số phòng"}
+              {isTour ? "Số người lớn" : "Số phòng"}
             </dt>
             <dd className="font-medium text-foreground">
-              {isTour ? `${booking.quantity} khách` : `${booking.quantity} phòng`}
+              {isTour ? `${booking.quantity} người lớn` : `${booking.quantity} phòng`}
             </dd>
           </div>
           <div className="booking-summary-row">
             <dt className="text-muted-foreground">
-              {isTour ? "Đơn giá / người" : "Đơn giá / phòng / đêm"}
+              {isTour ? "Đơn giá / người lớn" : "Đơn giá / phòng / đêm"}
             </dt>
             <dd className="font-medium text-foreground">
               {formatCurrencyVnd(booking.unitPriceVnd)}
+              {booking.option.priceStatus === "REFERENCE" ? " (Giá tham khảo)" : ""}
             </dd>
           </div>
           <div className="booking-summary-row booking-summary-total">

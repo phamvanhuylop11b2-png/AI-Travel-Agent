@@ -64,7 +64,9 @@ export async function runAuthAndCatalogChecks(
   // 4.2 Public Services: phân trang, lọc, lỗi 400 và 404
   const listAll = await apiRequest(baseUrl, "GET", "/api/v1/services?page=1&limit=10");
   assert.equal(listAll.status, 200);
-  assert.ok(listAll.body.meta.total >= 7, "Phải có ít nhất 7 dịch vụ đã seed");
+  assert.equal(listAll.body.meta.total, 7, "CSDL test phải có đúng 7 dịch vụ hoạt động");
+  const habanaSummary = listAll.body.data.find((s: { code: string }) => s.code === "habana");
+  assert.equal(habanaSummary?.fromPriceStatus, "UNVERIFIED");
 
   const filtered = await apiRequest(
     baseUrl,
@@ -74,6 +76,7 @@ export async function runAuthAndCatalogChecks(
   assert.equal(filtered.status, 200);
   const congDoan = filtered.body.data.find((s: { code: string }) => s.code === "dulichcongdoan");
   assert.ok(congDoan, "Phải tìm thấy Khách sạn Công Đoàn Hồ Núi Cốc");
+  assert.equal(congDoan.fromPriceStatus, "REFERENCE");
 
   assert.equal(
     (await apiRequest(baseUrl, "GET", "/api/v1/services?minPriceVnd=900000&maxPriceVnd=300000"))

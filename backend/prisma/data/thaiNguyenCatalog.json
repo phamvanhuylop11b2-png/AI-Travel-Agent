@@ -2,33 +2,10 @@
   "metadata": {
     "sourceFile": "Du_lich_Thai_Nguyen.xlsx",
     "collectedDate": "2026-12-21",
+    "standardizedDate": "2026-12-24",
     "regionPriority": "Thái Nguyên & Hồ Núi Cốc",
     "coordinatesNotice": "Chưa xác minh tọa độ GPS nên latitude/longitude để null.",
     "unverifiedPriceNote": "Các hạng phòng chưa có giá xác minh được đánh dấu priceStatus = UNVERIFIED và unitPriceVnd = null."
-  },
-  "images": {
-    "city": {
-      "code": "city",
-      "area": "Đô thị Thái Nguyên",
-      "title": "Thái Nguyên skyline.jpg",
-      "author": "[Tycho]",
-      "sourceName": "commons.wikimedia.org",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1i_Nguy%C3%AAn_skyline.jpg",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageUrl": "/images/thai-nguyen.jpg"
-    },
-    "lake": {
-      "code": "lake",
-      "area": "Hồ Núi Cốc",
-      "title": "Hồ Núi Cốc 01.JPG",
-      "author": "Nguyễn Thanh Quang",
-      "sourceName": "commons.wikimedia.org",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageUrl": "/images/ho-nui-coc.jpg"
-    }
   },
   "hotels": [
     {
@@ -36,9 +13,9 @@
       "type": "HOTEL",
       "name": "Khách sạn Du lịch Công Đoàn Hồ Núi Cốc",
       "area": "Hồ Núi Cốc",
-      "address": "Cổng chính Khu du lịch Hồ Núi Cốc, xã Đại Phúc, Thái Nguyên",
-      "addressNote": "Dùng xã theo trường địa chỉ của cổng du lịch. Phần giới thiệu còn ghi Tân Thái, Đại Từ.",
-      "contactPhone": "0280 3825312",
+      "address": "Cổng chính Khu du lịch Hồ Núi Cốc, xã Đại Phúc, tỉnh Thái Nguyên",
+      "addressNote": "Sử dụng địa chỉ hành chính hiện tại (xã Đại Phúc, tỉnh Thái Nguyên; trước đây thuộc xã Tân Thái, huyện Đại Từ). Đã chuẩn hóa đầu số cố định Thái Nguyên 0208.",
+      "contactPhone": "0208 3825 312",
       "contactEmail": "ksdulichcongdoan@gmail.com",
       "latitude": null,
       "longitude": null,
@@ -50,18 +27,18 @@
         "Hội trường"
       ],
       "description": "Khách sạn ở lối vào khu du lịch, có nhà hàng và hội trường cho đoàn.",
-      "imageCode": "lake",
-      "imageUrl": "/images/ho-nui-coc.jpg",
+      "imageUrl": "/images/services/dulichcongdoan-placeholder.svg",
       "imageAttribution": {
-        "code": "lake",
-        "area": "Hồ Núi Cốc",
-        "title": "Hồ Núi Cốc 01.JPG",
-        "author": "Nguyễn Thanh Quang",
-        "sourceName": "commons.wikimedia.org",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/ho-nui-coc.jpg"
+        "title": "Ảnh minh họa tạm Khách sạn Du lịch Công Đoàn Hồ Núi Cốc",
+        "alt": "Ảnh minh họa tạm Khách sạn Du lịch Công Đoàn Hồ Núi Cốc",
+        "author": "Hệ thống Travel AI Agent",
+        "sourceName": "Ảnh minh họa tạm tự tạo (chưa có ảnh chụp thực tế của cơ sở)",
+        "sourceUrl": null,
+        "license": "Nội bộ dự án (CC0)",
+        "licenseUrl": null,
+        "isIllustrative": true,
+        "isPlaceholder": true,
+        "label": "Ảnh minh họa tạm"
       },
       "sourceUrls": [
         {
@@ -80,9 +57,11 @@
           "name": "2 giường đơn",
           "unitPriceVnd": 350000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "dulichhonuicoc.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://dulichhonuicoc.vn/san-pham/khach-san-cong-doan/",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         },
         {
@@ -90,9 +69,11 @@
           "name": "1 giường đôi và 1 giường đơn",
           "unitPriceVnd": 600000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "dulichhonuicoc.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://dulichhonuicoc.vn/san-pham/khach-san-cong-doan/",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         }
       ]
@@ -115,18 +96,18 @@
         "Phòng tiệc"
       ],
       "description": "Khách sạn trên đường Phan Đình Phùng có không gian phục vụ tiệc và hội nghị.",
-      "imageCode": "city",
       "imageUrl": "/images/thai-nguyen.jpg",
       "imageAttribution": {
-        "code": "city",
-        "area": "Đô thị Thái Nguyên",
         "title": "Thái Nguyên skyline.jpg",
+        "alt": "Ảnh minh họa khu vực đô thị Thái Nguyên cho May Plaza Hotel",
         "author": "[Tycho]",
         "sourceName": "commons.wikimedia.org",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1i_Nguy%C3%AAn_skyline.jpg",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/thai-nguyen.jpg"
+        "isIllustrative": true,
+        "isPlaceholder": false,
+        "label": "Ảnh minh họa khu vực"
       },
       "sourceUrls": [
         {
@@ -141,9 +122,11 @@
           "name": "Tiêu chuẩn 1 giường đôi",
           "unitPriceVnd": 750000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "mythainguyen.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://mythainguyen.vn/vi/mayplazahotel",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         },
         {
@@ -151,9 +134,11 @@
           "name": "Tiêu chuẩn 2 giường đơn",
           "unitPriceVnd": 750000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "mythainguyen.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://mythainguyen.vn/vi/mayplazahotel",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         }
       ]
@@ -176,18 +161,18 @@
         "Điều hòa"
       ],
       "description": "Cơ sở lưu trú gần sông Cầu và Bảo tàng Văn hóa các dân tộc Việt Nam.",
-      "imageCode": "city",
-      "imageUrl": "/images/thai-nguyen.jpg",
+      "imageUrl": "/images/services/nnkimthai-placeholder.svg",
       "imageAttribution": {
-        "code": "city",
-        "area": "Đô thị Thái Nguyên",
-        "title": "Thái Nguyên skyline.jpg",
-        "author": "[Tycho]",
-        "sourceName": "commons.wikimedia.org",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1i_Nguy%C3%AAn_skyline.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/thai-nguyen.jpg"
+        "title": "Ảnh minh họa tạm Khách sạn Kim Thái",
+        "alt": "Ảnh minh họa tạm Khách sạn Kim Thái",
+        "author": "Hệ thống Travel AI Agent",
+        "sourceName": "Ảnh minh họa tạm tự tạo (chưa có ảnh chụp thực tế của cơ sở)",
+        "sourceUrl": null,
+        "license": "Nội bộ dự án (CC0)",
+        "licenseUrl": null,
+        "isIllustrative": true,
+        "isPlaceholder": true,
+        "label": "Ảnh minh họa tạm"
       },
       "sourceUrls": [
         {
@@ -206,9 +191,11 @@
           "name": "Superior",
           "unitPriceVnd": 800000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "kimthaihotel.com.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://kimthaihotel.com.vn/rooms/superior-room",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         },
         {
@@ -216,9 +203,11 @@
           "name": "Triple",
           "unitPriceVnd": 1300000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "kimthaihotel.com.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://kimthaihotel.com.vn/rooms/phong-triple",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         }
       ]
@@ -229,7 +218,7 @@
       "name": "Khách sạn Dạ Hương",
       "area": "Đô thị Thái Nguyên",
       "address": "02 Lê Quý Đôn, Thái Nguyên",
-      "addressNote": "Website khách sạn và đoạn giới thiệu ghi 02. Trường địa chỉ của cổng du lịch ghi 01. Cần xác nhận trước khi chỉ đường.",
+      "addressNote": "Cần xác minh địa chỉ thực tế: website khách sạn ghi 02 Lê Quý Đôn, cổng du lịch mythainguyen.vn ghi 01 Lê Quý Đôn. Cần xác nhận trước khi chỉ đường.",
       "contactPhone": "0911228889",
       "contactEmail": "letandahuong@gmail.com",
       "latitude": null,
@@ -241,18 +230,18 @@
         "Bãi đỗ xe"
       ],
       "description": "Khách sạn có hơn 50 phòng theo phong cách cổ điển và khu tổ chức tiệc.",
-      "imageCode": "city",
-      "imageUrl": "/images/thai-nguyen.jpg",
+      "imageUrl": "/images/services/dahuong-placeholder.svg",
       "imageAttribution": {
-        "code": "city",
-        "area": "Đô thị Thái Nguyên",
-        "title": "Thái Nguyên skyline.jpg",
-        "author": "[Tycho]",
-        "sourceName": "commons.wikimedia.org",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1i_Nguy%C3%AAn_skyline.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/thai-nguyen.jpg"
+        "title": "Ảnh minh họa tạm Khách sạn Dạ Hương",
+        "alt": "Ảnh minh họa tạm Khách sạn Dạ Hương",
+        "author": "Hệ thống Travel AI Agent",
+        "sourceName": "Ảnh minh họa tạm tự tạo (chưa có ảnh chụp thực tế của cơ sở)",
+        "sourceUrl": null,
+        "license": "Nội bộ dự án (CC0)",
+        "licenseUrl": null,
+        "isIllustrative": true,
+        "isPlaceholder": true,
+        "label": "Ảnh minh họa tạm"
       },
       "sourceUrls": [
         {
@@ -271,9 +260,11 @@
           "name": "Tiêu chuẩn Twin",
           "unitPriceVnd": 750000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "mythainguyen.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://mythainguyen.vn/vi/dahuong",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         },
         {
@@ -281,9 +272,11 @@
           "name": "VIP Suite",
           "unitPriceVnd": 1390000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm (Tham khảo). Cần xác nhận giá theo ngày lưu trú.",
-          "sourceName": "mythainguyen.vn",
+          "priceNote": "Giá tham khảo ngày 21/12/2026 cho một phòng mỗi đêm. Cần xác nhận giá theo ngày lưu trú.",
           "sourceUrl": "https://mythainguyen.vn/vi/dahuong",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         }
       ]
@@ -306,18 +299,18 @@
         "Đưa đón sân bay"
       ],
       "description": "Khách sạn nằm trên tuyến đường đi Hồ Núi Cốc và vùng chè Tân Cương.",
-      "imageCode": "city",
-      "imageUrl": "/images/thai-nguyen.jpg",
+      "imageUrl": "/images/services/habana-placeholder.svg",
       "imageAttribution": {
-        "code": "city",
-        "area": "Đô thị Thái Nguyên",
-        "title": "Thái Nguyên skyline.jpg",
-        "author": "[Tycho]",
-        "sourceName": "commons.wikimedia.org",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1i_Nguy%C3%AAn_skyline.jpg",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/thai-nguyen.jpg"
+        "title": "Ảnh minh họa tạm Khách sạn Habana",
+        "alt": "Ảnh minh họa tạm Khách sạn Habana",
+        "author": "Hệ thống Travel AI Agent",
+        "sourceName": "Ảnh minh họa tạm tự tạo (chưa có ảnh chụp thực tế của cơ sở)",
+        "sourceUrl": null,
+        "license": "Nội bộ dự án (CC0)",
+        "licenseUrl": null,
+        "isIllustrative": true,
+        "isPlaceholder": true,
+        "label": "Ảnh minh họa tạm"
       },
       "sourceUrls": [
         {
@@ -337,8 +330,10 @@
           "unitPriceVnd": null,
           "priceStatus": "UNVERIFIED",
           "priceNote": "Chưa xác minh. Liên hệ khách sạn.",
-          "sourceName": "expedia.com.vn",
           "sourceUrl": "https://www.expedia.com.vn/Thai-Nguyen-Khach-San-Habana-Hotel-Thai-Nguyen.h48201723.Thong-tin-khach-san",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         },
         {
@@ -347,8 +342,10 @@
           "unitPriceVnd": null,
           "priceStatus": "UNVERIFIED",
           "priceNote": "Chưa xác minh. Liên hệ khách sạn.",
-          "sourceName": "expedia.com.vn",
           "sourceUrl": "https://www.expedia.com.vn/Thai-Nguyen-Khach-San-Habana-Hotel-Thai-Nguyen.h48201723.Thong-tin-khach-san",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": null,
           "isActive": true
         }
       ]
@@ -373,7 +370,7 @@
         "Hồ Núi Cốc",
         "Đảo Gốm"
       ],
-      "conditions": "Tạm tính cho đoàn trên 30 khách. Hoạt động đồng đội cần yêu cầu riêng và đoàn trên 50 khách.",
+      "conditions": "Giá tham khảo 580.000 ₫/người lớn, áp dụng từ 31 khách trở lên (đoàn dưới 31 khách vui lòng liên hệ báo giá). Hoạt động teambuilding cần yêu cầu riêng và áp dụng từ 51 khách trở lên.",
       "itinerary": [
         {
           "time": "06:00",
@@ -396,19 +393,19 @@
           "activity": "Khởi hành về Hà Nội"
         }
       ],
-      "description": "Tour 1 ngày đi Hà Nội, Hồ Núi Cốc, Đảo Gốm. Tạm tính cho đoàn trên 30 khách. Hoạt động đồng đội cần yêu cầu riêng và đoàn trên 50 khách.",
-      "imageCode": "lake",
+      "description": "Tour 1 ngày đi Hà Nội, Hồ Núi Cốc, Đảo Gốm. Giá tham khảo cho người lớn áp dụng cho đoàn từ 31 khách; teambuilding yêu cầu riêng từ 51 khách.",
       "imageUrl": "/images/ho-nui-coc.jpg",
       "imageAttribution": {
-        "code": "lake",
-        "area": "Hồ Núi Cốc",
         "title": "Hồ Núi Cốc 01.JPG",
+        "alt": "Ảnh minh họa khu vực Hồ Núi Cốc cho Tour Hồ Núi Cốc 1 ngày",
         "author": "Nguyễn Thanh Quang",
         "sourceName": "commons.wikimedia.org",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/ho-nui-coc.jpg"
+        "isIllustrative": true,
+        "isPlaceholder": false,
+        "label": "Ảnh minh họa khu vực"
       },
       "sourceUrls": [
         {
@@ -420,12 +417,26 @@
       "options": [
         {
           "code": "hvg-standard",
-          "name": "Suất khách tiêu chuẩn (1 ngày)",
+          "name": "Suất khách đoàn tiêu chuẩn (người lớn, từ 31 khách)",
           "unitPriceVnd": 580000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026. Tạm tính cho đoàn trên 30 khách. Hoạt động đồng đội cần yêu cầu riêng và đoàn trên 50 khách.",
-          "sourceName": "haivanxanh.com",
+          "priceNote": "Giá tham khảo 580.000 ₫/người lớn (ngày 21/12/2026), áp dụng cho đoàn từ 31 khách. Dưới 31 khách liên hệ báo giá; teambuilding yêu cầu riêng từ 51 khách.",
           "sourceUrl": "https://haivanxanh.com/tour/tour-ho-nui-coc-1-ngay/",
+          "minGuests": 31,
+          "maxGuests": null,
+          "bookingRules": {
+            "guestUnit": "ADULT",
+            "belowMinGuestsAction": "CONTACT_FOR_QUOTE",
+            "belowMinGuestsMessage": "Giá tham khảo 580.000 ₫/người lớn áp dụng từ 31 khách trở lên. Đoàn dưới 31 khách vui lòng liên hệ để nhận báo giá riêng.",
+            "optionalAddon": {
+              "name": "Teambuilding",
+              "minGuests": 51,
+              "requiresSeparateRequest": true,
+              "note": "Hoạt động teambuilding cần yêu cầu riêng và chỉ áp dụng cho đoàn từ 51 khách trở lên."
+            },
+            "childPricingSupported": false,
+            "childPricingNotice": "Hiện hệ thống chỉ hỗ trợ đặt số lượng người lớn và chưa tính giá trẻ em tự động (không tự tính trẻ em bằng giá người lớn)."
+          },
           "isActive": true
         }
       ]
@@ -448,7 +459,7 @@
         "ATK Định Hóa",
         "Hồ Núi Cốc"
       ],
-      "conditions": "Giá người lớn. Trẻ 5–9 tuổi tính 75%, dưới 5 tuổi miễn phí theo nguồn.",
+      "conditions": "Giá tham khảo 950.000 ₫/người lớn. Theo nguồn: trẻ 5–9 tuổi tính 75%, dưới 5 tuổi miễn phí (hiện hệ thống chỉ hỗ trợ đặt người lớn, không tự tính trẻ em bằng giá người lớn).",
       "itinerary": [
         {
           "time": "06:00",
@@ -475,19 +486,19 @@
           "activity": "Về đến Hà Nội"
         }
       ],
-      "description": "Tour 1 ngày đi Hà Nội, ATK Định Hóa, Hồ Núi Cốc. Giá người lớn. Trẻ 5–9 tuổi tính 75%, dưới 5 tuổi miễn phí theo nguồn.",
-      "imageCode": "lake",
-      "imageUrl": "/images/ho-nui-coc.jpg",
+      "description": "Tour 1 ngày đi Hà Nội, ATK Định Hóa, Hồ Núi Cốc. Giá tham khảo cho người lớn; trẻ em áp dụng chính sách riêng khi liên hệ.",
+      "imageUrl": "/images/services/atk-placeholder.svg",
       "imageAttribution": {
-        "code": "lake",
-        "area": "Hồ Núi Cốc",
-        "title": "Hồ Núi Cốc 01.JPG",
-        "author": "Nguyễn Thanh Quang",
-        "sourceName": "commons.wikimedia.org",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "imageUrl": "/images/ho-nui-coc.jpg"
+        "title": "Ảnh minh họa tạm Tour ATK Định Hóa và Hồ Núi Cốc",
+        "alt": "Ảnh minh họa tạm Tour Thái Nguyên 1 ngày ATK Định Hóa và Hồ Núi Cốc",
+        "author": "Hệ thống Travel AI Agent",
+        "sourceName": "Ảnh minh họa tạm tự tạo (chưa có ảnh chụp thực tế của chương trình tour)",
+        "sourceUrl": null,
+        "license": "Nội bộ dự án (CC0)",
+        "licenseUrl": null,
+        "isIllustrative": true,
+        "isPlaceholder": true,
+        "label": "Ảnh minh họa tạm"
       },
       "sourceUrls": [
         {
@@ -499,12 +510,18 @@
       "options": [
         {
           "code": "atk-standard",
-          "name": "Suất khách tiêu chuẩn (1 ngày)",
+          "name": "Suất người lớn tiêu chuẩn (1 ngày)",
           "unitPriceVnd": 950000,
           "priceStatus": "REFERENCE",
-          "priceNote": "Giá tham khảo ngày 21/12/2026. Giá người lớn. Trẻ 5–9 tuổi tính 75%, dưới 5 tuổi miễn phí theo nguồn.",
-          "sourceName": "dulich24h.com",
+          "priceNote": "Giá tham khảo 950.000 ₫/người lớn (ngày 21/12/2026). Trẻ 5–9 tuổi tính 75%, dưới 5 tuổi miễn phí theo nguồn (liên hệ nếu đi kèm trẻ em).",
           "sourceUrl": "https://www.dulich24h.com/thai-nguyen-1-ngay-atk-dinh-hoa-ho-nui-coc",
+          "minGuests": 1,
+          "maxGuests": null,
+          "bookingRules": {
+            "guestUnit": "ADULT",
+            "childPricingSupported": false,
+            "childPricingNotice": "Giá tham khảo 950.000 ₫ áp dụng cho người lớn. Theo nguồn, trẻ 5–9 tuổi tính 75% và dưới 5 tuổi miễn phí; hiện hệ thống chỉ hỗ trợ đặt người lớn và không tự tính trẻ em bằng giá người lớn — vui lòng liên hệ nếu đi cùng trẻ em."
+          },
           "isActive": true
         }
       ]

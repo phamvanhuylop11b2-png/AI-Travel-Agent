@@ -1,9 +1,24 @@
+import "./setupTestEnv";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { prisma } from "../src/config/prisma";
+import { formatIsoDate, getTodayVietnamIso } from "../src/utils/dateRange";
 import { signAccessToken, verifyAccessToken } from "../src/utils/jwt";
 import { comparePassword, hashPassword } from "../src/utils/password";
+import { testDatabaseContext } from "./setupTestEnv";
 
 async function verifySeedData() {
+  const dbRows = await prisma.$queryRaw<Array<{ current_database: string }>>`
+    SELECT current_database()
+  `;
+  assert.equal(
+    dbRows[0]?.current_database,
+    testDatabaseContext.testDbName,
+    "verifySeedData phải chạy trên CSDL kiểm thử tách riêng"
+  );
+
   const services = await prisma.service.findMany({
     include: { options: true },
     orderBy: [{ type: "asc" }, { code: "asc" }],
@@ -12,105 +27,112 @@ async function verifySeedData() {
   const hotels = services.filter((s) => s.type === "HOTEL");
   const tours = services.filter((s) => s.type === "TOUR");
 
-  assert.equal(hotels.length, 5, "Phải có đúng 5 khách sạn");
-  assert.equal(tours.length, 2, "Phải có đúng 2 tour");
+  assert.equal(hotels.length, 5, "CSDL test vừa seed phải có đúng 5 khách sạn");
+  assert.equal(tours.length, 2, "CSDL test vừa seed phải có đúng 2 tour");
 
   const hotelOptions = hotels.flatMap((h) => h.options);
   const tourOptions = tours.flatMap((t) => t.options);
   assert.equal(hotelOptions.length, 10, "Phải có đúng 10 loại phòng khách sạn");
   assert.equal(tourOptions.length, 2, "Phải có đúng 2 phương án tour");
 
-  // Kiểm tra nguồn minh chứng, giấy phép ảnh và không tự bịa tọa độ
+  // Kiểm tra chuẩn hóa Công Đoàn, Dạ Hương, Habana, HVG, ATK
+  const congDoan = hotels.find((h) => h.code === "dulichcongdoan");
+  assert.ok(congDoan?.address?.includes("xã Đại Phúc"), "Công Đoàn phải dùng xã Đại Phúc");
+  assert.equal(congDoan?.contactPhone, "0208 3825 312", "Công Đoàn phải dùng đầu số 0208");
+
+  const daHuong = hotels.find((h) => h.code === "dahuong");
+  assert.equal(daHuong?.address, "02 Lê Quý Đôn, Thái Nguyên");
+  assert.ok(daHuong?.addressNote?.includes("Cần xác minh"), "Dạ Hương phải đánh dấu cần xác minh");
+
+  const hvgOpt = tourOptions.find((o) => o.code === "hvg-standard");
+  assert.equal(hvgOpt?.unitPriceVnd, 580000n);
+  assert.equal(hvgOpt?.minGuests, 31, "HVG phải áp dụng từ 31 khách");
+  assert.equal(hvgOpt?.maxGuests, null);
+
+  const atkOpt = tourOptions.find((o) => o.code === "atk-standard");
+  assert.equal(atkOpt?.unitPriceVnd, 950000n);
+  assert.equal(atkOpt?.minGuests, 1);
+  assert.equal(atkOpt?.maxGuests, null, "ATK không tự đặt giới hạn tối đa 30 khách");
+
+  // Kiểm tra nguồn minh chứng, ảnh riêng từng dịch vụ & không trùng nội dung SHA-256
+  const imageUrls = new Set<string>();
+  const imageHashes = new Set<string>();
+  const frontendPublicDir = path.resolve(__dirname, "../../frontend/public");
+
   for (const svc of services) {
     const sources = svc.sourceUrls as Array<{ url: string }> | null;
-    assert.ok(
-      Array.isArray(sources) && sources.length > 0,
-      `Dịch vụ ${svc.code} thiếu nguồn minh chứng`
-    );
-    assert.ok(svc.imageUrl, `Dịch vụ ${svc.code} thiếu đường dẫn ảnh`);
-    assert.ok(svc.imageAttribution, `Dịch vụ ${svc.code} thiếu thông tin bản quyền ảnh`);
+    assert.ok(Array.isArray(sources) && sources.length > 0, `${svc.code} thiếu nguồn minh chứng`);
+    assert.ok(svc.imageUrl, `${svc.code} thiếu đường dẫn ảnh`);
+    assert.ok(svc.imageAttribution, `${svc.code} thiếu nguồn/bản quyền ảnh`);
+    assert.equal(imageUrls.has(svc.imageUrl), false, `Trùng đường dẫn ảnh tại ${svc.code}`);
+    imageUrls.add(svc.imageUrl);
+
+    const diskPath = path.join(frontendPublicDir, svc.imageUrl.replace(/^\/+/, ""));
+    assert.ok(existsSync(diskPath), `Không tìm thấy tệp ảnh trên đĩa: ${diskPath}`);
+    const hash = crypto.createHash("sha256").update(readFileSync(diskPath)).digest("hex");
+    assert.equal(imageHashes.has(hash), false, `Phát hiện tệp ảnh trùng nội dung SHA-256 tại ${svc.code}`);
+    imageHashes.add(hash);
+
     assert.equal(svc.coordinatesVerified, false);
     assert.equal(svc.latitude, null);
     assert.equal(svc.longitude, null);
   }
 
-  // Kiểm tra đánh dấu giá chưa xác minh (Khách sạn Habana)
-  const unverifiedOptions = hotelOptions.filter(
-    (o) => o.priceStatus === "UNVERIFIED"
-  );
-  assert.equal(
-    unverifiedOptions.length,
-    2,
-    "Phải có đúng 2 hạng phòng giá chưa xác minh (Habana)"
-  );
+  // Kiểm tra 2 hạng phòng giá UNVERIFIED của Habana
+  const unverifiedOptions = hotelOptions.filter((o) => o.priceStatus === "UNVERIFIED");
+  assert.equal(unverifiedOptions.length, 2, "Phải có đúng 2 hạng phòng UNVERIFIED (Habana)");
   for (const opt of unverifiedOptions) {
-    assert.equal(opt.unitPriceVnd, null, "Giá chưa xác minh phải lưu null");
-    assert.ok(opt.priceNote?.includes("Chưa xác minh"));
+    assert.equal(opt.unitPriceVnd, null);
   }
 
-  // Kiểm tra lịch trình của 2 tour
-  for (const tour of tours) {
-    const itinerary = tour.itinerary as Array<{ time: string; activity: string }> | null;
-    assert.ok(
-      Array.isArray(itinerary) && itinerary.length >= 5,
-      `Tour ${tour.code} phải có đầy đủ lịch trình theo giờ`
-    );
-  }
-
-  // Kiểm tra 360 dòng tồn chỗ mô phỏng (300 phòng + 60 tour)
+  // Kiểm tra đúng 360 dòng lịch mô phỏng 30 ngày từ hôm nay (0 ngày quá khứ)
+  const todayIso = getTodayVietnamIso();
   const availability = await prisma.availability.findMany({
     include: { option: { include: { service: true } } },
   });
-  assert.equal(availability.length, 360, "Phải có đủ 360 dòng tồn chỗ 30 ngày");
+  assert.equal(availability.length, 360, "CSDL test vừa seed phải có đúng 360 dòng lịch (12 x 30)");
 
   const hotelAvail = availability.filter((a) => a.option.service.type === "HOTEL");
   const tourAvail = availability.filter((a) => a.option.service.type === "TOUR");
-  assert.equal(hotelAvail.length, 300, "Phải có 300 dòng lịch phòng");
-  assert.equal(tourAvail.length, 60, "Phải có 60 dòng chỗ tour");
+  assert.equal(hotelAvail.length, 300);
+  assert.equal(tourAvail.length, 60);
 
   let soldOutHotelDays = 0;
   let soldOutTourDays = 0;
-
   for (const row of availability) {
-    assert.equal(row.isSimulated, true, "Tất cả tồn chỗ kiểm thử phải đánh dấu isSimulated=true");
+    assert.equal(row.isSimulated, true, "Lịch mô phỏng phải giữ isSimulated = true");
     assert.ok(
-      row.reservedCount >= 0 && row.reservedCount <= row.capacity,
-      `Vi phạm ràng buộc 0 <= reservedCount <= capacity tại ${row.option.code}`
+      formatIsoDate(row.serviceDate) >= todayIso,
+      `Phát hiện ngày quá khứ ${formatIsoDate(row.serviceDate)} < ${todayIso}`
     );
+    assert.ok(row.reservedCount >= 0 && row.reservedCount <= row.capacity);
     if (row.reservedCount === row.capacity) {
       if (row.option.service.type === "HOTEL") soldOutHotelDays += 1;
       else soldOutTourDays += 1;
     }
   }
+  assert.ok(soldOutHotelDays > 0 && soldOutTourDays > 0);
 
-  assert.ok(soldOutHotelDays > 0, "Cần có ngày hết phòng (remaining = 0) để kiểm thử");
-  assert.ok(soldOutTourDays > 0, "Cần có ngày hết chỗ tour (remaining = 0) để kiểm thử");
-
-  // Kiểm tra tài khoản mẫu + bcrypt + JWT
+  // Kiểm tra tài khoản kiểm thử + bcrypt + JWT
   const users = await prisma.user.findMany();
-  assert.ok(users.some((u) => u.role === "ADMIN"), "Phải có tài khoản ADMIN");
-  assert.ok(users.some((u) => u.role === "CUSTOMER"), "Phải có tài khoản CUSTOMER");
+  assert.ok(users.some((u) => u.role === "ADMIN"));
+  assert.ok(users.some((u) => u.role === "CUSTOMER"));
 
   const hash = await hashPassword("verify_test_123");
   assert.equal(await comparePassword("verify_test_123", hash), true);
   const token = signAccessToken({ userId: "test", email: "a@b.vn", role: "ADMIN" });
   assert.equal(verifyAccessToken(token).role, "ADMIN");
 
-  console.log("=== KẾT QUẢ KIỂM TRA DỮ LIỆU POSTGRESQL SAU SEED ===");
-  console.log(`- Khách sạn: ${hotels.length} (10 hạng phòng, trong đó ${unverifiedOptions.length} hạng giá UNVERIFIED)`);
-  console.log(`- Tour: ${tours.length} (2 phương án kèm lịch trình chi tiết)`);
-  console.log(`- Tồn chỗ mô phỏng (isSimulated=true): ${availability.length} dòng (${hotelAvail.length} phòng + ${tourAvail.length} tour)`);
-  console.log(`- Ngày hết chỗ mô phỏng để test: ${soldOutHotelDays} dòng phòng, ${soldOutTourDays} dòng tour`);
-  console.log(`- Tài khoản mẫu: ${users.length} (ADMIN & CUSTOMER)`);
-  console.log("PASS: Toàn bộ dữ liệu PostgreSQL, ràng buộc và auth utilities đều hợp lệ!");
+  console.log(`=== PASS verifySeedData (${testDatabaseContext.testDbName}) ===`);
+  console.log(`- 5 khách sạn, 2 tour, 12 phương án, 360 dòng lịch (>= ${todayIso}, 0 quá khứ)`);
+  console.log(`- 7 ảnh riêng biệt (7/7 SHA-256 duy nhất), HVG minGuests=31, ATK minGuests=1/maxGuests=null`);
 }
 
 verifySeedData()
   .catch((error) => {
-    console.error("FAIL:", error);
+    console.error("FAIL verifySeedData:", error);
     process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();
   });
-

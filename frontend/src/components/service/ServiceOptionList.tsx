@@ -63,6 +63,12 @@ export function ServiceOptionList({
                       {opt.name}
                     </h3>
                     {getPriceStatusBadge(opt.priceStatus)}
+                    {!isHotel && opt.minGuests > 1 && (
+                      <Badge variant="outline">Từ {opt.minGuests} khách</Badge>
+                    )}
+                    {!isHotel && opt.maxGuests !== null && (
+                      <Badge variant="outline">Tối đa {opt.maxGuests} khách</Badge>
+                    )}
                   </div>
 
                   {opt.priceNote && (

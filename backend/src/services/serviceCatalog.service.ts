@@ -190,6 +190,9 @@ export async function createAdminOption(
     priceStatus: input.priceStatus,
     priceNote: input.priceNote ?? null,
     sourceUrl: input.sourceUrl ?? null,
+    minGuests: input.minGuests,
+    maxGuests: input.maxGuests ?? null,
+    bookingRules: toJsonField(input.bookingRules),
     isActive: input.isActive,
   });
 
@@ -228,6 +231,17 @@ export async function updateAdminOption(
     );
   }
 
+  const nextMinGuests = input.minGuests ?? existing.minGuests;
+  const nextMaxGuests =
+    input.maxGuests !== undefined ? input.maxGuests : existing.maxGuests;
+  if (nextMaxGuests !== null && nextMaxGuests < nextMinGuests) {
+    throw new AppError(
+      400,
+      "INVALID_INPUT",
+      "Số khách tối đa (maxGuests) phải lớn hơn hoặc bằng số khách tối thiểu (minGuests)."
+    );
+  }
+
   const updated = await updateServiceOption(optionId, {
     ...(input.name !== undefined ? { name: input.name } : {}),
     ...(input.unitPriceVnd !== undefined
@@ -239,6 +253,11 @@ export async function updateAdminOption(
     ...(input.priceStatus !== undefined ? { priceStatus: input.priceStatus } : {}),
     ...(input.priceNote !== undefined ? { priceNote: input.priceNote } : {}),
     ...(input.sourceUrl !== undefined ? { sourceUrl: input.sourceUrl } : {}),
+    ...(input.minGuests !== undefined ? { minGuests: input.minGuests } : {}),
+    ...(input.maxGuests !== undefined ? { maxGuests: input.maxGuests } : {}),
+    ...(input.bookingRules !== undefined
+      ? { bookingRules: toJsonField(input.bookingRules) }
+      : {}),
     ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
   });
 

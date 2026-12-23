@@ -1,5 +1,9 @@
 import { httpClient } from "@/api/httpClient";
-import type { PriceStatus, ServiceType } from "@/api/serviceApi";
+import type {
+  OptionBookingRules,
+  PriceStatus,
+  ServiceType,
+} from "@/api/serviceApi";
 
 export interface CheckAvailabilityPayload {
   optionId: string;
@@ -13,10 +17,17 @@ export interface AvailabilityCheckResult {
   reason?: string;
   message?: string;
   remainingQuantity: number;
+  maxBookableQuantity?: number;
   unitPriceVnd: number | null;
+  priceStatus?: PriceStatus;
   nights: number | null;
   totalAmountVnd: number | null;
   isSimulated: boolean;
+  minGuests?: number;
+  maxGuests?: number | null;
+  bookingRules?: OptionBookingRules | null;
+  policyNotices?: string[];
+  addonEligible?: boolean | null;
 }
 
 export interface PriceChangedDetails {

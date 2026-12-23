@@ -153,6 +153,13 @@ export function HotelBookingForm({
     setFieldErrors(allErrors);
     if (Object.keys(allErrors).length > 0) return;
 
+    if (selectedOption?.priceStatus === "UNVERIFIED") {
+      setSubmitError(
+        "Hạng phòng này chưa có giá xác minh. Vui lòng liên hệ khách sạn để nhận báo giá, hệ thống chặn xác nhận đặt trực tuyến."
+      );
+      return;
+    }
+
     if (!availability?.available || availability.totalAmountVnd === null) {
       setSubmitError(
         availability?.message ||
@@ -241,6 +248,7 @@ export function HotelBookingForm({
               disabled={
                 submitting ||
                 checkingAvailability ||
+                selectedOption?.priceStatus === "UNVERIFIED" ||
                 !availability?.available ||
                 Boolean(priceChange)
               }

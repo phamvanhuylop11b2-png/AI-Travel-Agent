@@ -9,6 +9,7 @@ import {
   parseCalendarDate,
 } from "../utils/dateRange";
 import type { AvailabilityCheckInput } from "../validators/booking.validator";
+import { evaluateGuestPolicy, parseOptionBookingRules } from "./guestPolicy";
 
 export function resolveServiceDates(
   serviceType: string,
@@ -64,22 +65,35 @@ export async function checkAvailability(input: AvailabilityCheckInput) {
   }
 
   const isTour = option.service.type === "TOUR";
+  const bookingRules = parseOptionBookingRules(option.bookingRules);
   const { dates, nights } = resolveServiceDates(
     option.service.type,
     input.startDate,
     input.endDate
   );
 
+  const policyMeta = {
+    priceStatus: option.priceStatus,
+    minGuests: option.minGuests,
+    maxGuests: option.maxGuests,
+    bookingRules,
+  };
+
   if (option.unitPriceVnd === null || option.priceStatus === "UNVERIFIED") {
     return {
       available: false,
       reason: "PRICE_UNVERIFIED",
-      message: "Hạng phòng này chưa có giá xác minh, vui lòng liên hệ khách sạn.",
+      message:
+        "Hạng phòng này chưa có giá xác minh, vui lòng liên hệ khách sạn để nhận báo giá.",
       remainingQuantity: 0,
+      maxBookableQuantity: 0,
       unitPriceVnd: null,
       nights,
       totalAmountVnd: null,
       isSimulated: true,
+      policyNotices: [],
+      addonEligible: null,
+      ...policyMeta,
     };
   }
 
@@ -92,23 +106,57 @@ export async function checkAvailability(input: AvailabilityCheckInput) {
         ? `Ngày khởi hành ${formatDateVnIso(input.startDate)} không nằm trong lịch khởi hành của tour.`
         : "Một hoặc nhiều đêm trong khoảng ngày bạn chọn chưa mở lịch phòng.",
       remainingQuantity: 0,
+      maxBookableQuantity: 0,
       unitPriceVnd: Number(option.unitPriceVnd),
       nights,
       totalAmountVnd: null,
       isSimulated: rows.some((r) => r.isSimulated),
+      policyNotices: bookingRules?.childPricingNotice
+        ? [bookingRules.childPricingNotice]
+        : [],
+      addonEligible: null,
+      ...policyMeta,
     };
   }
 
   const remainingQuantity = Math.min(
     ...rows.map((r) => r.capacity - r.reservedCount)
   );
-  const available = remainingQuantity >= input.quantity;
+  const policy = evaluateGuestPolicy({
+    serviceType: option.service.type,
+    quantity: input.quantity,
+    minGuests: option.minGuests,
+    maxGuests: option.maxGuests,
+    remainingQuantity,
+    bookingRules,
+  });
+
   const unitPriceVnd = Number(option.unitPriceVnd);
+  const isSimulated = rows.some((r) => r.isSimulated);
+
+  if (policy.violation) {
+    return {
+      available: false,
+      reason: policy.violation.reason,
+      message: policy.violation.message,
+      remainingQuantity,
+      maxBookableQuantity: policy.maxBookableQuantity,
+      unitPriceVnd,
+      nights,
+      totalAmountVnd: null,
+      isSimulated,
+      policyNotices: policy.policyNotices,
+      addonEligible: policy.addonEligible,
+      ...policyMeta,
+    };
+  }
+
+  const available = remainingQuantity >= input.quantity;
   const multiplier = nights ?? 1;
   const totalAmountVnd = unitPriceVnd * input.quantity * multiplier;
 
   const insufficientMessage = isTour
-    ? `Không đủ chỗ tour cho ngày ${formatDateVnIso(input.startDate)} (còn lại ${remainingQuantity} chỗ, bạn chọn ${input.quantity} người).`
+    ? `Không đủ chỗ tour cho ngày ${formatDateVnIso(input.startDate)} (còn lại ${remainingQuantity} chỗ, bạn chọn ${input.quantity} người lớn).`
     : `Không đủ phòng trống cho toàn bộ kỳ lưu trú (còn tối đa ${remainingQuantity} phòng, bạn chọn ${input.quantity} phòng).`;
 
   return {
@@ -120,9 +168,13 @@ export async function checkAvailability(input: AvailabilityCheckInput) {
           message: insufficientMessage,
         }),
     remainingQuantity,
+    maxBookableQuantity: policy.maxBookableQuantity,
     unitPriceVnd,
     nights,
     totalAmountVnd,
-    isSimulated: rows.some((r) => r.isSimulated),
+    isSimulated,
+    policyNotices: policy.policyNotices,
+    addonEligible: policy.addonEligible,
+    ...policyMeta,
   };
 }

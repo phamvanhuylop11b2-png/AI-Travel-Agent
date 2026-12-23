@@ -5,11 +5,31 @@ export type PriceStatus = "VERIFIED" | "REFERENCE" | "UNVERIFIED";
 
 export interface ImageAttribution {
   title?: string;
+  alt?: string;
   author?: string;
   sourceName?: string;
-  sourceUrl?: string;
+  sourceUrl?: string | null;
   license?: string;
-  licenseUrl?: string;
+  licenseUrl?: string | null;
+  isIllustrative?: boolean;
+  isPlaceholder?: boolean;
+  label?: string;
+}
+
+export interface OptionalAddonRule {
+  name: string;
+  minGuests: number;
+  requiresSeparateRequest: boolean;
+  note: string;
+}
+
+export interface OptionBookingRules {
+  guestUnit?: "ADULT" | "GUEST" | "ROOM";
+  belowMinGuestsAction?: "CONTACT_FOR_QUOTE";
+  belowMinGuestsMessage?: string;
+  optionalAddon?: OptionalAddonRule;
+  childPricingSupported?: boolean;
+  childPricingNotice?: string;
 }
 
 export interface SourceLink {
@@ -39,6 +59,9 @@ export interface ServiceOption {
   priceStatus: PriceStatus;
   priceNote: string | null;
   sourceUrl: string | null;
+  minGuests: number;
+  maxGuests: number | null;
+  bookingRules: OptionBookingRules | null;
   isActive: boolean;
   scheduleDates?: TourScheduleDate[];
 }
@@ -51,7 +74,9 @@ export interface ServiceSummary {
   area: string;
   address: string | null;
   imageUrl: string | null;
+  imageAttribution: ImageAttribution | null;
   fromPriceVnd: number | null;
+  fromPriceStatus: PriceStatus;
   priceUnit: string;
   hasUnverifiedPrice: boolean;
   isActive: boolean;

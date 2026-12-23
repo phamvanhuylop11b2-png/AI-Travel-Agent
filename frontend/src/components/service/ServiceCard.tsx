@@ -15,6 +15,11 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   const isHotel = service.type === "HOTEL";
+  const imageAlt = service.imageAttribution?.alt || service.name;
+  const showIllustrativeBadge =
+    !service.imageUrl || service.imageAttribution?.isIllustrative !== false;
+  const imageBadgeLabel =
+    service.imageAttribution?.label || "Ảnh minh họa";
 
   return (
     <Link
@@ -22,7 +27,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
       className="surface-card service-card-link"
     >
       <div className="service-card-media">
-        <SafeImage src={service.imageUrl} alt={service.name} />
+        <SafeImage src={service.imageUrl} alt={imageAlt} />
         <div className="absolute left-3 top-3">
           <Badge variant={isHotel ? "default" : "secondary"}>
             {isHotel ? (
@@ -33,6 +38,13 @@ export function ServiceCard({ service }: ServiceCardProps) {
             <span>{formatServiceTypeLabel(service.type)}</span>
           </Badge>
         </div>
+        {showIllustrativeBadge && (
+          <div className="absolute bottom-2 right-2">
+            <Badge variant="outline" className="bg-white/90 text-[11px]">
+              {imageBadgeLabel}
+            </Badge>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
@@ -51,23 +63,36 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </p>
         )}
 
-        <div className="mt-auto border-t border-border pt-3">
+        <div className="mt-auto flex flex-col gap-1.5 border-t border-border pt-3">
           {service.fromPriceVnd !== null ? (
-            <div className="flex flex-wrap items-baseline gap-1">
-              <span className="text-xs text-muted-foreground">Từ</span>
-              <span className="text-base font-bold text-primary">
-                {formatCurrencyVnd(service.fromPriceVnd)}
-              </span>
-              <span className="text-xs text-muted-foreground">
-                {formatPriceUnitLabel(service.priceUnit)}
-              </span>
-            </div>
+            <>
+              <div className="flex flex-wrap items-baseline gap-1">
+                <span className="text-xs text-muted-foreground">Từ</span>
+                <span className="text-base font-bold text-primary">
+                  {formatCurrencyVnd(service.fromPriceVnd)}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {formatPriceUnitLabel(service.priceUnit)}
+                </span>
+              </div>
+              {service.fromPriceStatus === "REFERENCE" && (
+                <Badge variant="secondary" className="w-fit text-[11px]">
+                  Giá tham khảo
+                </Badge>
+              )}
+              {service.fromPriceStatus === "VERIFIED" && (
+                <Badge variant="success" className="w-fit text-[11px]">
+                  Giá đã xác minh
+                </Badge>
+              )}
+            </>
           ) : (
-            <Badge variant="warning">Giá chưa xác minh — Liên hệ</Badge>
+            <Badge variant="warning" className="w-fit">
+              Giá chưa xác minh — Liên hệ
+            </Badge>
           )}
         </div>
       </div>
     </Link>
   );
 }
-

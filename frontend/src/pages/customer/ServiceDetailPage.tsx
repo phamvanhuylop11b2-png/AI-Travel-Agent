@@ -91,9 +91,16 @@ export function ServiceDetailPage() {
         <div className="relative aspect-[16/9] max-h-[420px] w-full bg-muted">
           <SafeImage
             src={service.imageUrl}
-            alt={service.name}
+            alt={service.imageAttribution?.alt || service.name}
             className="h-full w-full object-cover"
           />
+          {(!service.imageUrl || service.imageAttribution?.isIllustrative !== false) && (
+            <div className="absolute bottom-3 right-3">
+              <Badge variant="outline" className="bg-white/92">
+                {service.imageAttribution?.label || "Ảnh minh họa"}
+              </Badge>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-3 p-6">
@@ -125,13 +132,32 @@ export function ServiceDetailPage() {
             {service.name}
           </h1>
 
-          {service.imageAttribution?.author && (
+          {service.imageAttribution && (
             <p className="text-xs text-muted-foreground">
-              Ảnh minh họa: {service.imageAttribution.title || "Ảnh khu vực"} — Tác
-              giả: {service.imageAttribution.author}
-              {service.imageAttribution.license
-                ? ` (${service.imageAttribution.license})`
+              {service.imageAttribution.label || "Ảnh minh họa"}:{" "}
+              {service.imageAttribution.title || service.name}
+              {service.imageAttribution.author
+                ? ` — Nguồn/Tác giả: ${service.imageAttribution.author}`
                 : ""}
+              {service.imageAttribution.sourceName
+                ? ` (${service.imageAttribution.sourceName})`
+                : ""}
+              {service.imageAttribution.license
+                ? ` · Giấy phép: ${service.imageAttribution.license}`
+                : ""}
+              {service.imageAttribution.sourceUrl && (
+                <>
+                  {" · "}
+                  <a
+                    href={service.imageAttribution.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-primary underline"
+                  >
+                    Xem nguồn ảnh
+                  </a>
+                </>
+              )}
               .
             </p>
           )}

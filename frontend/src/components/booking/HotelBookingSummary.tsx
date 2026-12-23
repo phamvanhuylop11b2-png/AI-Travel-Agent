@@ -85,8 +85,10 @@ export function HotelBookingSummary({
             )}
 
             {availability.isSimulated && (
-              <Badge variant="outline">Tồn phòng mô phỏng kiểm thử</Badge>
+              <Badge variant="outline">Tồn phòng mô phỏng</Badge>
             )}
+            {(availability.priceStatus ?? selectedOption?.priceStatus) ===
+              "REFERENCE" && <Badge variant="secondary">Giá tham khảo</Badge>}
           </div>
 
           {!availability.available && availability.message && (
@@ -140,7 +142,12 @@ export function HotelBookingSummary({
             </div>
             <div className="booking-summary-row booking-summary-total">
               <dt className="font-bold text-foreground">
-                Tổng tiền (máy chủ tính)
+                Tổng tiền (
+                {(availability.priceStatus ?? selectedOption?.priceStatus) ===
+                "REFERENCE"
+                  ? "giá tham khảo"
+                  : "máy chủ tính"}
+                )
               </dt>
               <dd className="text-lg font-bold text-primary">
                 {availability.totalAmountVnd !== null

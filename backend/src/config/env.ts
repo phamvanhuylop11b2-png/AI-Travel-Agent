@@ -8,6 +8,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
   DATABASE_URL: z.string().min(1, "Thiếu biến môi trường DATABASE_URL"),
+  TEST_DATABASE_URL: z.string().optional(),
   JWT_SECRET: z
     .string()
     .min(16, "JWT_SECRET phải có ít nhất 16 ký tự"),

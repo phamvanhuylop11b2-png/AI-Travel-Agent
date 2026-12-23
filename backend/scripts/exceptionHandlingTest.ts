@@ -1,3 +1,4 @@
+import "./setupTestEnv";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import type { AddressInfo } from "node:net";
@@ -8,6 +9,7 @@ import {
   runParallelRaceRounds,
 } from "./exceptionConcurrencyChecks";
 import { apiRequest } from "./httpTestClient";
+import { testDatabaseContext } from "./setupTestEnv";
 
 async function setCapacity(
   baseUrl: string,
@@ -41,6 +43,11 @@ async function runExceptionHandlingTests() {
   const tempBookingIds: string[] = [];
 
   try {
+    const dbRows = await prisma.$queryRaw<Array<{ current_database: string }>>`
+      SELECT current_database()
+    `;
+    assert.equal(dbRows[0]?.current_database, testDatabaseContext.testDbName);
+
     const loginRes = await apiRequest(baseUrl, "POST", "/api/v1/auth/login", {
       body: { email: adminEmail, password: adminPassword },
     });
