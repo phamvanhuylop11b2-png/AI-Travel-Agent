@@ -154,6 +154,13 @@
   padding: 1rem;
 }
 
+.recovery-panel {
+  border-radius: 0.5rem;
+  border: 1px solid #d97706;
+  background-color: #fef3c7;
+  padding: 1rem;
+}
+
 .skeleton-pulse {
   background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
   background-size: 200% 100%;

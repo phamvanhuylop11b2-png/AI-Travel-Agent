@@ -6,6 +6,7 @@ import {
   Mail,
   Phone,
   User,
+  XCircle,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -50,25 +51,54 @@ export function BookingSuccessPage() {
   }
 
   const isTour = booking.service.type === "TOUR";
+  const isCancelled = booking.status === "CANCELLED";
+  const isConfirmed = booking.status === "CONFIRMED";
+
+  const statusBadgeVariant = isCancelled
+    ? "destructive"
+    : isConfirmed
+      ? "success"
+      : "warning";
+
+  const statusLabel = isCancelled
+    ? `Trạng thái: Đã hủy (${booking.status})`
+    : isConfirmed
+      ? `Trạng thái: Đã xác nhận (${booking.status})`
+      : `Trạng thái: ${booking.status}`;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <section className="surface-card flex flex-col items-center gap-3 p-6 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-          <CheckCircle2 className="h-8 w-8" />
+        <div
+          className={
+            isCancelled
+              ? "flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600"
+              : "flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+          }
+        >
+          {isCancelled ? (
+            <XCircle className="h-8 w-8" />
+          ) : (
+            <CheckCircle2 className="h-8 w-8" />
+          )}
         </div>
         <h1 className="text-2xl font-bold text-foreground">
-          {isTour ? "Đặt tour thành công" : "Đặt phòng thành công"}
+          {isCancelled
+            ? isTour
+              ? "Đơn đặt tour đã bị hủy"
+              : "Đơn đặt phòng đã bị hủy"
+            : isTour
+              ? "Đặt tour thành công"
+              : "Đặt phòng thành công"}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Đơn đặt {isTour ? "tour" : "phòng"} của bạn đã được ghi nhận trên hệ
-          thống. Vui lòng lưu lại mã đơn bên dưới để tra cứu khi cần.
+          {isCancelled
+            ? `Đơn đặt ${isTour ? "tour" : "phòng"} này đã được hủy bởi quản trị viên; số ${isTour ? "chỗ" : "phòng"} tương ứng đã được hoàn trả về lịch và đơn giá lịch sử vẫn được giữ nguyên.`
+            : `Đơn đặt ${isTour ? "tour" : "phòng"} của bạn đã được ghi nhận trên hệ thống. Vui lòng lưu lại mã đơn bên dưới để tra cứu khi cần.`}
         </p>
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
-          <Badge variant="success">
-            Trạng thái: Đã xác nhận ({booking.status})
-          </Badge>
+          <Badge variant={statusBadgeVariant}>{statusLabel}</Badge>
           <Badge variant="outline">Nguồn đặt: {booking.source}</Badge>
           {booking.option.priceStatus === "REFERENCE" && (
             <Badge variant="secondary">Giá tham khảo</Badge>

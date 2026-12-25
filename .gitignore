@@ -22,6 +22,9 @@ test-llm/
 *.pdf
 ~$*
 
+# Ảnh minh chứng kiểm thử có chứa giao diện/dữ liệu thử (không đẩy lên Git)
+MinhChung/
+
 # Logs & tệp hệ điều hành
 *.log
 npm-debug.log*

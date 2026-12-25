@@ -17,6 +17,7 @@ export async function runIdempotencySuite(
   bookingIdsToCleanup: string[]
 ): Promise<{ replayAttempts: number; dbBookingsCreated: number; reservedCount: number }> {
   const sameKey = crypto.randomUUID();
+  const sameSession = crypto.randomUUID();
   const payload = {
     optionId: hotelOptionId,
     startDate: "2027-01-20",
@@ -31,14 +32,14 @@ export async function runIdempotencySuite(
     },
   };
 
-  // 2 yêu cầu song song đầu tiên + 3 yêu cầu gửi lại nối tiếp = tổng 5 lần cùng 1 Idempotency-Key
+  // 2 yêu cầu song song đầu tiên + 3 yêu cầu gửi lại nối tiếp = tổng 5 lần cùng 1 Idempotency-Key & X-Booking-Session
   const parallelTwo = await Promise.all([
     apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-      headers: { "Idempotency-Key": sameKey },
+      headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
       body: payload,
     }),
     apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-      headers: { "Idempotency-Key": sameKey },
+      headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
       body: payload,
     }),
   ]);
@@ -47,7 +48,7 @@ export async function runIdempotencySuite(
   for (let i = 0; i < 3; i += 1) {
     sequentialThree.push(
       await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-        headers: { "Idempotency-Key": sameKey },
+        headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
         body: payload,
       })
     );
@@ -78,14 +79,14 @@ export async function runIdempotencySuite(
 
   // Cùng key nhưng đổi số lượng hoặc đổi tên liên hệ -> 409 IDEMPOTENCY_KEY_REUSED
   const reusedDiffQty = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-    headers: { "Idempotency-Key": sameKey },
+    headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
     body: { ...payload, quantity: 3, expectedTotalVnd: 2250000 },
   });
   assert.equal(reusedDiffQty.status, 409);
   assert.equal(reusedDiffQty.body.error.code, "IDEMPOTENCY_KEY_REUSED");
 
   const reusedDiffName = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-    headers: { "Idempotency-Key": sameKey },
+    headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
     body: {
       ...payload,
       contact: { ...payload.contact, name: "Khách Đổi Tên" },
@@ -100,7 +101,7 @@ export async function runIdempotencySuite(
     data: { createdAt: new Date(Date.now() - 25 * 60 * 60 * 1000) },
   });
   const expiredRes = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-    headers: { "Idempotency-Key": sameKey },
+    headers: { "Idempotency-Key": sameKey, "X-Booking-Session": sameSession },
     body: payload,
   });
   assert.equal(expiredRes.status, 409);

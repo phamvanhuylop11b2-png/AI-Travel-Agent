@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ServiceOption } from "@/api/serviceApi";
 import { getTodayVietnamIso } from "@/utils/formatDate";
 import {
@@ -8,7 +8,9 @@ import {
 
 export function useTourSelectionState(
   options: ServiceOption[],
-  selectedOptionId: string
+  selectedOptionId: string,
+  liveRemainingByDate?: Record<string, number>,
+  initialSelection?: { startDate?: string; quantity?: number }
 ) {
   const todayIso = useMemo(() => getTodayVietnamIso(), []);
 
@@ -23,8 +25,16 @@ export function useTourSelectionState(
 
   const scheduleDates = useMemo(
     () =>
-      (selectedOption?.scheduleDates ?? []).filter((item) => item.date >= todayIso),
-    [selectedOption, todayIso]
+      (selectedOption?.scheduleDates ?? [])
+        .filter((item) => item.date >= todayIso)
+        .map((item) => {
+          const liveKey = `${selectedOptionId}:${item.date}`;
+          const liveRemaining = liveRemainingByDate?.[liveKey];
+          return liveRemaining !== undefined
+            ? { ...item, remainingQuantity: liveRemaining }
+            : item;
+        }),
+    [selectedOption, selectedOptionId, todayIso, liveRemainingByDate]
   );
   const allowedDates = useMemo(
     () => scheduleDates.map((item) => item.date),
@@ -36,11 +46,19 @@ export function useTourSelectionState(
     return firstEnough?.date ?? firstOpen?.date ?? scheduleDates[0]?.date ?? todayIso;
   }, [scheduleDates, minGuests, todayIso]);
 
-  const [startDate, setStartDate] = useState<string>(defaultDepartureDate);
-  const [quantityText, setQuantityText] = useState<string>(() => String(minGuests));
+  const [startDate, setStartDate] = useState<string>(
+    () => initialSelection?.startDate || defaultDepartureDate
+  );
+  const [quantityText, setQuantityText] = useState<string>(() =>
+    String(initialSelection?.quantity ?? minGuests)
+  );
+  const prevOptionIdRef = useRef<string>(selectedOptionId);
 
   useEffect(() => {
-    setQuantityText(String(minGuests));
+    if (prevOptionIdRef.current !== selectedOptionId) {
+      prevOptionIdRef.current = selectedOptionId;
+      setQuantityText(String(minGuests));
+    }
   }, [selectedOptionId, minGuests]);
 
   useEffect(() => {

@@ -4,6 +4,10 @@ import type {
   PriceStatus,
   ServiceType,
 } from "@/api/serviceApi";
+import {
+  getOrCreateBookingSessionId,
+  saveBookingSessionId,
+} from "@/utils/bookingPendingStorage";
 
 export interface CheckAvailabilityPayload {
   optionId: string;
@@ -113,6 +117,50 @@ export async function checkServiceAvailability(
 
 export const checkHotelAvailability = checkServiceAvailability;
 
+export interface BookingStatusSummary {
+  id: string;
+  optionId: string;
+  source: "MANUAL" | "CHAT";
+  status: string;
+  startDate: string;
+  endDate: string | null;
+  nights: number | null;
+  quantity: number;
+  unitPriceVnd: number;
+  totalAmountVnd: number;
+  service: {
+    id: string;
+    code: string;
+    type: ServiceType;
+    name: string;
+    area: string;
+  };
+  option: {
+    id: string;
+    code: string;
+    name: string;
+    priceStatus: PriceStatus;
+  };
+  requestKey: string;
+  createdAt: string;
+}
+
+export interface LookupBookingByKeyPayload {
+  requestKey: string;
+  optionId: string;
+  startDate: string;
+  endDate?: string | null;
+  quantity: number;
+  submittedAt?: string;
+}
+
+export interface LookupBookingByKeyResult {
+  lookupStatus: "FOUND" | "NOT_FOUND_YET" | "EXPIRED";
+  booking: BookingStatusSummary | null;
+  keyExpired: boolean;
+  message: string;
+}
+
 export async function createManualBooking(
   payload: CreateManualBookingPayload,
   idempotencyKey: string
@@ -131,19 +179,54 @@ export async function createManualBooking(
     body.expectedTotalVnd = payload.expectedTotalVnd;
   }
 
-  const res = await httpClient.post<{ data: BookingDetail }>(
+  const res = await httpClient.post<{
+    data: BookingDetail;
+    meta?: { bookingSession?: string };
+  }>(
     "/bookings",
     body,
     {
       headers: {
         "Idempotency-Key": idempotencyKey,
+        "X-Booking-Session": getOrCreateBookingSessionId(),
+      },
+    }
+  );
+  if (res.data.meta?.bookingSession) {
+    saveBookingSessionId(res.data.meta.bookingSession);
+  }
+  return res.data.data;
+}
+
+export const createManualHotelBooking = createManualBooking;
+
+export async function lookupBookingByKey(
+  payload: LookupBookingByKeyPayload
+): Promise<LookupBookingByKeyResult> {
+  const body: Record<string, unknown> = {
+    requestKey: payload.requestKey,
+    optionId: payload.optionId,
+    startDate: payload.startDate,
+    quantity: payload.quantity,
+  };
+  if (payload.endDate) {
+    body.endDate = payload.endDate;
+  }
+  if (payload.submittedAt) {
+    body.submittedAt = payload.submittedAt;
+  }
+
+  const res = await httpClient.post<{ data: LookupBookingByKeyResult }>(
+    "/bookings/lookup-by-key",
+    body,
+    {
+      headers: {
+        "X-Booking-Session": getOrCreateBookingSessionId(),
       },
     }
   );
   return res.data.data;
 }
-
-export const createManualHotelBooking = createManualBooking;
 
 export async function fetchBookingById(
   id: string,
@@ -151,7 +234,12 @@ export async function fetchBookingById(
 ): Promise<BookingDetail> {
   const res = await httpClient.get<{ data: BookingDetail }>(
     `/bookings/${encodeURIComponent(id)}`,
-    { signal }
+    {
+      signal,
+      headers: {
+        "X-Booking-Session": getOrCreateBookingSessionId(),
+      },
+    }
   );
   return res.data.data;
 }

@@ -9,7 +9,6 @@ import {
 import {
   createBookingTx,
   findAdminBookings,
-  findBookingById,
   findBookingByRequestKey,
   findBookingByRequestKeyTx,
 } from "../repositories/booking.repository";
@@ -27,37 +26,49 @@ import type {
 } from "../validators/booking.validator";
 import { resolveServiceDates } from "./availability.service";
 import {
+  assertExpectedTotalMatches,
+  deriveServerSessionForRequestKey,
+  resolveBookingSessionId,
   resolveExistingIdempotentBooking,
-  resolveExpectedTotalVnd,
   resolveRequestKey,
+  resolveRequestOwner,
+  type BookingSource,
 } from "./bookingIdempotency";
 import { assertGuestPolicy, parseOptionBookingRules } from "./guestPolicy";
 
 export interface BookingRequestContext {
   userId?: string;
+  source?: BookingSource;
   idempotencyKeyHeader?: string;
-}
-
-function formatVndText(amount: number): string {
-  return `${new Intl.NumberFormat("vi-VN").format(amount)} ₫`;
+  bookingSessionHeader?: string;
 }
 
 export async function createBooking(
   input: CreateBookingInput,
   context: BookingRequestContext
 ) {
+  const resolvedSource: BookingSource = context.source ?? "MANUAL";
   const requestKey = resolveRequestKey(context.idempotencyKeyHeader);
-  const requestOwner = context.userId
-    ? `user:${context.userId}`
-    : `guest:${input.contact.phone}`;
+  const providedSessionId = resolveBookingSessionId(context.bookingSessionHeader);
+  const bookingSessionId = context.userId
+    ? undefined
+    : providedSessionId ?? deriveServerSessionForRequestKey(requestKey);
+  const requestOwner = resolveRequestOwner({
+    userId: context.userId,
+    bookingSessionId,
+  });
 
   const existingBeforeTx = await findBookingByRequestKey(requestKey);
   if (existingBeforeTx) {
-    return resolveExistingIdempotentBooking(
-      existingBeforeTx,
-      input,
-      requestOwner
-    );
+    return {
+      ...resolveExistingIdempotentBooking(
+        existingBeforeTx,
+        input,
+        requestOwner,
+        resolvedSource
+      ),
+      bookingSessionId,
+    };
   }
 
   try {
@@ -87,11 +98,15 @@ export async function createBooking(
               requestKey
             );
             if (existingInsideTx) {
-              return resolveExistingIdempotentBooking(
-                existingInsideTx,
-                input,
-                requestOwner
-              );
+              return {
+                ...resolveExistingIdempotentBooking(
+                  existingInsideTx,
+                  input,
+                  requestOwner,
+                  resolvedSource
+                ),
+                bookingSessionId,
+              };
             }
 
             if (
@@ -187,28 +202,13 @@ export async function createBooking(
             const unitPriceVnd = lockedOption.unit_price_vnd;
             const totalAmountVnd =
               unitPriceVnd * BigInt(input.quantity) * BigInt(nights ?? 1);
-            const expectedTotal = resolveExpectedTotalVnd(input);
 
-            if (
-              expectedTotal !== undefined &&
-              BigInt(expectedTotal) !== totalAmountVnd
-            ) {
-              const currentTotal = Number(totalAmountVnd);
-              const currentUnit = Number(unitPriceVnd);
-              throw new AppError(
-                409,
-                "PRICE_CHANGED",
-                `Giá dịch vụ đã thay đổi từ ${formatVndText(expectedTotal)} thành ${formatVndText(currentTotal)}. Vui lòng kiểm tra và xác nhận lại với giá mới.`,
-                undefined,
-                {
-                  expectedTotalVnd: expectedTotal,
-                  currentUnitPriceVnd: currentUnit,
-                  currentTotalAmountVnd: currentTotal,
-                  nights,
-                  quantity: input.quantity,
-                }
-              );
-            }
+            assertExpectedTotalMatches({
+              input,
+              unitPriceVnd,
+              totalAmountVnd,
+              nights,
+            });
 
             // Cập nhật nguyên tử có điều kiện để tuyệt đối không bao giờ vượt sức chứa
             const updatedRows = await incrementReservedCountTx(
@@ -236,7 +236,7 @@ export async function createBooking(
             const created = await createBookingTx(tx, {
               optionId: lockedOption.option_id,
               userId: context.userId ?? null,
-              source: input.source,
+              source: resolvedSource,
               startDate: parseCalendarDate(input.startDate, "startDate"),
               endDate: endDateObj,
               quantity: input.quantity,
@@ -253,6 +253,7 @@ export async function createBooking(
             return {
               booking: serializeBooking(created),
               replayed: false,
+              bookingSessionId,
             };
           },
           { maxWait: 15000, timeout: 15000 }
@@ -266,23 +267,19 @@ export async function createBooking(
     ) {
       const committed = await findBookingByRequestKey(requestKey);
       if (committed) {
-        return resolveExistingIdempotentBooking(
-          committed,
-          input,
-          requestOwner
-        );
+        return {
+          ...resolveExistingIdempotentBooking(
+            committed,
+            input,
+            requestOwner,
+            resolvedSource
+          ),
+          bookingSessionId,
+        };
       }
     }
     throw error;
   }
-}
-
-export async function getBookingById(id: string) {
-  const booking = await findBookingById(id);
-  if (!booking) {
-    throw new AppError(404, "BOOKING_NOT_FOUND", "Không tìm thấy đơn đặt dịch vụ.");
-  }
-  return serializeBooking(booking);
 }
 
 export async function listAdminBookings(query: AdminBookingListQuery) {

@@ -1,24 +1,21 @@
-import { Clock, Compass, Loader2 } from "lucide-react";
-import { useMemo, useState, type FormEvent } from "react";
+import { Clock, Compass } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { ServiceOption } from "@/api/serviceApi";
 import { BookingContactFields } from "@/components/booking/BookingContactFields";
-import { BookingExceptionBanner } from "@/components/booking/BookingExceptionBanner";
-import { PriceChangedAlert } from "@/components/booking/PriceChangedAlert";
+import { BookingSubmitFeedback } from "@/components/booking/BookingSubmitFeedback";
 import { TourBookingSummary } from "@/components/booking/TourBookingSummary";
 import { TourScheduleFields } from "@/components/booking/TourScheduleFields";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { useBookingContactForm } from "@/hooks/useBookingContactForm";
 import { useManualBookingSubmit } from "@/hooks/useManualBookingSubmit";
 import { useTourAvailability } from "@/hooks/useTourAvailability";
 import { useTourSelectionState } from "@/hooks/useTourSelectionState";
+import { loadPendingBooking } from "@/utils/bookingPendingStorage";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
-import { validateContactFields } from "@/utils/validateBookingForm";
-import {
-  validateTourBookingForm,
-  type TourBookingFieldErrors,
-} from "@/utils/validateTourBooking";
+import { validateTourBookingForm } from "@/utils/validateTourBooking";
 
 interface TourBookingFormProps {
+  serviceId: string;
   tourName: string;
   durationDays: number | null;
   conditions: string | null;
@@ -28,6 +25,7 @@ interface TourBookingFormProps {
 }
 
 export function TourBookingForm({
+  serviceId,
   tourName,
   durationDays,
   conditions,
@@ -35,32 +33,31 @@ export function TourBookingForm({
   selectedOptionId,
   onSelectOptionId,
 }: TourBookingFormProps) {
-  const {
-    todayIso,
-    selectedOption,
-    minGuests,
-    maxGuests,
-    bookingRules,
-    scheduleDates,
-    allowedDates,
-    selectedSchedule,
-    guestPolicy,
-    startDate,
-    setStartDate,
-    quantityText,
-    setQuantityText,
-    selectionErrors,
-  } = useTourSelectionState(options, selectedOptionId);
+  const restored = useMemo(() => loadPendingBooking(serviceId), [serviceId]);
+  const [liveRemainingByDate, setLiveRemainingByDate] = useState<
+    Record<string, number>
+  >({});
 
-  const [contactName, setContactName] = useState<string>("");
-  const [contactPhone, setContactPhone] = useState<string>("");
-  const [contactEmail, setContactEmail] = useState<string>("");
-  const [fieldErrors, setFieldErrors] = useState<TourBookingFieldErrors>({});
+  const initialSelection = useMemo(
+    () =>
+      restored
+        ? { startDate: restored.startDate, quantity: restored.quantity }
+        : undefined,
+    [restored]
+  );
 
-  const parsedQuantity = Number(quantityText);
+  const selection = useTourSelectionState(
+    options,
+    selectedOptionId,
+    liveRemainingByDate,
+    initialSelection
+  );
+  const contact = useBookingContactForm();
+
+  const parsedQuantity = Number(selection.quantityText);
   const canQueryBackend =
     Boolean(selectedOptionId) &&
-    !selectionErrors.startDate &&
+    !selection.selectionErrors.startDate &&
     Number.isInteger(parsedQuantity) &&
     parsedQuantity >= 1;
 
@@ -71,93 +68,112 @@ export function TourBookingForm({
     recheck,
   } = useTourAvailability({
     optionId: selectedOptionId,
-    startDate,
+    startDate: selection.startDate,
     quantity: canQueryBackend ? parsedQuantity : 1,
     enabled: canQueryBackend,
   });
+
+  // Đồng bộ số chỗ mới nhất từ recheck() sang dropdown ngày khởi hành và khung chọn số khách
+  useEffect(() => {
+    if (!availability || !selectedOptionId || !selection.startDate) return;
+    if (availability.reason === "SCHEDULE_NOT_OPEN") return;
+    const key = `${selectedOptionId}:${selection.startDate}`;
+    setLiveRemainingByDate((prev) =>
+      prev[key] === availability.remainingQuantity
+        ? prev
+        : { ...prev, [key]: availability.remainingQuantity }
+    );
+  }, [availability, selectedOptionId, selection.startDate]);
 
   const contentFingerprint = useMemo(
     () =>
       [
         selectedOptionId,
-        startDate,
-        quantityText,
-        contactName.trim(),
-        contactPhone.trim(),
-        contactEmail.trim(),
+        selection.startDate,
+        selection.quantityText,
+        contact.trimmedContact.name,
+        contact.trimmedContact.phone,
+        contact.trimmedContact.email,
       ].join("|"),
-    [selectedOptionId, startDate, quantityText, contactName, contactPhone, contactEmail]
+    [
+      selectedOptionId,
+      selection.startDate,
+      selection.quantityText,
+      contact.trimmedContact.name,
+      contact.trimmedContact.phone,
+      contact.trimmedContact.email,
+    ]
   );
 
-  const {
-    submitting,
-    submitError,
-    priceChange,
-    submitBooking,
-    setSubmitError,
-    dismissPriceChange,
-  } = useManualBookingSubmit({
+  const submit = useManualBookingSubmit({
+    serviceId,
+    serviceType: "TOUR",
     contentFingerprint,
     onRefreshAvailability: recheck,
   });
 
-  const handleContactBlur = (
-    field: "contactName" | "contactPhone" | "contactEmail"
-  ) => {
-    const contactErrs = validateContactFields({
-      contactName,
-      contactPhone,
-      contactEmail,
-    });
-    setFieldErrors((prev) => ({ ...prev, [field]: contactErrs[field] }));
-  };
-
   const buildPayload = (expectedTotalVnd?: number) => ({
-    optionId: selectedOptionId,
-    startDate,
-    quantity: parsedQuantity,
+    optionId: submit.pendingBooking?.optionId ?? selectedOptionId,
+    startDate: submit.pendingBooking?.startDate ?? selection.startDate,
+    quantity: submit.pendingBooking?.quantity ?? parsedQuantity,
     ...(expectedTotalVnd !== undefined ? { expectedTotalVnd } : {}),
     source: "MANUAL" as const,
-    contact: {
-      name: contactName.trim(),
-      phone: contactPhone.trim(),
-      email: contactEmail.trim(),
-    },
+    contact: contact.trimmedContact,
   });
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting) return;
+    if (submit.submitting || submit.pendingBooking) return;
 
     const allErrors = validateTourBookingForm(
       {
         optionId: selectedOptionId,
-        startDate,
-        quantity: quantityText,
-        contactName,
-        contactPhone,
-        contactEmail,
+        startDate: selection.startDate,
+        quantity: selection.quantityText,
+        contactName: contact.contactName,
+        contactPhone: contact.contactPhone,
+        contactEmail: contact.contactEmail,
       },
-      allowedDates.length > 0 ? allowedDates : undefined,
-      guestPolicy
+      selection.allowedDates.length > 0 ? selection.allowedDates : undefined,
+      selection.guestPolicy
     );
-    setFieldErrors(allErrors);
+    contact.setContactErrors({
+      contactName: allErrors.contactName,
+      contactPhone: allErrors.contactPhone,
+      contactEmail: allErrors.contactEmail,
+    });
     if (Object.keys(allErrors).length > 0) return;
 
     if (!availability?.available || availability.totalAmountVnd === null) {
-      setSubmitError(
+      submit.setSubmitError(
         availability?.message ||
           "Ngày khởi hành hoặc số lượng khách chưa đủ điều kiện đặt trực tuyến."
       );
       return;
     }
 
-    await submitBooking(buildPayload(availability.totalAmountVnd));
+    await submit.submitBooking(buildPayload(availability.totalAmountVnd));
   };
 
   const handleConfirmNewPrice = async () => {
-    if (!priceChange || submitting) return;
-    await submitBooking(buildPayload(priceChange.currentTotalAmountVnd));
+    if (!submit.priceChange || submit.submitting) return;
+    await submit.submitBooking(
+      buildPayload(submit.priceChange.currentTotalAmountVnd),
+      { isConfirmingNewPrice: true }
+    );
+  };
+
+  const handleRetryPending = async () => {
+    await submit.retryPendingSubmit((confirmedTotal) => {
+      const contactErrs = contact.validateContactNow();
+      if (Object.keys(contactErrs).length > 0) {
+        submit.setSubmitError(
+          "Vui lòng nhập lại họ tên, số điện thoại và email trước khi bấm Thử lại (hoặc bấm Kiểm tra trạng thái đơn ngay)."
+        );
+        return null;
+      }
+      return buildPayload(confirmedTotal);
+    });
   };
 
   if (options.length === 0) return null;
@@ -177,15 +193,15 @@ export function TourBookingForm({
               <span>{durationDays} ngày</span>
             </Badge>
           )}
-          {selectedOption?.priceStatus === "REFERENCE" && (
+          {selection.selectedOption?.priceStatus === "REFERENCE" && (
             <Badge variant="secondary">Giá tham khảo</Badge>
           )}
         </div>
         <p className="text-sm text-muted-foreground">
           <strong className="text-foreground">{tourName}</strong>
-          {selectedOption?.unitPriceVnd !== null &&
-          selectedOption?.unitPriceVnd !== undefined
-            ? ` — Đơn giá tham khảo: ${formatCurrencyVnd(selectedOption.unitPriceVnd)} / người lớn.`
+          {selection.selectedOption?.unitPriceVnd !== null &&
+          selection.selectedOption?.unitPriceVnd !== undefined
+            ? ` — Đơn giá tham khảo: ${formatCurrencyVnd(selection.selectedOption.unitPriceVnd)} / người lớn.`
             : "."}{" "}
           {conditions ?? ""}
         </p>
@@ -200,75 +216,72 @@ export function TourBookingForm({
           <TourScheduleFields
             options={options}
             selectedOptionId={selectedOptionId}
-            scheduleDates={scheduleDates}
-            todayIso={todayIso}
-            startDate={startDate}
-            quantityText={quantityText}
-            minGuests={minGuests}
-            maxGuests={maxGuests}
-            remainingForSelectedDate={selectedSchedule?.remainingQuantity ?? null}
-            bookingRules={bookingRules}
-            errors={selectionErrors}
+            scheduleDates={selection.scheduleDates}
+            todayIso={selection.todayIso}
+            startDate={selection.startDate}
+            quantityText={selection.quantityText}
+            minGuests={selection.minGuests}
+            maxGuests={selection.maxGuests}
+            remainingForSelectedDate={
+              availability?.remainingQuantity ??
+              selection.selectedSchedule?.remainingQuantity ??
+              null
+            }
+            bookingRules={selection.bookingRules}
+            errors={selection.selectionErrors}
             onSelectOptionId={onSelectOptionId}
-            onStartDateChange={setStartDate}
-            onQuantityChange={setQuantityText}
+            onStartDateChange={selection.setStartDate}
+            onQuantityChange={selection.setQuantityText}
           />
 
           <BookingContactFields
-            contactName={contactName}
-            contactPhone={contactPhone}
-            contactEmail={contactEmail}
-            errors={fieldErrors}
-            onChangeName={setContactName}
-            onChangePhone={setContactPhone}
-            onChangeEmail={setContactEmail}
-            onBlurField={handleContactBlur}
+            contactName={contact.contactName}
+            contactPhone={contact.contactPhone}
+            contactEmail={contact.contactEmail}
+            errors={contact.contactErrors}
+            onChangeName={contact.setContactName}
+            onChangePhone={contact.setContactPhone}
+            onChangeEmail={contact.setContactEmail}
+            onBlurField={contact.handleContactBlur}
           />
 
-          {priceChange && (
-            <PriceChangedAlert
-              serviceType="TOUR"
-              details={priceChange}
-              submitting={submitting}
-              onConfirmNewPrice={() => void handleConfirmNewPrice()}
-              onDismiss={dismissPriceChange}
-            />
-          )}
-
-          <BookingExceptionBanner serviceType="TOUR" error={submitError} />
-
-          <div>
-            <Button
-              type="submit"
-              size="lg"
-              className="w-full sm:w-auto"
-              disabled={
-                submitting ||
-                checkingAvailability ||
-                !availability?.available ||
-                Boolean(priceChange) ||
-                Object.keys(selectionErrors).length > 0
-              }
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Đang xử lý...</span>
-                </>
-              ) : (
-                <span>Xác nhận đặt tour</span>
-              )}
-            </Button>
-          </div>
+          <BookingSubmitFeedback
+            serviceType="TOUR"
+            submitLabel="Xác nhận đặt tour"
+            submitDisabled={
+              submit.submitting ||
+              checkingAvailability ||
+              !availability?.available ||
+              Boolean(submit.priceChange) ||
+              Boolean(submit.pendingBooking) ||
+              Object.keys(selection.selectionErrors).length > 0
+            }
+            submitting={submit.submitting}
+            checkingStatus={submit.checkingStatus}
+            priceChange={submit.priceChange}
+            pendingBooking={submit.pendingBooking}
+            submitError={submit.submitError}
+            lookupMessage={submit.lookupMessage}
+            lookupError={submit.lookupError}
+            onConfirmNewPrice={() => void handleConfirmNewPrice()}
+            onDismissPriceChange={submit.dismissPriceChange}
+            onCheckStatus={() => void submit.checkPendingStatus()}
+            onRetryPending={() => void handleRetryPending()}
+            onResetExpiredPending={submit.resetExpiredPending}
+          />
         </div>
 
         <div className="lg:col-span-5">
           <TourBookingSummary
             tourName={tourName}
             durationDays={durationDays}
-            selectedOption={selectedOption}
-            startDate={startDate}
-            quantity={Number.isInteger(parsedQuantity) && parsedQuantity > 0 ? parsedQuantity : 1}
+            selectedOption={selection.selectedOption}
+            startDate={selection.startDate}
+            quantity={
+              Number.isInteger(parsedQuantity) && parsedQuantity > 0
+                ? parsedQuantity
+                : 1
+            }
             availability={availability}
             loading={checkingAvailability}
             error={availabilityError}

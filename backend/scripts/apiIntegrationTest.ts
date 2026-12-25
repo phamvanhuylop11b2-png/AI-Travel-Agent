@@ -163,6 +163,8 @@ async function runIntegrationTests() {
     // Đặt ĐỒNG THỜI 2 request cùng tranh 1 phòng cuối (2 đêm -> server tự tính 1.200.000 VNĐ)
     const key1 = crypto.randomUUID();
     const key2 = crypto.randomUUID();
+    const session1 = crypto.randomUUID();
+    const session2 = crypto.randomUUID();
     const basePayload = {
       optionId: tempOptionId,
       startDate: "2027-01-17",
@@ -176,11 +178,11 @@ async function runIntegrationTests() {
     const [resA, resB] = await Promise.all([
       apiRequest(baseUrl, "POST", "/api/v1/bookings", {
         body: basePayload,
-        headers: { "Idempotency-Key": key1 },
+        headers: { "Idempotency-Key": key1, "X-Booking-Session": session1 },
       }),
       apiRequest(baseUrl, "POST", "/api/v1/bookings", {
         body: { ...basePayload, contact: { name: "Khách Thứ Hai", phone: "0922222222" } },
-        headers: { "Idempotency-Key": key2 },
+        headers: { "Idempotency-Key": key2, "X-Booking-Session": session2 },
       }),
     ]);
 
@@ -188,6 +190,7 @@ async function runIntegrationTests() {
 
     const winner = resA.status === 201 ? resA : resB;
     const winnerKey = resA.status === 201 ? key1 : key2;
+    const winnerSession = resA.status === 201 ? session1 : session2;
     const winnerPayload =
       resA.status === 201
         ? basePayload
@@ -199,10 +202,10 @@ async function runIntegrationTests() {
     assert.equal(loser.body.error.code, "INSUFFICIENT_AVAILABILITY");
     tempBookingIds.push(winner.body.data.id);
 
-    // Gửi lại cùng Idempotency-Key -> 200 Replay, khác nội dung -> 409 Conflict
+    // Gửi lại cùng Idempotency-Key + cùng X-Booking-Session -> 200 Replay, khác nội dung -> 409 Conflict
     const replay = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
       body: winnerPayload,
-      headers: { "Idempotency-Key": winnerKey },
+      headers: { "Idempotency-Key": winnerKey, "X-Booking-Session": winnerSession },
     });
     assert.equal(replay.status, 200);
     assert.equal(replay.body.data.id, winner.body.data.id);
@@ -210,7 +213,7 @@ async function runIntegrationTests() {
 
     const conflict = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
       body: { ...winnerPayload, quantity: 2 },
-      headers: { "Idempotency-Key": winnerKey },
+      headers: { "Idempotency-Key": winnerKey, "X-Booking-Session": winnerSession },
     });
     assert.equal(conflict.status, 409);
     assert.equal(conflict.body.error.code, "IDEMPOTENCY_KEY_REUSED");
@@ -225,14 +228,26 @@ async function runIntegrationTests() {
     assert.equal(belowCap.status, 409);
     assert.equal(belowCap.body.error.code, "CAPACITY_BELOW_RESERVED");
 
-    // GET đơn đặt (200) và không tồn tại (404)
-    const getBooking = await apiRequest(baseUrl, "GET", `/api/v1/bookings/${winner.body.data.id}`);
+    // GET đơn đặt: đúng phiên (200), không có phiên (401), phiên khác (403) và không tồn tại (404)
+    const getBooking = await apiRequest(baseUrl, "GET", `/api/v1/bookings/${winner.body.data.id}`, {
+      headers: { "X-Booking-Session": winnerSession },
+    });
     assert.equal(getBooking.status, 200);
     assert.equal(getBooking.body.data.nights, 2);
     assert.equal(getBooking.body.data.totalAmountVnd, 1200000);
     assert.equal(
-      (await apiRequest(baseUrl, "GET", "/api/v1/bookings/00000000-0000-4000-8000-000000000000"))
-        .status,
+      (await apiRequest(baseUrl, "GET", `/api/v1/bookings/${winner.body.data.id}`)).status,
+      401
+    );
+    assert.equal(
+      (
+        await apiRequest(
+          baseUrl,
+          "GET",
+          "/api/v1/bookings/00000000-0000-4000-8000-000000000000",
+          { headers: { "X-Booking-Session": winnerSession } }
+        )
+      ).status,
       404
     );
 

@@ -84,10 +84,7 @@ function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
     };
   }
 
-  if (
-    error.code === "IDEMPOTENCY_KEY_REUSED" ||
-    error.code === "IDEMPOTENCY_KEY_EXPIRED"
-  ) {
+  if (error.code === "IDEMPOTENCY_KEY_REUSED") {
     return {
       title: "Phiên xác nhận cần làm mới",
       message: error.message,
@@ -96,12 +93,29 @@ function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
     };
   }
 
+  if (error.code === "IDEMPOTENCY_KEY_EXPIRED") {
+    return {
+      title: "Khóa giao dịch đã hết hạn sau 24 giờ",
+      message: error.message,
+      suggestion:
+        "Vui lòng kiểm tra trạng thái đơn lần cuối hoặc bấm 'Tạo yêu cầu đặt mới' để gửi yêu cầu với khóa giao dịch mới.",
+    };
+  }
+
+  if (error.code === "RATE_LIMIT_EXCEEDED") {
+    return {
+      title: "Thao tác quá nhanh",
+      message: error.message,
+      suggestion: "Vui lòng đợi vài giây rồi thử kiểm tra lại trạng thái đơn.",
+    };
+  }
+
   if (error.code === "NETWORK_ERROR" || error.code === "REQUEST_TIMEOUT") {
     return {
       title: "Kết nối mạng bị gián đoạn",
       message: error.message,
       suggestion:
-        "Bạn có thể bấm xác nhận lại an toàn — hệ thống giữ nguyên mã giao dịch (Idempotency-Key) để tránh tạo trùng đơn.",
+        "Hãy bấm 'Kiểm tra trạng thái đơn' để xem máy chủ đã ghi đơn chưa, hoặc bấm 'Thử lại' với cùng mã giao dịch để tránh tạo đơn trùng.",
     };
   }
 

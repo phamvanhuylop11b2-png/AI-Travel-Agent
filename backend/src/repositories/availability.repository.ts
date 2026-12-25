@@ -100,6 +100,22 @@ export async function incrementReservedCountTx(
   return Number(updatedCount);
 }
 
+export async function decrementReservedCountTx(
+  tx: Prisma.TransactionClient,
+  optionId: string,
+  dates: string[],
+  quantity: number
+): Promise<number> {
+  const updatedCount = await tx.$executeRaw(Prisma.sql`
+    UPDATE availability
+    SET reserved_count = reserved_count - ${quantity}
+    WHERE option_id = ${optionId}::uuid
+      AND service_date = ANY(${dates}::date[])
+      AND reserved_count >= ${quantity}
+  `);
+  return Number(updatedCount);
+}
+
 export async function upsertAvailabilityRowTx(
   tx: Prisma.TransactionClient,
   params: {

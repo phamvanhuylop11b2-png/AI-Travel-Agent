@@ -555,7 +555,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "const uuid = pm.variables.replaceIn('{{$guid}}');",
-                  "pm.environment.set('idempotencyKey', uuid);"
+                  "pm.environment.set('idempotencyKey', uuid);",
+                  "pm.environment.set('bookingSession', pm.variables.replaceIn('{{$guid}}'));"
                 ]
               }
             },
@@ -580,7 +581,8 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession}}" }
             ],
             "body": {
               "mode": "raw",
@@ -611,7 +613,8 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession}}" }
             ],
             "body": {
               "mode": "raw",
@@ -664,6 +667,7 @@
           ],
           "request": {
             "method": "GET",
+            "header": [{ "key": "X-Booking-Session", "value": "{{bookingSession}}" }],
             "url": "{{baseUrl}}/api/v1/bookings/{{bookingId}}"
           }
         },
@@ -683,6 +687,7 @@
           ],
           "request": {
             "method": "GET",
+            "header": [{ "key": "X-Booking-Session", "value": "{{bookingSession}}" }],
             "url": "{{baseUrl}}/api/v1/bookings/00000000-0000-4000-8000-000000000000"
           }
         },
@@ -1040,6 +1045,7 @@
           ],
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/v1/bookings/{{tourBookingId}}"
           }
         }
@@ -1309,7 +1315,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.environment.set('idemKey63', pm.variables.replaceIn('{{$guid}}'));"
+                  "pm.environment.set('idemKey63', pm.variables.replaceIn('{{$guid}}'));",
+                  "pm.environment.set('bookingSession63', pm.variables.replaceIn('{{$guid}}'));"
                 ]
               }
             },
@@ -1330,7 +1337,8 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession63}}" }
             ],
             "body": {
               "mode": "raw",
@@ -1361,7 +1369,8 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession63}}" }
             ],
             "body": {
               "mode": "raw",
@@ -1388,7 +1397,8 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Idempotency-Key", "value": "{{idemKey63}}" }
+              { "key": "Idempotency-Key", "value": "{{idemKey63}}" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession63}}" }
             ],
             "body": {
               "mode": "raw",
@@ -1426,6 +1436,161 @@
               "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"expectedTotalVnd\": 1100000,\n  \"source\": \"MANUAL\",\n  \"contact\": { \"name\": \"Khách Đến Sau\", \"phone\": \"0955999888\", \"email\": \"race@example.com\" }\n}"
             },
             "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7.2 Kiểm soát nguồn, Tra cứu theo khóa & Hủy đơn hoàn chỗ",
+      "item": [
+        {
+          "name": "POST /api/v1/bookings - Chặn client tự tạo source=CHAT (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400 chặn nguồn CHAT từ client công khai', () => pm.response.to.have.status(400));",
+                  "pm.test('Mã lỗi INVALID_INPUT', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1,\n  \"source\": \"CHAT\",\n  \"contact\": { \"name\": \"Khách Thử CHAT\", \"phone\": \"0955000777\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "POST /api/v1/bookings/lookup-by-key - Tra cứu đơn theo phiên đặt hợp lệ (200 FOUND, không lộ PII)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Trạng thái FOUND, đúng bookingId63 và không lộ contact', () => {",
+                  "  pm.expect(d.lookupStatus).to.eql('FOUND');",
+                  "  pm.expect(d.booking.id).to.eql(pm.environment.get('bookingId63'));",
+                  "  pm.expect(d.booking.contact).to.eql(undefined);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Booking-Session", "value": "{{bookingSession63}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestKey\": \"{{idemKey63}}\",\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings/lookup-by-key"
+          }
+        },
+        {
+          "name": "POST /api/v1/bookings/lookup-by-key - Tra cứu sai phiên / chỉ dùng SĐT (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Mã BOOKING_LOOKUP_FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('BOOKING_LOOKUP_FORBIDDEN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Booking-Session", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestKey\": \"{{idemKey63}}\",\n  \"optionId\": \"{{createdOptionId}}\",\n  \"startDate\": \"2027-01-19\",\n  \"endDate\": \"2027-01-21\",\n  \"quantity\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings/lookup-by-key"
+          }
+        },
+        {
+          "name": "POST /api/v1/admin/bookings/:id/cancel - Sai quyền CUSTOMER (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Mã FORBIDDEN', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/bookings/{{bookingId63}}/cancel"
+          }
+        },
+        {
+          "name": "POST /api/v1/admin/bookings/:id/cancel - ADMIN hủy đơn hoàn chỗ (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Chuyển sang CANCELLED và giữ nguyên tổng tiền 1.100.000', () => {",
+                  "  pm.expect(d.status).to.eql('CANCELLED');",
+                  "  pm.expect(d.totalAmountVnd).to.eql(1100000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/bookings/{{bookingId63}}/cancel"
+          }
+        },
+        {
+          "name": "POST /api/v1/admin/bookings/:id/cancel - Hủy lặp lần 2 không hoàn tồn lại (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Mã BOOKING_ALREADY_CANCELLED', () => pm.expect(pm.response.json().error.code).to.eql('BOOKING_ALREADY_CANCELLED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/bookings/{{bookingId63}}/cancel"
           }
         }
       ]

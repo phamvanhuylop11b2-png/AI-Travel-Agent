@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  cancelAdminBookingController,
   createAdminOptionController,
   createAdminServiceController,
   listAdminBookingsController,
@@ -71,6 +72,12 @@ router.get(
   "/bookings",
   validate(adminBookingListQuerySchema, "query"),
   listAdminBookingsController
+);
+
+router.post(
+  "/bookings/:id/cancel",
+  validate(uuidParamSchema, "params"),
+  cancelAdminBookingController
 );
 
 export default router;

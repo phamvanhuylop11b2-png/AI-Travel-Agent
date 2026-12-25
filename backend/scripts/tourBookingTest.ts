@@ -140,8 +140,12 @@ async function runTourBookingTests() {
     assert.equal(badEndDate.status, 400);
 
     // 5. Tạo đơn đặt tour nhiều người (3 người -> 1.740.000, nguồn MANUAL, server tự tính)
+    const tourSession = crypto.randomUUID();
     const bookingRes = await apiRequest(baseUrl, "POST", "/api/v1/bookings", {
-      headers: { "Idempotency-Key": crypto.randomUUID() },
+      headers: {
+        "Idempotency-Key": crypto.randomUUID(),
+        "X-Booking-Session": tourSession,
+      },
       body: {
         optionId: tempOptionId,
         startDate: "2027-01-16",
@@ -184,8 +188,10 @@ async function runTourBookingTests() {
     assert.equal(overbook.status, 409);
     assert.equal(overbook.body.error.code, "INSUFFICIENT_AVAILABILITY");
 
-    // 7. GET /api/v1/bookings/:id trả đầy đủ dữ liệu đơn tour từ DB
-    const fetched = await apiRequest(baseUrl, "GET", `/api/v1/bookings/${bookingRes.body.data.id}`);
+    // 7. GET /api/v1/bookings/:id trả đầy đủ dữ liệu đơn tour cho đúng phiên đặt
+    const fetched = await apiRequest(baseUrl, "GET", `/api/v1/bookings/${bookingRes.body.data.id}`, {
+      headers: { "X-Booking-Session": tourSession },
+    });
     assert.equal(fetched.status, 200);
     assert.equal(fetched.body.data.service.type, "TOUR");
     assert.equal(fetched.body.data.totalAmountVnd, 1740000);

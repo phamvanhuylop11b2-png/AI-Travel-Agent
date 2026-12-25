@@ -132,7 +132,7 @@ export function serializeAvailability(row: Availability) {
   };
 }
 
-export function serializeBooking(
+export function serializeBookingStatusSummary(
   booking: Booking & {
     option: ServiceOption & { service: Service };
   }
@@ -147,7 +147,6 @@ export function serializeBooking(
   return {
     id: booking.id,
     optionId: booking.optionId,
-    userId: booking.userId,
     source: booking.source,
     status: booking.status,
     startDate: formatIsoDate(booking.startDate),
@@ -156,11 +155,6 @@ export function serializeBooking(
     quantity: booking.quantity,
     unitPriceVnd: Number(booking.unitPriceVnd),
     totalAmountVnd: Number(booking.totalAmountVnd),
-    contact: {
-      name: booking.contactName,
-      phone: booking.contactPhone,
-      email: booking.contactEmail,
-    },
     service: {
       id: booking.option.service.id,
       code: booking.option.service.code,
@@ -176,6 +170,24 @@ export function serializeBooking(
     },
     requestKey: booking.requestKey,
     createdAt: booking.createdAt.toISOString(),
+  };
+}
+
+export function serializeBooking(
+  booking: Booking & {
+    option: ServiceOption & { service: Service };
+  }
+) {
+  const summary = serializeBookingStatusSummary(booking);
+
+  return {
+    ...summary,
+    userId: booking.userId,
+    contact: {
+      name: booking.contactName,
+      phone: booking.contactPhone,
+      email: booking.contactEmail,
+    },
   };
 }
 

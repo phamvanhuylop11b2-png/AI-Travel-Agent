@@ -32,11 +32,13 @@ export const createBookingSchema = z.object({
     .min(1, "Số lượng đặt phải lớn hơn hoặc bằng 1."),
   expectedTotalVnd: nonNegativeVnd.optional(),
   expectedTotal: nonNegativeVnd.optional(),
+  // Endpoint công khai chỉ hỗ trợ nguồn MANUAL; không cho client tự chỉ định nguồn CHAT
   source: z
-    .enum(["MANUAL", "CHAT"], {
-      message: "Nguồn đặt (source) chỉ chấp nhận MANUAL hoặc CHAT.",
+    .enum(["MANUAL"], {
+      message:
+        "Endpoint đặt dịch vụ công khai chỉ hỗ trợ nguồn MANUAL; không cho phép tự chỉ định nguồn CHAT hoặc nguồn khác.",
     })
-    .default("MANUAL"),
+    .optional(),
   contact: z.object({
     name: z
       .string()
@@ -59,6 +61,21 @@ export const createBookingSchema = z.object({
   }),
 });
 
+export const lookupBookingByKeySchema = z.object({
+  requestKey: z.string().uuid("Mã giao dịch (requestKey) phải là UUID hợp lệ."),
+  optionId: z.string().uuid("Mã phương án (optionId) phải là UUID hợp lệ."),
+  startDate: isoDateString,
+  endDate: isoDateString.nullable().optional(),
+  quantity: z
+    .number()
+    .int("Số lượng phải là số nguyên.")
+    .min(1, "Số lượng đặt phải lớn hơn hoặc bằng 1."),
+  submittedAt: z
+    .string()
+    .datetime({ message: "Thời điểm gửi (submittedAt) phải đúng định dạng ISO." })
+    .optional(),
+});
+
 export const adminBookingListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(20),
@@ -67,4 +84,5 @@ export const adminBookingListQuerySchema = z.object({
 
 export type AvailabilityCheckInput = z.infer<typeof availabilityCheckSchema>;
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
+export type LookupBookingByKeyInput = z.infer<typeof lookupBookingByKeySchema>;
 export type AdminBookingListQuery = z.infer<typeof adminBookingListQuerySchema>;

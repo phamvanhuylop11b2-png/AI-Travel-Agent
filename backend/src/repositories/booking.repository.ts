@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma";
 
 const bookingInclude = {
@@ -9,9 +9,53 @@ const bookingInclude = {
   },
 } satisfies Prisma.BookingInclude;
 
+export interface LockedBookingRow {
+  id: string;
+  option_id: string;
+  status: string;
+  start_date: Date;
+  end_date: Date | null;
+  quantity: number;
+  service_type: string;
+}
+
 export async function findBookingById(id: string) {
   return prisma.booking.findUnique({
     where: { id },
+    include: bookingInclude,
+  });
+}
+
+export async function lockBookingByIdTx(
+  tx: Prisma.TransactionClient,
+  id: string
+): Promise<LockedBookingRow | null> {
+  const rows = await tx.$queryRaw<LockedBookingRow[]>(Prisma.sql`
+    SELECT
+      b.id::text AS id,
+      b.option_id::text AS option_id,
+      b.status,
+      b.start_date,
+      b.end_date,
+      b.quantity,
+      s.type AS service_type
+    FROM bookings b
+    INNER JOIN service_options o ON o.id = b.option_id
+    INNER JOIN services s ON s.id = o.service_id
+    WHERE b.id = ${id}::uuid
+    FOR UPDATE OF b
+  `);
+  return rows[0] ?? null;
+}
+
+export async function updateBookingStatusTx(
+  tx: Prisma.TransactionClient,
+  id: string,
+  status: "CONFIRMED" | "CANCELLED"
+) {
+  return tx.booking.update({
+    where: { id },
+    data: { status },
     include: bookingInclude,
   });
 }

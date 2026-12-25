@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
 import { useServiceDetail } from "@/hooks/useServiceDetail";
+import { loadPendingBooking } from "@/utils/bookingPendingStorage";
 import { formatServiceTypeLabel } from "@/utils/formatCurrency";
 
 export function ServiceDetailPage() {
@@ -25,11 +26,20 @@ export function ServiceDetailPage() {
   const [tourBookingOpen, setTourBookingOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    setTourBookingOpen(false);
     if (!service || service.options.length === 0) {
+      setTourBookingOpen(false);
       setSelectedOptionId("");
       return;
     }
+
+    const pending = loadPendingBooking(service.id);
+    if (pending && service.options.some((opt) => opt.id === pending.optionId)) {
+      setSelectedOptionId(pending.optionId);
+      setTourBookingOpen(service.type === "TOUR");
+      return;
+    }
+
+    setTourBookingOpen(false);
     const defaultOption =
       service.options.find((opt) => opt.unitPriceVnd !== null) ??
       service.options[0];
@@ -184,6 +194,7 @@ export function ServiceDetailPage() {
 
       {isHotel && (
         <HotelBookingForm
+          serviceId={service.id}
           hotelName={service.name}
           options={service.options}
           selectedOptionId={selectedOptionId}
@@ -193,6 +204,7 @@ export function ServiceDetailPage() {
 
       {!isHotel && tourBookingOpen && (
         <TourBookingForm
+          serviceId={service.id}
           tourName={service.name}
           durationDays={service.durationDays}
           conditions={service.conditions}

@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { listAdminBookings } from "../services/booking.service";
+import { cancelAdminBooking } from "../services/bookingCancellation.service";
 import {
   createAdminOption,
   createAdminService,
@@ -85,5 +86,20 @@ export async function listAdminBookingsController(
   const query = res.locals.validated.query as AdminBookingListQuery;
   const result = await listAdminBookings(query);
   res.status(200).json(result);
+}
+
+export async function cancelAdminBookingController(
+  _req: Request,
+  res: Response
+): Promise<void> {
+  const { id } = res.locals.validated.params as { id: string };
+  const result = await cancelAdminBooking(id);
+  res.status(200).json({
+    data: result.booking,
+    meta: {
+      restoredDates: result.restoredDates,
+      restoredQuantity: result.restoredQuantity,
+    },
+  });
 }
 

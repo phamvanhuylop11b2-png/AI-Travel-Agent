@@ -1,10 +1,15 @@
 import type { Request, Response } from "express";
 import type { AuthenticatedRequest } from "../middlewares/auth.middleware";
 import { checkAvailability } from "../services/availability.service";
-import { createBooking, getBookingById } from "../services/booking.service";
+import { createBooking } from "../services/booking.service";
+import {
+  getBookingById,
+  lookupBookingByKey,
+} from "../services/bookingLookup.service";
 import type {
   AvailabilityCheckInput,
   CreateBookingInput,
+  LookupBookingByKeyInput,
 } from "../validators/booking.validator";
 
 export async function checkAvailabilityController(
@@ -20,25 +25,57 @@ export async function createBookingController(
   res: Response
 ): Promise<void> {
   const idempotencyKeyHeader = req.header("Idempotency-Key");
-  const { booking, replayed } = await createBooking(
+  const bookingSessionHeader = req.header("X-Booking-Session");
+
+  // Endpoint công khai luôn do Backend xác định nguồn source = MANUAL
+  const { booking, replayed, bookingSessionId } = await createBooking(
     req.body as CreateBookingInput,
     {
       userId: req.user?.userId,
+      source: "MANUAL",
       idempotencyKeyHeader,
+      bookingSessionHeader,
     }
   );
 
+  if (bookingSessionId) {
+    res.setHeader("X-Booking-Session", bookingSessionId);
+  }
+
   res.status(replayed ? 200 : 201).json({
     data: booking,
-    meta: { idempotentReplay: replayed },
+    meta: {
+      idempotentReplay: replayed,
+      ...(bookingSessionId ? { bookingSession: bookingSessionId } : {}),
+    },
   });
 }
 
+export async function lookupBookingByKeyController(
+  req: AuthenticatedRequest,
+  res: Response
+): Promise<void> {
+  const bookingSessionHeader = req.header("X-Booking-Session");
+  const result = await lookupBookingByKey(
+    req.body as LookupBookingByKeyInput,
+    {
+      userId: req.user?.userId,
+      userRole: req.user?.role,
+      bookingSessionHeader,
+    }
+  );
+  res.status(200).json({ data: result });
+}
+
 export async function getBookingByIdController(
-  _req: Request,
+  req: AuthenticatedRequest,
   res: Response
 ): Promise<void> {
   const { id } = res.locals.validated.params as { id: string };
-  const booking = await getBookingById(id);
+  const booking = await getBookingById(id, {
+    userId: req.user?.userId,
+    userRole: req.user?.role,
+    bookingSessionHeader: req.header("X-Booking-Session"),
+  });
   res.status(200).json({ data: booking });
 }
