@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import { env } from "./config/env";
+import { createCsrfProtection } from "./middlewares/csrf.middleware";
 import {
   errorHandler,
   notFoundHandler,
@@ -16,12 +17,32 @@ export function createApp() {
 
   app.use(
     cors({
-      origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+      origin: (origin, callback) => {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        if (allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
+      allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "X-CSRF-Token",
+        "X-Client-Type",
+        "Idempotency-Key",
+        "X-Booking-Session",
+      ],
+      exposedHeaders: ["X-Booking-Session", "Retry-After"],
     })
   );
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true }));
+  app.use(createCsrfProtection(allowedOrigins));
 
   app.get("/", (_req, res) => {
     res.json({
@@ -40,4 +61,3 @@ export function createApp() {
 
   return app;
 }
-

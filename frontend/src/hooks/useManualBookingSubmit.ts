@@ -8,6 +8,7 @@ import {
 } from "@/api/bookingApi";
 import { ApiClientError, getErrorMessage } from "@/api/httpClient";
 import type { ServiceType } from "@/api/serviceApi";
+import { useAuth } from "@/hooks/useAuth";
 import {
   extractPriceChangedDetails,
   generateIdempotencyKey,
@@ -42,8 +43,13 @@ export function useManualBookingSubmit({
   onRefreshAvailability,
 }: UseManualBookingSubmitParams) {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const ownerScope = user ? `user:${user.id}` : "guest";
+
   const [pendingBooking, setPendingBooking] =
-    useState<PendingBookingRecord | null>(() => loadPendingBooking(serviceId));
+    useState<PendingBookingRecord | null>(() =>
+      loadPendingBooking(serviceId, ownerScope)
+    );
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [checkingStatus, setCheckingStatus] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<unknown>(null);
@@ -62,9 +68,9 @@ export function useManualBookingSubmit({
   );
   const prevFingerprintRef = useRef<string>(contentFingerprint);
 
-  // Đồng bộ lại khi chuyển sang dịch vụ khác
+  // Đồng bộ lại theo dịch vụ và phạm vi chủ sở hữu (không nhận nhầm yêu cầu chờ của khách/tài khoản khác)
   useEffect(() => {
-    const restored = loadPendingBooking(serviceId);
+    const restored = loadPendingBooking(serviceId, ownerScope);
     setPendingBooking(restored);
     idempotencyKeyRef.current = restored?.requestKey ?? generateIdempotencyKey();
     lastSubmittedPayloadRef.current = null;
@@ -72,9 +78,8 @@ export function useManualBookingSubmit({
     setSubmitError(null);
     setLookupMessage(null);
     setLookupError(null);
-  }, [serviceId]);
+  }, [serviceId, ownerScope]);
 
-  // Chỉ sinh Idempotency-Key mới khi KHÔNG có yêu cầu cũ đang chờ xác minh kết quả
   useEffect(() => {
     if (prevFingerprintRef.current !== contentFingerprint) {
       prevFingerprintRef.current = contentFingerprint;
@@ -92,7 +97,6 @@ export function useManualBookingSubmit({
       payload: CreateManualBookingPayload,
       options?: { isConfirmingNewPrice?: boolean }
     ) => {
-      // Khóa đồng bộ ngay lập tức để chặn bấm đúp trong cùng khung hình
       if (submittingRef.current) return;
       submittingRef.current = true;
       setSubmitting(true);
@@ -100,7 +104,6 @@ export function useManualBookingSubmit({
       setLookupMessage(null);
       setLookupError(null);
 
-      // Giữ nguyên tổng tiền đã xác nhận nếu đang thử lại yêu cầu chờ cũ
       const effectivePayload: CreateManualBookingPayload = {
         ...payload,
         expectedTotalVnd:
@@ -108,7 +111,6 @@ export function useManualBookingSubmit({
       };
       lastSubmittedPayloadRef.current = effectivePayload;
 
-      // Đảm bảo phiên đặt khách vãng lai luôn được lưu trước khi gửi yêu cầu đầu tiên
       getOrCreateBookingSessionId();
       const requestKey = pendingBooking?.requestKey ?? idempotencyKeyRef.current;
       idempotencyKeyRef.current = requestKey;
@@ -124,6 +126,7 @@ export function useManualBookingSubmit({
         expectedTotalVnd: effectivePayload.expectedTotalVnd ?? 0,
         submittedAt: pendingBooking?.submittedAt ?? new Date().toISOString(),
         status: "PENDING_NETWORK",
+        ownerScope,
       };
       savePendingBooking(nextPending);
 
@@ -137,7 +140,6 @@ export function useManualBookingSubmit({
       } catch (err) {
         const changed = extractPriceChangedDetails(err);
         if (changed) {
-          // Giá tiếp tục thay đổi -> đơn chưa được ghi; yêu cầu khách xác nhận lại với key mới
           clearPendingBooking(serviceId);
           setPendingBooking(null);
           lastSubmittedPayloadRef.current = null;
@@ -148,7 +150,6 @@ export function useManualBookingSubmit({
         }
 
         if (isNetworkOrTimeoutError(err)) {
-          // Mất mạng/timeout: KHÔNG xóa giá mới đã xác nhận, giữ nguyên requestKey & trạng thái chờ
           const updatedPending: PendingBookingRecord = {
             ...nextPending,
             status: isPendingKeyExpired(nextPending.submittedAt)
@@ -172,17 +173,13 @@ export function useManualBookingSubmit({
           return;
         }
 
-        // Các lỗi từ chối dứt khoát từ server (400/404/409 hết chỗ...): chưa tạo đơn -> xóa trạng thái chờ
         clearPendingBooking(serviceId);
         setPendingBooking(null);
         lastSubmittedPayloadRef.current = null;
         if (!options?.isConfirmingNewPrice) {
           setPriceChange(null);
         }
-        if (
-          err instanceof ApiClientError &&
-          err.code === "IDEMPOTENCY_KEY_REUSED"
-        ) {
+        if (err instanceof ApiClientError && err.code === "IDEMPOTENCY_KEY_REUSED") {
           idempotencyKeyRef.current = generateIdempotencyKey();
         }
         setSubmitError(err);
@@ -192,7 +189,7 @@ export function useManualBookingSubmit({
         setSubmitting(false);
       }
     },
-    [navigate, onRefreshAvailability, pendingBooking, serviceId, serviceType]
+    [navigate, onRefreshAvailability, ownerScope, pendingBooking, serviceId, serviceType]
   );
 
   const checkPendingStatus = useCallback(async () => {
@@ -275,7 +272,6 @@ export function useManualBookingSubmit({
   }, [onRefreshAvailability, serviceId]);
 
   const dismissPriceChange = useCallback(() => {
-    // Chỉ cho ẩn khung giá mới khi không có giao dịch chờ chưa rõ kết quả
     if (pendingBooking) return;
     setPriceChange(null);
   }, [pendingBooking]);

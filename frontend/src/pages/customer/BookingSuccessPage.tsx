@@ -1,6 +1,7 @@
 import {
   Building2,
   CheckCircle2,
+  ClipboardList,
   Compass,
   Home,
   Mail,
@@ -18,6 +19,7 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
+import { useAuth } from "@/hooks/useAuth";
 import { useBookingDetail } from "@/hooks/useBookingDetail";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { formatDateTimeVn, formatDateVn } from "@/utils/formatDate";
@@ -25,6 +27,7 @@ import { formatDateTimeVn, formatDateVn } from "@/utils/formatDate";
 export function BookingSuccessPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { booking, loading, error, notFound, forbidden, retry } =
     useBookingDetail(id);
 
@@ -254,6 +257,14 @@ export function BookingSuccessPage() {
             <span>Quay về trang chủ</span>
           </Link>
         </Button>
+        {user && user.role === "CUSTOMER" && (
+          <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
+            <Link to={ROUTES.MY_BOOKINGS}>
+              <ClipboardList className="h-4 w-4" />
+              <span>Đơn đặt của tôi</span>
+            </Link>
+          </Button>
+        )}
         <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
           <Link to={isTour ? ROUTES.TOURS : ROUTES.HOTELS}>
             {isTour ? "Xem thêm tour du lịch" : "Xem thêm khách sạn"}

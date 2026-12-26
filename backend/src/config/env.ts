@@ -1,6 +1,17 @@
 import "dotenv/config";
 import { z } from "zod";
 
+const booleanFlagSchema = z
+  .union([z.boolean(), z.string()])
+  .optional()
+  .transform((value) => {
+    if (typeof value === "boolean") return value;
+    if (typeof value === "string") {
+      return value.trim().toLowerCase() === "true";
+    }
+    return undefined;
+  });
+
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
@@ -13,6 +24,22 @@ const envSchema = z.object({
     .string()
     .min(16, "JWT_SECRET phải có ít nhất 16 ký tự"),
   JWT_EXPIRES_IN: z.string().default("7d"),
+  COOKIE_SECURE: booleanFlagSchema,
+  COOKIE_SAME_SITE: z.enum(["lax", "strict", "none"]).default("lax"),
+  AUTH_RATE_LIMIT_WINDOW_MS: z.coerce
+    .number()
+    .int()
+    .min(1000)
+    .max(24 * 60 * 60 * 1000)
+    .default(15 * 60 * 1000),
+  AUTH_LOGIN_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(1000).default(10),
+  AUTH_REGISTER_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(1000).default(5),
+  AUTH_PASSWORD_CHANGE_MAX_ATTEMPTS: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(1000)
+    .default(10),
   ADMIN_FULL_NAME: z.string().default("Quản trị hệ thống Travel AI"),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(6).optional(),
@@ -34,4 +61,10 @@ if (!parsed.success) {
   process.exit(1);
 }
 
-export const env = parsed.data;
+const resolvedCookieSecure =
+  parsed.data.COOKIE_SECURE ?? parsed.data.NODE_ENV === "production";
+
+export const env = {
+  ...parsed.data,
+  COOKIE_SECURE: resolvedCookieSecure,
+};

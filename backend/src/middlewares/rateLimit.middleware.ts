@@ -1,5 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
+import { env } from "../config/env";
 import { AppError } from "../utils/appError";
+import type { AuthenticatedRequest } from "./auth.middleware";
 
 interface RateLimitBucket {
   count: number;
@@ -136,5 +138,39 @@ export const bookingDetailRateLimiter = createRateLimiter({
   maxPerIp: 120,
   keyExtractor: (req) =>
     typeof req.params?.id === "string" ? req.params.id.trim() : undefined,
+});
+
+function extractNormalizedBodyEmail(req: Request): string | undefined {
+  const body = req.body as { email?: unknown } | undefined;
+  if (typeof body?.email !== "string") return undefined;
+  const normalized = body.email.trim().toLowerCase();
+  return normalized.length > 0 ? normalized : undefined;
+}
+
+export const authLoginRateLimiter = createRateLimiter({
+  windowMs: env.AUTH_RATE_LIMIT_WINDOW_MS,
+  maxPerKey: env.AUTH_LOGIN_MAX_ATTEMPTS,
+  maxPerIp: Math.max(60, env.AUTH_LOGIN_MAX_ATTEMPTS * 6),
+  keyExtractor: extractNormalizedBodyEmail,
+  message:
+    "Bạn đã thử đăng nhập quá nhiều lần liên tiếp. Vui lòng đợi một lúc rồi thử lại.",
+});
+
+export const authRegisterRateLimiter = createRateLimiter({
+  windowMs: env.AUTH_RATE_LIMIT_WINDOW_MS,
+  maxPerKey: env.AUTH_REGISTER_MAX_ATTEMPTS,
+  maxPerIp: Math.max(30, env.AUTH_REGISTER_MAX_ATTEMPTS * 6),
+  keyExtractor: extractNormalizedBodyEmail,
+  message:
+    "Bạn đang gửi quá nhiều yêu cầu đăng ký liên tiếp. Vui lòng đợi một lúc rồi thử lại.",
+});
+
+export const authPasswordChangeRateLimiter = createRateLimiter({
+  windowMs: env.AUTH_RATE_LIMIT_WINDOW_MS,
+  maxPerKey: env.AUTH_PASSWORD_CHANGE_MAX_ATTEMPTS,
+  maxPerIp: Math.max(40, env.AUTH_PASSWORD_CHANGE_MAX_ATTEMPTS * 4),
+  keyExtractor: (req) => (req as AuthenticatedRequest).user?.userId,
+  message:
+    "Bạn đã gửi quá nhiều yêu cầu đổi mật khẩu liên tiếp. Vui lòng đợi một lúc rồi thử lại.",
 });
 

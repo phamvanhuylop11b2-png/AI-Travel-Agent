@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { API_BASE_URL } from "@/constants/appConfig";
-import { getAccessToken } from "@/utils/tokenStorage";
+import { getCsrfTokenFromCookie } from "@/utils/tokenStorage";
 
 export interface ApiErrorField {
   field: string;
@@ -54,18 +54,53 @@ export function getErrorMessage(error: unknown): string {
   return "Đã xảy ra lỗi không xác định. Vui lòng thử lại sau.";
 }
 
+type SessionExpiredListener = () => void;
+let sessionExpiredListener: SessionExpiredListener | null = null;
+
+export function registerSessionExpiredListener(
+  listener: SessionExpiredListener | null
+): void {
+  sessionExpiredListener = listener;
+}
+
+const MUTATING_METHODS = new Set(["post", "put", "patch", "delete"]);
+
+function isProtectedAuthEndpoint(url: string | undefined): boolean {
+  if (!url) return false;
+  const normalized = url.toLowerCase();
+  if (
+    normalized.includes("/auth/login") ||
+    normalized.includes("/auth/register")
+  ) {
+    return false;
+  }
+  return (
+    normalized.includes("/auth/me") ||
+    normalized.includes("/auth/logout") ||
+    normalized.includes("/auth/change-password") ||
+    normalized.includes("/bookings/my") ||
+    normalized === "/bookings" ||
+    normalized.endsWith("/bookings") ||
+    normalized.includes("/admin/")
+  );
+}
+
 export const httpClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 15000,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
 });
 
 httpClient.interceptors.request.use((config) => {
-  const token = getAccessToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  const method = (config.method || "get").toLowerCase();
+  if (MUTATING_METHODS.has(method)) {
+    const csrfToken = getCsrfTokenFromCookie();
+    if (csrfToken) {
+      config.headers["X-CSRF-Token"] = csrfToken;
+    }
   }
   return config;
 });
@@ -99,6 +134,22 @@ httpClient.interceptors.response.use(
 
     const status = error.response.status;
     const apiErr = error.response.data?.error;
+    const code = apiErr?.code || `HTTP_${status}`;
+
+    // Chỉ báo hết phiên khi API cần xác thực trả 401 AUTH_REQUIRED (không áp dụng cho lỗi mạng hay API công khai)
+    const skipHandler = Boolean(
+      (error.config as { skipSessionExpiredHandler?: boolean } | undefined)
+        ?.skipSessionExpiredHandler
+    );
+    if (
+      status === 401 &&
+      code === "AUTH_REQUIRED" &&
+      !skipHandler &&
+      isProtectedAuthEndpoint(error.config?.url)
+    ) {
+      sessionExpiredListener?.();
+    }
+
     const fallbackMsg =
       status === 404
         ? "Không tìm thấy dữ liệu yêu cầu."
@@ -109,7 +160,7 @@ httpClient.interceptors.response.use(
     return Promise.reject(
       new ApiClientError({
         statusCode: status,
-        code: apiErr?.code || `HTTP_${status}`,
+        code,
         message: apiErr?.message || fallbackMsg,
         fields: apiErr?.fields,
         details: apiErr?.details,

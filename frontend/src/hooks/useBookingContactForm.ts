@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import { validateContactFields } from "@/utils/validateBookingForm";
 
 export interface BookingContactErrors {
@@ -8,10 +9,65 @@ export interface BookingContactErrors {
 }
 
 export function useBookingContactForm() {
-  const [contactName, setContactName] = useState<string>("");
-  const [contactPhone, setContactPhone] = useState<string>("");
-  const [contactEmail, setContactEmail] = useState<string>("");
+  const { user } = useAuth();
+  const [contactName, setContactNameState] = useState<string>(
+    () => user?.fullName ?? ""
+  );
+  const [contactPhone, setContactPhoneState] = useState<string>(
+    () => user?.phone ?? ""
+  );
+  const [contactEmail, setContactEmailState] = useState<string>(
+    () => user?.email ?? ""
+  );
   const [contactErrors, setContactErrors] = useState<BookingContactErrors>({});
+
+  const dirtyRef = useRef({ name: false, phone: false, email: false });
+  const prevUserIdRef = useRef<string | null>(user?.id ?? null);
+
+  // Gợi ý điền sẵn thông tin liên hệ từ tài khoản đang đăng nhập mà không ghi đè dữ liệu khách đang nhập,
+  // đồng thời dọn sạch dữ liệu cũ khi đăng xuất hoặc đổi sang tài khoản khác.
+  useEffect(() => {
+    const nextUserId = user?.id ?? null;
+    const prevUserId = prevUserIdRef.current;
+
+    if (prevUserId !== nextUserId) {
+      prevUserIdRef.current = nextUserId;
+      if (prevUserId !== null) {
+        dirtyRef.current = { name: false, phone: false, email: false };
+        setContactNameState(user?.fullName ?? "");
+        setContactPhoneState(user?.phone ?? "");
+        setContactEmailState(user?.email ?? "");
+        setContactErrors({});
+        return;
+      }
+    }
+
+    if (!user) return;
+    if (!dirtyRef.current.name) {
+      setContactNameState((prev) => (prev.trim() ? prev : user.fullName || ""));
+    }
+    if (!dirtyRef.current.phone) {
+      setContactPhoneState((prev) => (prev.trim() ? prev : user.phone || ""));
+    }
+    if (!dirtyRef.current.email) {
+      setContactEmailState((prev) => (prev.trim() ? prev : user.email || ""));
+    }
+  }, [user]);
+
+  const setContactName = useCallback((value: string) => {
+    dirtyRef.current.name = true;
+    setContactNameState(value);
+  }, []);
+
+  const setContactPhone = useCallback((value: string) => {
+    dirtyRef.current.phone = true;
+    setContactPhoneState(value);
+  }, []);
+
+  const setContactEmail = useCallback((value: string) => {
+    dirtyRef.current.email = true;
+    setContactEmailState(value);
+  }, []);
 
   const handleContactBlur = useCallback(
     (field: "contactName" | "contactPhone" | "contactEmail") => {
@@ -55,4 +111,3 @@ export function useBookingContactForm() {
     trimmedContact,
   };
 }
-

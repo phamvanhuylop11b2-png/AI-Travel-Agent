@@ -2,6 +2,7 @@ import { env } from "../config/env";
 import {
   findBookingById,
   findBookingByRequestKey,
+  findUserBookings,
 } from "../repositories/booking.repository";
 import { AppError } from "../utils/appError";
 import { formatIsoDate } from "../utils/dateRange";
@@ -9,7 +10,10 @@ import {
   serializeBooking,
   serializeBookingStatusSummary,
 } from "../utils/jsonFormat";
-import type { LookupBookingByKeyInput } from "../validators/booking.validator";
+import type {
+  LookupBookingByKeyInput,
+  MyBookingListQuery,
+} from "../validators/booking.validator";
 import {
   isAuthorizedBookingOwner,
   resolveBookingSessionId,
@@ -163,4 +167,20 @@ export async function getBookingById(
   }
 
   return serializeBooking(booking);
+}
+
+export async function listMyBookings(
+  userId: string,
+  query: MyBookingListQuery
+) {
+  const { items, total } = await findUserBookings(userId, query);
+  return {
+    items: items.map(serializeBooking),
+    meta: {
+      page: query.page,
+      limit: query.limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / query.limit)),
+    },
+  };
 }

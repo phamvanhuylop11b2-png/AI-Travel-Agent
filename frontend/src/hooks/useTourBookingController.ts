@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiClientError } from "@/api/httpClient";
 import type { ServiceOption } from "@/api/serviceApi";
+import { useAuth } from "@/hooks/useAuth";
 import { useBookingContactForm } from "@/hooks/useBookingContactForm";
 import { useManualBookingSubmit } from "@/hooks/useManualBookingSubmit";
 import { useTourAvailability } from "@/hooks/useTourAvailability";
@@ -28,7 +29,12 @@ export function useTourBookingController({
   selectedOptionId,
   onAvailabilityChange,
 }: UseTourBookingControllerParams) {
-  const restored = useMemo(() => loadPendingBooking(serviceId), [serviceId]);
+  const { user } = useAuth();
+  const ownerScope = user ? `user:${user.id}` : "guest";
+  const restored = useMemo(
+    () => loadPendingBooking(serviceId, ownerScope),
+    [serviceId, ownerScope]
+  );
   const [liveRemainingByDate, setLiveRemainingByDate] = useState<
     Record<string, number>
   >({});

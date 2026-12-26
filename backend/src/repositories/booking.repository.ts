@@ -112,3 +112,46 @@ export async function findAdminBookings(filter: {
   return { items, total };
 }
 
+/**
+ * Chỉ truy vấn đơn đặt gắn trực tiếp với userId của phiên đang đăng nhập.
+ * Tuyệt đối không đối chiếu theo email hoặc số điện thoại để tránh liên kết nhầm đơn khách vãng lai.
+ */
+export async function findUserBookings(
+  userId: string,
+  filter: {
+    page: number;
+    limit: number;
+    status?: "CONFIRMED" | "CANCELLED";
+    type?: "HOTEL" | "TOUR";
+  }
+) {
+  const where: Prisma.BookingWhereInput = {
+    userId,
+    ...(filter.status ? { status: filter.status } : {}),
+    ...(filter.type
+      ? {
+          option: {
+            service: {
+              type: filter.type,
+            },
+          },
+        }
+      : {}),
+  };
+
+  const skip = (filter.page - 1) * filter.limit;
+
+  const [items, total] = await prisma.$transaction([
+    prisma.booking.findMany({
+      where,
+      include: bookingInclude,
+      orderBy: { createdAt: "desc" },
+      skip,
+      take: filter.limit,
+    }),
+    prisma.booking.count({ where }),
+  ]);
+
+  return { items, total };
+}
+

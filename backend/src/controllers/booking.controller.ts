@@ -4,12 +4,14 @@ import { checkAvailability } from "../services/availability.service";
 import { createBooking } from "../services/booking.service";
 import {
   getBookingById,
+  listMyBookings,
   lookupBookingByKey,
 } from "../services/bookingLookup.service";
 import type {
   AvailabilityCheckInput,
   CreateBookingInput,
   LookupBookingByKeyInput,
+  MyBookingListQuery,
 } from "../validators/booking.validator";
 
 export async function checkAvailabilityController(
@@ -65,6 +67,18 @@ export async function lookupBookingByKeyController(
     }
   );
   res.status(200).json({ data: result });
+}
+
+export async function listMyBookingsController(
+  req: AuthenticatedRequest,
+  res: Response
+): Promise<void> {
+  const query = res.locals.validated.query as MyBookingListQuery;
+  const result = await listMyBookings(req.user!.userId, query);
+  res.status(200).json({
+    data: result.items,
+    meta: result.meta,
+  });
 }
 
 export async function getBookingByIdController(

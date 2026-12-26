@@ -25,6 +25,7 @@ export interface PendingBookingRecord {
   expectedTotalVnd: number;
   submittedAt: string;
   status: PendingBookingStatus;
+  ownerScope?: string;
 }
 
 function getStorageKey(serviceId: string): string {
@@ -64,7 +65,8 @@ export function isPendingKeyExpired(
 }
 
 export function loadPendingBooking(
-  serviceId: string
+  serviceId: string,
+  expectedOwnerScope?: string
 ): PendingBookingRecord | null {
   if (!serviceId) return null;
   try {
@@ -80,6 +82,15 @@ export function loadPendingBooking(
       typeof parsed.submittedAt !== "string" ||
       (parsed.serviceType !== "HOTEL" && parsed.serviceType !== "TOUR")
     ) {
+      return null;
+    }
+
+    const storedOwnerScope =
+      typeof parsed.ownerScope === "string" && parsed.ownerScope.length > 0
+        ? parsed.ownerScope
+        : "guest";
+
+    if (expectedOwnerScope && storedOwnerScope !== expectedOwnerScope) {
       return null;
     }
 
@@ -101,6 +112,7 @@ export function loadPendingBooking(
       expectedTotalVnd: parsed.expectedTotalVnd,
       submittedAt: parsed.submittedAt,
       status,
+      ownerScope: storedOwnerScope,
     };
   } catch {
     return null;
@@ -121,6 +133,7 @@ export function savePendingBooking(record: PendingBookingRecord): void {
       expectedTotalVnd: record.expectedTotalVnd,
       submittedAt: record.submittedAt,
       status: record.status,
+      ownerScope: record.ownerScope || "guest",
     };
     window.sessionStorage.setItem(
       getStorageKey(record.serviceId),
@@ -140,3 +153,31 @@ export function clearPendingBooking(serviceId: string): void {
   }
 }
 
+/**
+ * Dọn toàn bộ yêu cầu chờ thuộc tài khoản đã đăng nhập khi đăng xuất hoặc hết phiên,
+ * tránh rò rỉ yêu cầu chờ sang tài khoản khác mà vẫn giữ nguyên phiên khách vãng lai.
+ */
+export function clearUserPendingBookings(): void {
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const key = window.sessionStorage.key(i);
+      if (!key || !key.startsWith(PENDING_BOOKING_PREFIX)) continue;
+      const raw = window.sessionStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as { ownerScope?: string };
+        if (parsed.ownerScope?.startsWith("user:")) {
+          keysToRemove.push(key);
+        }
+      } catch {
+        // Bỏ qua mục không đọc được
+      }
+    }
+    for (const key of keysToRemove) {
+      window.sessionStorage.removeItem(key);
+    }
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn sessionStorage
+  }
+}

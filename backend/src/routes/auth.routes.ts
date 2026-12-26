@@ -1,13 +1,59 @@
 import { Router } from "express";
-import { getMeController, loginController } from "../controllers/auth.controller";
+import {
+  changePasswordController,
+  getMeController,
+  loginController,
+  logoutController,
+  registerController,
+  updateMeController,
+} from "../controllers/auth.controller";
 import { authenticate } from "../middlewares/auth.middleware";
+import {
+  authLoginRateLimiter,
+  authPasswordChangeRateLimiter,
+  authRegisterRateLimiter,
+} from "../middlewares/rateLimit.middleware";
 import { validate } from "../middlewares/validate.middleware";
-import { loginSchema } from "../validators/auth.validator";
+import {
+  changePasswordSchema,
+  loginSchema,
+  registerSchema,
+  updateProfileSchema,
+} from "../validators/auth.validator";
 
 const router = Router();
 
-router.post("/login", validate(loginSchema, "body"), loginController);
+router.post(
+  "/register",
+  authRegisterRateLimiter,
+  validate(registerSchema, "body"),
+  registerController
+);
+
+router.post(
+  "/login",
+  authLoginRateLimiter,
+  validate(loginSchema, "body"),
+  loginController
+);
+
+router.post("/logout", authenticate, logoutController);
+
 router.get("/me", authenticate, getMeController);
 
-export default router;
+router.patch(
+  "/me",
+  authenticate,
+  validate(updateProfileSchema, "body"),
+  updateMeController
+);
 
+router.post(
+  "/change-password",
+  authenticate,
+  authPasswordChangeRateLimiter,
+  validate(changePasswordSchema, "body"),
+  changePasswordController
+);
+
+export default router;

@@ -83,6 +83,7 @@ export interface BookingDetail {
     type: ServiceType;
     name: string;
     area: string;
+    imageUrl?: string | null;
   };
   option: {
     id: string;
@@ -134,6 +135,7 @@ export interface BookingStatusSummary {
     type: ServiceType;
     name: string;
     area: string;
+    imageUrl?: string | null;
   };
   option: {
     id: string;
@@ -226,6 +228,47 @@ export async function lookupBookingByKey(
     }
   );
   return res.data.data;
+}
+
+export interface MyBookingsQuery {
+  page?: number;
+  limit?: number;
+  status?: "CONFIRMED" | "CANCELLED";
+  type?: ServiceType;
+}
+
+export interface MyBookingsMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface MyBookingsResponse {
+  items: BookingDetail[];
+  meta: MyBookingsMeta;
+}
+
+export async function fetchMyBookings(
+  query: MyBookingsQuery = {},
+  signal?: AbortSignal
+): Promise<MyBookingsResponse> {
+  const res = await httpClient.get<{
+    data: BookingDetail[];
+    meta: MyBookingsMeta;
+  }>("/bookings/my", {
+    params: {
+      page: query.page ?? 1,
+      limit: query.limit ?? 10,
+      ...(query.status ? { status: query.status } : {}),
+      ...(query.type ? { type: query.type } : {}),
+    },
+    signal,
+  });
+  return {
+    items: res.data.data,
+    meta: res.data.meta,
+  };
 }
 
 export async function fetchBookingById(

@@ -10,6 +10,11 @@ export const ROUTES = {
   TOURS: "/tours",
   SERVICE_DETAIL: "/services/:id",
   BOOKING_DETAIL: "/bookings/:id",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  PROFILE: "/profile",
+  MY_BOOKINGS: "/my-bookings",
+  ADMIN: "/admin",
 } as const;
 
 export const FALLBACK_IMAGE_URL = "/images/placeholder-travel.svg";

@@ -82,7 +82,15 @@ export const adminBookingListQuerySchema = z.object({
   source: z.enum(["MANUAL", "CHAT"]).optional(),
 });
 
+export const myBookingListQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+  status: z.enum(["CONFIRMED", "CANCELLED"]).optional(),
+  type: z.enum(["HOTEL", "TOUR"]).optional(),
+});
+
 export type AvailabilityCheckInput = z.infer<typeof availabilityCheckSchema>;
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 export type LookupBookingByKeyInput = z.infer<typeof lookupBookingByKeySchema>;
 export type AdminBookingListQuery = z.infer<typeof adminBookingListQuerySchema>;
+export type MyBookingListQuery = z.infer<typeof myBookingListQuerySchema>;

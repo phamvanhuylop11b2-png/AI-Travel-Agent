@@ -161,6 +161,7 @@ export function serializeBookingStatusSummary(
       type: booking.option.service.type,
       name: booking.option.service.name,
       area: booking.option.service.area,
+      imageUrl: booking.option.service.imageUrl,
     },
     option: {
       id: booking.option.id,

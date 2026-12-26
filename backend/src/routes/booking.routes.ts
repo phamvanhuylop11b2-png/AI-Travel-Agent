@@ -3,9 +3,14 @@ import {
   checkAvailabilityController,
   createBookingController,
   getBookingByIdController,
+  listMyBookingsController,
   lookupBookingByKeyController,
 } from "../controllers/booking.controller";
-import { optionalAuthenticate } from "../middlewares/auth.middleware";
+import {
+  authenticate,
+  authenticateIfPresent,
+  optionalAuthenticate,
+} from "../middlewares/auth.middleware";
 import {
   bookingDetailRateLimiter,
   bookingLookupRateLimiter,
@@ -15,6 +20,7 @@ import {
   availabilityCheckSchema,
   createBookingSchema,
   lookupBookingByKeySchema,
+  myBookingListQuerySchema,
 } from "../validators/booking.validator";
 import { uuidParamSchema } from "../validators/service.validator";
 
@@ -28,7 +34,7 @@ router.post(
 
 router.post(
   "/bookings",
-  optionalAuthenticate,
+  authenticateIfPresent,
   validate(createBookingSchema, "body"),
   createBookingController
 );
@@ -41,6 +47,14 @@ router.post(
   lookupBookingByKeyController
 );
 
+// Route tĩnh /bookings/my phải khai báo TRƯỚC route động /bookings/:id
+router.get(
+  "/bookings/my",
+  authenticate,
+  validate(myBookingListQuerySchema, "query"),
+  listMyBookingsController
+);
+
 router.get(
   "/bookings/:id",
   optionalAuthenticate,
@@ -50,4 +64,3 @@ router.get(
 );
 
 export default router;
-

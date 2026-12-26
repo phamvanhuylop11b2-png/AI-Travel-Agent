@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { ServiceOption } from "@/api/serviceApi";
+import { useAuth } from "@/hooks/useAuth";
 import { useBookingContactForm } from "@/hooks/useBookingContactForm";
 import { useManualBookingSubmit } from "@/hooks/useManualBookingSubmit";
 import { useRoomAvailability } from "@/hooks/useRoomAvailability";
@@ -30,8 +31,13 @@ export function useHotelBookingController({
   selectedOptionId,
   onAvailabilityChange,
 }: UseHotelBookingControllerParams) {
+  const { user } = useAuth();
+  const ownerScope = user ? `user:${user.id}` : "guest";
   const todayIso = useMemo(() => getTodayVietnamIso(), []);
-  const restored = useMemo(() => loadPendingBooking(serviceId), [serviceId]);
+  const restored = useMemo(
+    () => loadPendingBooking(serviceId, ownerScope),
+    [serviceId, ownerScope]
+  );
 
   const [startDate, setStartDate] = useState<string>(
     () => restored?.startDate ?? todayIso
@@ -130,6 +136,15 @@ export function useHotelBookingController({
     contentFingerprint,
     onRefreshAvailability: recheck,
   });
+
+  useEffect(() => {
+    if (!restored) return;
+    setStartDate(restored.startDate);
+    if (restored.endDate) {
+      setEndDate(restored.endDate);
+    }
+    setQuantityText(String(restored.quantity));
+  }, [restored]);
 
   const handleStartDateChange = (nextStart: string) => {
     setStartDate(nextStart);
