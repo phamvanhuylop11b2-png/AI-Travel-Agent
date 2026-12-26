@@ -36,7 +36,7 @@ export function ServiceDetailMeta({ service }: ServiceDetailMetaProps) {
                 <div className="font-medium text-foreground">Địa chỉ</div>
                 <div>{service.address}</div>
                 {service.addressNote && (
-                  <p className="mt-1 text-xs text-amber-700">
+                  <p className="mt-1 text-xs text-warning-foreground">
                     Lưu ý: {service.addressNote}
                   </p>
                 )}

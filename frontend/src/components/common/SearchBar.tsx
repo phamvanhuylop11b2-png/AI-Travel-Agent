@@ -30,25 +30,28 @@ export function SearchBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn("flex w-full flex-col gap-2 sm:flex-row", className)}
+      className={cn("flex w-full flex-col gap-2 sm:flex-row sm:items-center", className)}
       role="search"
     >
       <div className="relative flex-1">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Search
+          className="search-input-icon h-4 w-4"
+          aria-hidden="true"
+        />
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           aria-label="Tìm kiếm dịch vụ du lịch"
-          className="form-field h-11 pl-10 pr-9"
+          className="form-field form-field-search"
         />
         {value && (
           <button
             type="button"
             onClick={() => onChange("")}
             aria-label="Xóa từ khóa tìm kiếm"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className="search-clear-button"
           >
             <X className="h-4 w-4" />
           </button>
@@ -56,7 +59,7 @@ export function SearchBar({
       </div>
 
       {showSubmitButton && (
-        <Button type="submit" className="h-11 px-6">
+        <Button type="submit" size="lg" className="shrink-0">
           <Search className="h-4 w-4" />
           <span>{submitLabel}</span>
         </Button>
@@ -64,4 +67,3 @@ export function SearchBar({
     </form>
   );
 }
-

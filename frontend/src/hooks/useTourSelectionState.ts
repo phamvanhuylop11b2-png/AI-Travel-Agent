@@ -58,11 +58,12 @@ export function useTourSelectionState(
     if (prevOptionIdRef.current !== selectedOptionId) {
       prevOptionIdRef.current = selectedOptionId;
       setQuantityText(String(minGuests));
+      setStartDate(defaultDepartureDate);
     }
-  }, [selectedOptionId, minGuests]);
+  }, [selectedOptionId, minGuests, defaultDepartureDate]);
 
   useEffect(() => {
-    if (allowedDates.length > 0 && !allowedDates.includes(startDate)) {
+    if (allowedDates.length > 0 && startDate !== "" && !allowedDates.includes(startDate)) {
       setStartDate(defaultDepartureDate);
     }
   }, [allowedDates, defaultDepartureDate, startDate]);

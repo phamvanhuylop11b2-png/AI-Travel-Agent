@@ -35,21 +35,21 @@ export function BookingPendingRecoveryPanel({
       data-testid="booking-recovery-panel"
     >
       <div className="flex items-start gap-2.5">
-        <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+        <Clock className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
         <div className="flex flex-1 flex-col gap-2 text-sm">
-          <p className="font-bold text-amber-950">
+          <p className="font-bold text-warning-strong">
             {isExpired
               ? "Khóa giao dịch chờ đã quá hạn 24 giờ"
               : "Có yêu cầu đặt dịch vụ đang chờ xác minh kết quả"}
           </p>
 
-          <p className="text-amber-900">
+          <p className="text-warning-foreground">
             {isExpired
               ? "Khóa chống lặp của yêu cầu trước đã quá hạn 24 giờ. Bạn hãy kiểm tra lần cuối hoặc tạo yêu cầu đặt mới."
               : "Kết nối bị gián đoạn trước khi nhận phản hồi từ máy chủ. Hệ thống chưa kết luận đặt thành công hay thất bại và đang giữ nguyên mã giao dịch để tránh tạo đơn trùng."}
           </p>
 
-          <dl className="grid gap-1 rounded-md border border-amber-200 bg-white/85 p-3 text-xs text-foreground">
+          <dl className="grid gap-1 rounded-md border border-warning-border bg-card p-3 text-xs text-foreground">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <dt className="text-muted-foreground">Mã giao dịch (Idempotency-Key)</dt>
               <dd className="break-all font-mono font-semibold text-primary">
@@ -90,7 +90,7 @@ export function BookingPendingRecoveryPanel({
 
           {lookupMessage && (
             <p
-              className="rounded-md border border-blue-200 bg-blue-50/90 px-3 py-2 text-xs text-blue-900"
+              className="status-box-info px-3 py-2 text-xs"
               data-testid="booking-lookup-message"
             >
               {lookupMessage}
@@ -99,7 +99,7 @@ export function BookingPendingRecoveryPanel({
 
           {lookupError && (
             <p
-              className="rounded-md border border-red-200 bg-red-50/90 px-3 py-2 text-xs text-red-800"
+              className="status-box-error px-3 py-2 text-xs"
               data-testid="booking-lookup-error"
             >
               {lookupError}
@@ -163,4 +163,3 @@ export function BookingPendingRecoveryPanel({
     </div>
   );
 }
-

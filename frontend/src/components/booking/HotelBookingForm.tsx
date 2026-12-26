@@ -1,19 +1,11 @@
 import { CalendarCheck2 } from "lucide-react";
-import { useMemo, useState, type FormEvent } from "react";
 import type { ServiceOption } from "@/api/serviceApi";
 import { BookingContactFields } from "@/components/booking/BookingContactFields";
 import { BookingSubmitFeedback } from "@/components/booking/BookingSubmitFeedback";
 import { HotelBookingSummary } from "@/components/booking/HotelBookingSummary";
 import { HotelStayFields } from "@/components/booking/HotelStayFields";
-import { useBookingContactForm } from "@/hooks/useBookingContactForm";
-import { useManualBookingSubmit } from "@/hooks/useManualBookingSubmit";
-import { useRoomAvailability } from "@/hooks/useRoomAvailability";
-import { loadPendingBooking } from "@/utils/bookingPendingStorage";
-import { addDaysIso, getTodayVietnamIso } from "@/utils/formatDate";
-import {
-  validateBookingSelection,
-  validateHotelBookingForm,
-} from "@/utils/validateBookingForm";
+import { useHotelBookingController } from "@/hooks/useHotelBookingController";
+import type { AvailabilityPresentation } from "@/utils/availabilityStatus";
 
 interface HotelBookingFormProps {
   serviceId: string;
@@ -21,6 +13,10 @@ interface HotelBookingFormProps {
   options: ServiceOption[];
   selectedOptionId: string;
   onSelectOptionId: (optionId: string) => void;
+  onAvailabilityChange?: (
+    optionId: string,
+    presentation: AvailabilityPresentation | null
+  ) => void;
 }
 
 export function HotelBookingForm({
@@ -29,156 +25,14 @@ export function HotelBookingForm({
   options,
   selectedOptionId,
   onSelectOptionId,
+  onAvailabilityChange,
 }: HotelBookingFormProps) {
-  const todayIso = useMemo(() => getTodayVietnamIso(), []);
-  const restored = useMemo(() => loadPendingBooking(serviceId), [serviceId]);
-
-  const [startDate, setStartDate] = useState<string>(
-    () => restored?.startDate ?? todayIso
-  );
-  const [endDate, setEndDate] = useState<string>(
-    () => restored?.endDate ?? addDaysIso(todayIso, 1)
-  );
-  const [quantityText, setQuantityText] = useState<string>(() =>
-    restored ? String(restored.quantity) : "1"
-  );
-
-  const contact = useBookingContactForm();
-
-  const selectedOption = useMemo(
-    () => options.find((opt) => opt.id === selectedOptionId) ?? null,
-    [options, selectedOptionId]
-  );
-
-  const selectionErrors = useMemo(
-    () =>
-      validateBookingSelection({
-        optionId: selectedOptionId,
-        startDate,
-        endDate,
-        quantity: quantityText,
-      }),
-    [selectedOptionId, startDate, endDate, quantityText]
-  );
-
-  const parsedQuantity = Number(quantityText) || 1;
-  const {
-    result: availability,
-    loading: checkingAvailability,
-    error: availabilityError,
-    recheck,
-  } = useRoomAvailability({
-    optionId: selectedOptionId,
-    startDate,
-    endDate,
-    quantity: parsedQuantity,
-    enabled: Object.keys(selectionErrors).length === 0,
-  });
-
-  const contentFingerprint = useMemo(
-    () =>
-      [
-        selectedOptionId,
-        startDate,
-        endDate,
-        quantityText,
-        contact.trimmedContact.name,
-        contact.trimmedContact.phone,
-        contact.trimmedContact.email,
-      ].join("|"),
-    [
-      selectedOptionId,
-      startDate,
-      endDate,
-      quantityText,
-      contact.trimmedContact.name,
-      contact.trimmedContact.phone,
-      contact.trimmedContact.email,
-    ]
-  );
-
-  const submit = useManualBookingSubmit({
+  const ctrl = useHotelBookingController({
     serviceId,
-    serviceType: "HOTEL",
-    contentFingerprint,
-    onRefreshAvailability: recheck,
+    options,
+    selectedOptionId,
+    onAvailabilityChange,
   });
-
-  const handleStartDateChange = (nextStart: string) => {
-    setStartDate(nextStart);
-    if (nextStart && endDate && endDate <= nextStart) {
-      setEndDate(addDaysIso(nextStart, 1));
-    }
-  };
-
-  const buildPayload = (expectedTotalVnd?: number) => ({
-    optionId: submit.pendingBooking?.optionId ?? selectedOptionId,
-    startDate: submit.pendingBooking?.startDate ?? startDate,
-    endDate: submit.pendingBooking?.endDate ?? endDate,
-    quantity: submit.pendingBooking?.quantity ?? parsedQuantity,
-    ...(expectedTotalVnd !== undefined ? { expectedTotalVnd } : {}),
-    source: "MANUAL" as const,
-    contact: contact.trimmedContact,
-  });
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (submit.submitting || submit.pendingBooking) return;
-
-    const allErrors = validateHotelBookingForm({
-      optionId: selectedOptionId,
-      startDate,
-      endDate,
-      quantity: quantityText,
-      contactName: contact.contactName,
-      contactPhone: contact.contactPhone,
-      contactEmail: contact.contactEmail,
-    });
-    contact.setContactErrors({
-      contactName: allErrors.contactName,
-      contactPhone: allErrors.contactPhone,
-      contactEmail: allErrors.contactEmail,
-    });
-    if (Object.keys(allErrors).length > 0) return;
-
-    if (selectedOption?.priceStatus === "UNVERIFIED") {
-      submit.setSubmitError(
-        "Hạng phòng này chưa có giá xác minh. Vui lòng liên hệ khách sạn để nhận báo giá, hệ thống chặn xác nhận đặt trực tuyến."
-      );
-      return;
-    }
-
-    if (!availability?.available || availability.totalAmountVnd === null) {
-      submit.setSubmitError(
-        availability?.message ||
-          "Phòng hiện không đủ chỗ hoặc chưa thể đặt cho khoảng ngày đã chọn."
-      );
-      return;
-    }
-
-    await submit.submitBooking(buildPayload(availability.totalAmountVnd));
-  };
-
-  const handleConfirmNewPrice = async () => {
-    if (!submit.priceChange || submit.submitting) return;
-    await submit.submitBooking(
-      buildPayload(submit.priceChange.currentTotalAmountVnd),
-      { isConfirmingNewPrice: true }
-    );
-  };
-
-  const handleRetryPending = async () => {
-    await submit.retryPendingSubmit((confirmedTotal) => {
-      const contactErrs = contact.validateContactNow();
-      if (Object.keys(contactErrs).length > 0) {
-        submit.setSubmitError(
-          "Vui lòng nhập lại họ tên, số điện thoại và email trước khi bấm Thử lại (hoặc bấm Kiểm tra trạng thái đơn ngay)."
-        );
-        return null;
-      }
-      return buildPayload(confirmedTotal);
-    });
-  };
 
   if (options.length === 0) return null;
 
@@ -202,7 +56,7 @@ export function HotelBookingForm({
       </div>
 
       <form
-        onSubmit={(e) => void handleSubmit(e)}
+        onSubmit={(e) => void ctrl.handleSubmit(e)}
         className="grid gap-6 lg:grid-cols-12"
         noValidate
       >
@@ -210,64 +64,66 @@ export function HotelBookingForm({
           <HotelStayFields
             options={options}
             selectedOptionId={selectedOptionId}
-            todayIso={todayIso}
-            startDate={startDate}
-            endDate={endDate}
-            quantityText={quantityText}
-            errors={selectionErrors}
+            todayIso={ctrl.todayIso}
+            startDate={ctrl.startDate}
+            endDate={ctrl.endDate}
+            quantityText={ctrl.quantityText}
+            errors={ctrl.selectionErrors}
             onSelectOptionId={onSelectOptionId}
-            onStartDateChange={handleStartDateChange}
-            onEndDateChange={setEndDate}
-            onQuantityChange={setQuantityText}
+            onStartDateChange={ctrl.handleStartDateChange}
+            onEndDateChange={ctrl.setEndDate}
+            onQuantityChange={ctrl.setQuantityText}
           />
 
           <BookingContactFields
-            contactName={contact.contactName}
-            contactPhone={contact.contactPhone}
-            contactEmail={contact.contactEmail}
-            errors={contact.contactErrors}
-            onChangeName={contact.setContactName}
-            onChangePhone={contact.setContactPhone}
-            onChangeEmail={contact.setContactEmail}
-            onBlurField={contact.handleContactBlur}
+            contactName={ctrl.contact.contactName}
+            contactPhone={ctrl.contact.contactPhone}
+            contactEmail={ctrl.contact.contactEmail}
+            errors={ctrl.contact.contactErrors}
+            onChangeName={ctrl.contact.setContactName}
+            onChangePhone={ctrl.contact.setContactPhone}
+            onChangeEmail={ctrl.contact.setContactEmail}
+            onBlurField={ctrl.contact.handleContactBlur}
           />
 
           <BookingSubmitFeedback
             serviceType="HOTEL"
             submitLabel="Xác nhận đặt phòng"
             submitDisabled={
-              submit.submitting ||
-              checkingAvailability ||
-              selectedOption?.priceStatus === "UNVERIFIED" ||
-              !availability?.available ||
-              Boolean(submit.priceChange) ||
-              Boolean(submit.pendingBooking)
+              ctrl.submit.submitting ||
+              ctrl.checkingAvailability ||
+              ctrl.selectedOption?.priceStatus === "UNVERIFIED" ||
+              !ctrl.availability?.available ||
+              Boolean(ctrl.submit.priceChange) ||
+              Boolean(ctrl.submit.pendingBooking)
             }
-            submitting={submit.submitting}
-            checkingStatus={submit.checkingStatus}
-            priceChange={submit.priceChange}
-            pendingBooking={submit.pendingBooking}
-            submitError={submit.submitError}
-            lookupMessage={submit.lookupMessage}
-            lookupError={submit.lookupError}
-            onConfirmNewPrice={() => void handleConfirmNewPrice()}
-            onDismissPriceChange={submit.dismissPriceChange}
-            onCheckStatus={() => void submit.checkPendingStatus()}
-            onRetryPending={() => void handleRetryPending()}
-            onResetExpiredPending={submit.resetExpiredPending}
+            submitting={ctrl.submit.submitting}
+            checkingStatus={ctrl.submit.checkingStatus}
+            priceChange={ctrl.submit.priceChange}
+            pendingBooking={ctrl.submit.pendingBooking}
+            submitError={ctrl.submit.submitError}
+            lookupMessage={ctrl.submit.lookupMessage}
+            lookupError={ctrl.submit.lookupError}
+            onConfirmNewPrice={() => void ctrl.handleConfirmNewPrice()}
+            onDismissPriceChange={ctrl.submit.dismissPriceChange}
+            onCheckStatus={() => void ctrl.submit.checkPendingStatus()}
+            onRetryPending={() => void ctrl.handleRetryPending()}
+            onResetExpiredPending={ctrl.submit.resetExpiredPending}
           />
         </div>
 
         <div className="lg:col-span-5">
           <HotelBookingSummary
-            selectedOption={selectedOption}
-            startDate={startDate}
-            endDate={endDate}
-            quantity={parsedQuantity}
-            availability={availability}
-            loading={checkingAvailability}
-            error={availabilityError}
-            onRecheck={recheck}
+            selectedOption={ctrl.selectedOption}
+            startDate={ctrl.startDate}
+            endDate={ctrl.endDate}
+            quantity={ctrl.parsedQuantity}
+            hasValidDates={ctrl.hasValidDates}
+            availability={ctrl.availability}
+            presentation={ctrl.presentation}
+            loading={ctrl.checkingAvailability}
+            error={ctrl.availabilityError}
+            onRecheck={ctrl.recheck}
           />
         </div>
       </form>

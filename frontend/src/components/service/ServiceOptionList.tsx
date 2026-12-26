@@ -2,16 +2,22 @@ import { Check, ExternalLink, Tag } from "lucide-react";
 import type { ServiceOption, ServiceType } from "@/api/serviceApi";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import {
+  formatScheduleSlotStatus,
+  type AvailabilityPresentation,
+} from "@/utils/availabilityStatus";
 import { cn } from "@/utils/classNames";
 import {
   formatCurrencyVnd,
   formatPriceUnitLabel,
 } from "@/utils/formatCurrency";
+import { getTodayVietnamIso } from "@/utils/formatDate";
 
 interface ServiceOptionListProps {
   serviceType: ServiceType;
   options: ServiceOption[];
   selectedOptionId?: string;
+  liveStatusByOptionId?: Record<string, AvailabilityPresentation>;
   onSelectOption?: (optionId: string) => void;
 }
 
@@ -22,13 +28,66 @@ function getPriceStatusBadge(status: ServiceOption["priceStatus"]) {
   if (status === "REFERENCE") {
     return <Badge variant="secondary">Giá tham khảo</Badge>;
   }
-  return <Badge variant="warning">Giá chưa xác minh</Badge>;
+  return <Badge variant="warning">Chưa xác minh giá – Vui lòng liên hệ</Badge>;
+}
+
+function getOptionAvailabilityBadge(
+  serviceType: ServiceType,
+  opt: ServiceOption,
+  isSelected: boolean,
+  liveStatus?: AvailabilityPresentation
+) {
+  if (isSelected && liveStatus) {
+    return (
+      <Badge
+        variant={liveStatus.badgeVariant}
+        data-testid={`option-availability-${opt.id}`}
+      >
+        {liveStatus.label}
+      </Badge>
+    );
+  }
+
+  if (opt.priceStatus === "UNVERIFIED") {
+    return null;
+  }
+
+  if (serviceType === "TOUR") {
+    const todayIso = getTodayVietnamIso();
+    const upcoming = (opt.scheduleDates ?? []).filter((d) => d.date >= todayIso);
+    if (upcoming.length === 0) {
+      return (
+        <Badge variant="outline" data-testid={`option-availability-${opt.id}`}>
+          Chưa có lịch khởi hành
+        </Badge>
+      );
+    }
+    const nextOpen =
+      upcoming.find((d) => d.remainingQuantity > 0) ?? upcoming[0];
+    const slot = formatScheduleSlotStatus("TOUR", nextOpen.remainingQuantity);
+    if (!slot) return null;
+    return (
+      <Badge
+        variant={slot.badgeVariant}
+        data-testid={`option-availability-${opt.id}`}
+      >
+        {slot.label}
+      </Badge>
+    );
+  }
+
+  return (
+    <Badge variant="outline" data-testid={`option-availability-${opt.id}`}>
+      Chọn ngày để kiểm tra phòng
+    </Badge>
+  );
 }
 
 export function ServiceOptionList({
   serviceType,
   options,
   selectedOptionId,
+  liveStatusByOptionId,
   onSelectOption,
 }: ServiceOptionListProps) {
   const isHotel = serviceType === "HOTEL";
@@ -48,7 +107,15 @@ export function ServiceOptionList({
       ) : (
         <div className="flex flex-col gap-3">
           {options.map((opt) => {
-            const isSelected = Boolean(onSelectOption && selectedOptionId === opt.id);
+            const isSelected = Boolean(
+              onSelectOption && selectedOptionId === opt.id
+            );
+            const availabilityBadge = getOptionAvailabilityBadge(
+              serviceType,
+              opt,
+              isSelected,
+              liveStatusByOptionId?.[opt.id]
+            );
             return (
               <div
                 key={opt.id}
@@ -63,6 +130,7 @@ export function ServiceOptionList({
                       {opt.name}
                     </h3>
                     {getPriceStatusBadge(opt.priceStatus)}
+                    {availabilityBadge}
                     {!isHotel && opt.minGuests > 1 && (
                       <Badge variant="outline">Từ {opt.minGuests} khách</Badge>
                     )}
@@ -101,8 +169,8 @@ export function ServiceOptionList({
                       </div>
                     </div>
                   ) : (
-                    <div className="text-sm font-semibold text-amber-700">
-                      Liên hệ trực tiếp để nhận báo giá
+                    <div className="text-sm font-semibold text-warning-foreground">
+                      Chưa xác minh giá – Vui lòng liên hệ
                     </div>
                   )}
 

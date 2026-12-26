@@ -1,5 +1,5 @@
 import { ArrowLeft, Building2, Compass, MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { HotelBookingForm } from "@/components/booking/HotelBookingForm";
 import { TourBookingForm } from "@/components/booking/TourBookingForm";
@@ -15,22 +15,47 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
 import { useServiceDetail } from "@/hooks/useServiceDetail";
+import { useVisibilityRefresh } from "@/hooks/useVisibilityRefresh";
+import type { AvailabilityPresentation } from "@/utils/availabilityStatus";
 import { loadPendingBooking } from "@/utils/bookingPendingStorage";
 import { formatServiceTypeLabel } from "@/utils/formatCurrency";
 
 export function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { service, loading, error, notFound, retry } = useServiceDetail(id);
+  const { service, loading, error, notFound, retry, refreshSilently } =
+    useServiceDetail(id);
   const [selectedOptionId, setSelectedOptionId] = useState<string>("");
   const [tourBookingOpen, setTourBookingOpen] = useState<boolean>(false);
+  const [liveOptionStatus, setLiveOptionStatus] = useState<
+    Record<string, AvailabilityPresentation>
+  >({});
+  const initializedServiceIdRef = useRef<string | null>(null);
+
+  useVisibilityRefresh(refreshSilently, Boolean(id) && !loading);
 
   useEffect(() => {
     if (!service || service.options.length === 0) {
+      initializedServiceIdRef.current = null;
+      setLiveOptionStatus({});
       setTourBookingOpen(false);
       setSelectedOptionId("");
       return;
     }
+
+    // Khi refreshSilently cập nhật lại lịch của cùng dịch vụ: giữ nguyên form & lựa chọn của khách
+    if (initializedServiceIdRef.current === service.id) {
+      setSelectedOptionId((prev) =>
+        prev && service.options.some((opt) => opt.id === prev)
+          ? prev
+          : (service.options.find((opt) => opt.unitPriceVnd !== null) ??
+              service.options[0]).id
+      );
+      return;
+    }
+
+    initializedServiceIdRef.current = service.id;
+    setLiveOptionStatus({});
 
     const pending = loadPendingBooking(service.id);
     if (pending && service.options.some((opt) => opt.id === pending.optionId)) {
@@ -45,6 +70,30 @@ export function ServiceDetailPage() {
       service.options[0];
     setSelectedOptionId(defaultOption.id);
   }, [service]);
+
+  const handleAvailabilitySync = useCallback(
+    (optionId: string, presentation: AvailabilityPresentation | null) => {
+      setLiveOptionStatus((prev) => {
+        if (!presentation) {
+          if (!(optionId in prev)) return prev;
+          const next = { ...prev };
+          delete next[optionId];
+          return next;
+        }
+        const curr = prev[optionId];
+        if (
+          curr &&
+          curr.kind === presentation.kind &&
+          curr.label === presentation.label &&
+          curr.remainingQuantity === presentation.remainingQuantity
+        ) {
+          return prev;
+        }
+        return { ...prev, [optionId]: presentation };
+      });
+    },
+    []
+  );
 
   if (loading) {
     return <LoadingSpinner label="Đang tải chi tiết dịch vụ..." />;
@@ -106,7 +155,7 @@ export function ServiceDetailPage() {
           />
           {(!service.imageUrl || service.imageAttribution?.isIllustrative !== false) && (
             <div className="absolute bottom-3 right-3">
-              <Badge variant="outline" className="bg-white/92">
+              <Badge variant="outline" className="badge-surface-overlay">
                 {service.imageAttribution?.label || "Ảnh minh họa"}
               </Badge>
             </div>
@@ -180,6 +229,7 @@ export function ServiceDetailPage() {
         serviceType={service.type}
         options={service.options}
         selectedOptionId={selectedOptionId}
+        liveStatusByOptionId={liveOptionStatus}
         onSelectOption={(optId) => {
           if (isHotel) {
             setSelectedOptionId(optId);
@@ -199,6 +249,7 @@ export function ServiceDetailPage() {
           options={service.options}
           selectedOptionId={selectedOptionId}
           onSelectOptionId={setSelectedOptionId}
+          onAvailabilityChange={handleAvailabilitySync}
         />
       )}
 
@@ -211,6 +262,7 @@ export function ServiceDetailPage() {
           options={service.options}
           selectedOptionId={selectedOptionId}
           onSelectOptionId={setSelectedOptionId}
+          onAvailabilityChange={handleAvailabilitySync}
         />
       )}
     </div>

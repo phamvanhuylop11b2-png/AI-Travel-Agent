@@ -1,8 +1,9 @@
-import { Building2, Compass, MapPin } from "lucide-react";
+import { Building2, CalendarDays, Compass, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { ServiceSummary } from "@/api/serviceApi";
 import { SafeImage } from "@/components/common/SafeImage";
 import { Badge } from "@/components/ui/Badge";
+import { formatCardAvailabilityHint } from "@/utils/availabilityStatus";
 import {
   formatCurrencyVnd,
   formatPriceUnitLabel,
@@ -20,6 +21,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
     !service.imageUrl || service.imageAttribution?.isIllustrative !== false;
   const imageBadgeLabel =
     service.imageAttribution?.label || "Ảnh minh họa";
+  const availabilityHint = formatCardAvailabilityHint(service.type);
 
   return (
     <Link
@@ -40,7 +42,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         </div>
         {showIllustrativeBadge && (
           <div className="absolute bottom-2 right-2">
-            <Badge variant="outline" className="bg-white/90 text-[11px]">
+            <Badge variant="outline" className="badge-surface-overlay">
               {imageBadgeLabel}
             </Badge>
           </div>
@@ -75,21 +77,33 @@ export function ServiceCard({ service }: ServiceCardProps) {
                   {formatPriceUnitLabel(service.priceUnit)}
                 </span>
               </div>
-              {service.fromPriceStatus === "REFERENCE" && (
-                <Badge variant="secondary" className="w-fit text-[11px]">
-                  Giá tham khảo
+              <div className="flex flex-wrap items-center gap-1.5">
+                {service.fromPriceStatus === "REFERENCE" && (
+                  <Badge variant="secondary" className="w-fit">
+                    Giá tham khảo
+                  </Badge>
+                )}
+                {service.fromPriceStatus === "VERIFIED" && (
+                  <Badge variant="success" className="w-fit">
+                    Giá đã xác minh
+                  </Badge>
+                )}
+                <Badge variant="outline" className="w-fit">
+                  <CalendarDays className="h-3 w-3 text-primary" />
+                  <span>{availabilityHint}</span>
                 </Badge>
-              )}
-              {service.fromPriceStatus === "VERIFIED" && (
-                <Badge variant="success" className="w-fit text-[11px]">
-                  Giá đã xác minh
-                </Badge>
-              )}
+              </div>
             </>
           ) : (
-            <Badge variant="warning" className="w-fit">
-              Giá chưa xác minh — Liên hệ
-            </Badge>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Badge variant="warning" className="w-fit">
+                Chưa xác minh giá – Vui lòng liên hệ
+              </Badge>
+              <Badge variant="outline" className="w-fit">
+                <CalendarDays className="h-3 w-3 text-primary" />
+                <span>{availabilityHint}</span>
+              </Badge>
+            </div>
           )}
         </div>
       </div>

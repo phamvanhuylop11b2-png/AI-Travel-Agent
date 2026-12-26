@@ -4,6 +4,7 @@ import type {
   ServiceOption,
   TourScheduleDate,
 } from "@/api/serviceApi";
+import { formatScheduleSlotStatus } from "@/utils/availabilityStatus";
 import { cn } from "@/utils/classNames";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { addDaysIso, formatDateVn } from "@/utils/formatDate";
@@ -46,13 +47,17 @@ export function TourScheduleFields({
   const effectiveMax =
     maxGuests !== null && remainingForSelectedDate !== null
       ? Math.min(maxGuests, remainingForSelectedDate)
-      : maxGuests ?? (remainingForSelectedDate && remainingForSelectedDate > 0 ? remainingForSelectedDate : undefined);
+      : maxGuests ??
+        (remainingForSelectedDate && remainingForSelectedDate > 0
+          ? remainingForSelectedDate
+          : undefined);
 
+  const selectedSlot = formatScheduleSlotStatus("TOUR", remainingForSelectedDate);
   const guestHintParts: string[] = [];
   if (minGuests > 1) guestHintParts.push(`tối thiểu ${minGuests}`);
   if (maxGuests !== null) guestHintParts.push(`tối đa ${maxGuests}`);
-  if (remainingForSelectedDate !== null) {
-    guestHintParts.push(`còn ${remainingForSelectedDate} chỗ`);
+  if (selectedSlot) {
+    guestHintParts.push(selectedSlot.label.toLowerCase());
   }
   const guestRangeHint =
     guestHintParts.length > 0 ? ` (${guestHintParts.join(", ")})` : "";
@@ -72,7 +77,7 @@ export function TourScheduleFields({
                 {opt.name} —{" "}
                 {opt.unitPriceVnd !== null
                   ? `${formatCurrencyVnd(opt.unitPriceVnd)} / người lớn`
-                  : "Chưa xác minh giá"}
+                  : "Chưa xác minh giá – Vui lòng liên hệ"}
               </option>
             ))}
           </select>
@@ -91,14 +96,19 @@ export function TourScheduleFields({
               onChange={(e) => onStartDateChange(e.target.value)}
               className={cn("form-field", errors.startDate && "form-field-error")}
             >
-              {scheduleDates.map((item) => (
-                <option key={item.date} value={item.date}>
-                  {formatDateVn(item.date)} —{" "}
-                  {item.remainingQuantity > 0
-                    ? `Còn ${item.remainingQuantity} chỗ`
-                    : "Hết chỗ"}
-                </option>
-              ))}
+              <option value="">-- Chọn ngày khởi hành --</option>
+              {scheduleDates.map((item) => {
+                const slot = formatScheduleSlotStatus(
+                  "TOUR",
+                  item.remainingQuantity
+                );
+                return (
+                  <option key={item.date} value={item.date}>
+                    {formatDateVn(item.date)} —{" "}
+                    {slot ? slot.label : "Chưa có lịch khởi hành"}
+                  </option>
+                );
+              })}
             </select>
           ) : (
             <input
@@ -133,8 +143,8 @@ export function TourScheduleFields({
       </div>
 
       {(bookingRules?.childPricingNotice || bookingRules?.optionalAddon) && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+        <div className="status-box-warning flex items-start gap-2 p-3 text-xs">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           <div className="flex flex-col gap-1">
             {bookingRules.childPricingNotice && (
               <p>{bookingRules.childPricingNotice}</p>

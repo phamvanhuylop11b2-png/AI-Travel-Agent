@@ -40,7 +40,7 @@ export async function runExtraNetworkAndAuthScenarios({
     phone: "0918000111",
     email: "before@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
   diagnostics.setAllowNetworkErrors(true);
   let blockOnce = true;
@@ -130,7 +130,7 @@ export async function runExtraNetworkAndAuthScenarios({
     phone: "0918000222",
     email: "f5price@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
   const newPrice = originalPrice + 100000;
   await apiJson(apiBaseUrl, "PATCH", `/admin/options/${ktOpt.id}`, {

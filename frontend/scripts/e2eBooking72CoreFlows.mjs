@@ -63,7 +63,7 @@ export async function runCoreBrowserScenarios({
     phone: "0912345678",
     email: "tc12@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
   const bumpedPrice = originalPrice + 100000;
   assert.equal(
@@ -112,7 +112,7 @@ export async function runCoreBrowserScenarios({
     phone: "0912345689",
     email: "netprice@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
   const bumpedPrice2 = originalPrice + 50000;
   await apiJson(apiBaseUrl, "PATCH", `/admin/options/${targetOption.id}`, {
@@ -192,7 +192,7 @@ export async function runCoreBrowserScenarios({
     phone: "0912345699",
     email: "tc15@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
   diagnostics.setAllowNetworkErrors(true);
   let postHits = 0;

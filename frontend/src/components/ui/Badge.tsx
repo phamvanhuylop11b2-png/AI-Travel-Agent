@@ -9,9 +9,11 @@ const badgeVariants = cva(
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
-        success: "border-emerald-200 bg-emerald-50 text-emerald-700",
-        warning: "border-amber-200 bg-amber-50 text-amber-700",
-        destructive: "border-red-200 bg-red-50 text-red-700",
+        success: "border-success-border bg-success-soft text-success-foreground",
+        warning: "border-warning-border bg-warning-soft text-warning-foreground",
+        info: "border-info-border bg-info-soft text-info-foreground",
+        destructive:
+          "border-destructive-border bg-destructive-soft text-destructive-strong",
         outline: "border-border text-foreground",
       },
     },
@@ -30,4 +32,3 @@ export function Badge({ className, variant, ...props }: BadgeProps) {
     <span className={cn(badgeVariants({ variant }), className)} {...props} />
   );
 }
-

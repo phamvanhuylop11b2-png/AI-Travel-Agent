@@ -63,7 +63,7 @@ export async function runFirstTimeGuestSessionScenario({
       phone: "0919555666",
       email: "firstguest@ictu.edu.vn",
     });
-    await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+    await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
 
     diag.setAllowNetworkErrors(true);
     let capturedKey = "";

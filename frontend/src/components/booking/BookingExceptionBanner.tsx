@@ -1,6 +1,7 @@
 import { AlertCircle } from "lucide-react";
 import { ApiClientError, getErrorMessage } from "@/api/httpClient";
 import type { ServiceType } from "@/api/serviceApi";
+import { formatInsufficientAvailability } from "@/utils/availabilityStatus";
 
 interface BookingExceptionBannerProps {
   serviceType: ServiceType;
@@ -28,22 +29,21 @@ function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
       typeof error.details?.remainingQuantity === "number"
         ? error.details.remainingQuantity
         : null;
+    const requested =
+      typeof error.details?.requestedQuantity === "number"
+        ? error.details.requestedQuantity
+        : null;
 
-    const remainingSuffix =
-      remaining !== null
-        ? isHotel
-          ? ` (hiện còn ${remaining} phòng)`
-          : ` (hiện còn ${remaining} chỗ)`
-        : "";
+    const formatted = formatInsufficientAvailability(
+      serviceType,
+      remaining,
+      requested
+    );
 
     return {
-      title: isHotel
-        ? `Không đủ phòng trống${remainingSuffix}`
-        : `Hết chỗ / Không đủ chỗ tour${remainingSuffix}`,
-      message: error.message,
-      suggestion: isHotel
-        ? "Gợi ý: Bạn hãy đổi ngày nhận/trả phòng, chọn loại phòng khác hoặc giảm số phòng (thông tin bạn nhập vẫn được giữ nguyên)."
-        : "Gợi ý: Bạn hãy đổi ngày khởi hành khác hoặc giảm số người tham gia (thông tin bạn nhập vẫn được giữ nguyên).",
+      title: formatted.title,
+      message: formatted.detailMessage,
+      suggestion: formatted.suggestion,
     };
   }
 
@@ -67,7 +67,7 @@ function getExceptionPresentation(serviceType: ServiceType, error: unknown): {
 
   if (error.code === "PRICE_UNVERIFIED") {
     return {
-      title: "Hạng phòng chưa có giá xác minh",
+      title: "Chưa xác minh giá – Vui lòng liên hệ",
       message: error.message,
       suggestion:
         "Vui lòng chọn hạng phòng đã có giá hoặc liên hệ trực tiếp khách sạn để nhận báo giá.",
@@ -138,14 +138,21 @@ export function BookingExceptionBanner({
   );
 
   return (
-    <div className="exception-banner" role="alert">
-      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+    <div
+      className="exception-banner"
+      role="alert"
+      data-testid="booking-exception-banner"
+    >
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
       <div className="flex flex-col gap-1 text-sm">
-        <p className="font-semibold text-red-800">{title}</p>
-        <p className="text-red-700">{message}</p>
-        {suggestion && <p className="text-xs text-red-700/90">{suggestion}</p>}
+        <p className="font-semibold text-destructive-strong">{title}</p>
+        <p className="text-destructive-strong">{message}</p>
+        {suggestion && (
+          <p className="text-xs text-destructive-strong opacity-90">
+            {suggestion}
+          </p>
+        )}
       </div>
     </div>
   );
 }
-

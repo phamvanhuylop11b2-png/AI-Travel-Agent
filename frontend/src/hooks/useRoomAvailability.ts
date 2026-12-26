@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   checkHotelAvailability,
   type AvailabilityCheckResult,
 } from "@/api/bookingApi";
 import { getErrorMessage, isRequestCanceled } from "@/api/httpClient";
+import { useVisibilityRefresh } from "@/hooks/useVisibilityRefresh";
 
 interface UseRoomAvailabilityParams {
   optionId: string;
@@ -27,6 +28,7 @@ export function useRoomAvailability(
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState<number>(0);
+  const requestSeqRef = useRef<number>(0);
 
   const recheck = useCallback(() => {
     setReloadKey((prev) => prev + 1);
@@ -34,7 +36,11 @@ export function useRoomAvailability(
 
   const { optionId, startDate, endDate, quantity, enabled } = params;
 
+  useVisibilityRefresh(recheck, enabled && Boolean(optionId));
+
   useEffect(() => {
+    const seq = ++requestSeqRef.current;
+
     if (!enabled || !optionId || !startDate || !endDate || quantity < 1) {
       setResult(null);
       setError(null);
@@ -43,23 +49,32 @@ export function useRoomAvailability(
     }
 
     const controller = new AbortController();
-    setLoading(true);
+    // Xóa kết quả của phương án/ngày cũ ngay lập tức để không hiển thị dữ liệu cũ khi đang tải
+    setResult(null);
     setError(null);
+    setLoading(true);
 
     checkHotelAvailability(
       { optionId, startDate, endDate, quantity },
       controller.signal
     )
       .then((data) => {
+        if (seq !== requestSeqRef.current || controller.signal.aborted) return;
         setResult(data);
       })
       .catch((err) => {
-        if (isRequestCanceled(err)) return;
+        if (
+          seq !== requestSeqRef.current ||
+          controller.signal.aborted ||
+          isRequestCanceled(err)
+        ) {
+          return;
+        }
         setResult(null);
         setError(getErrorMessage(err));
       })
       .finally(() => {
-        if (!controller.signal.aborted) {
+        if (seq === requestSeqRef.current && !controller.signal.aborted) {
           setLoading(false);
         }
       });
@@ -71,4 +86,3 @@ export function useRoomAvailability(
 
   return { result, loading, error, recheck };
 }
-

@@ -66,11 +66,16 @@ export function validateTourSelection(
   } else if (maxGuests !== null && qty > maxGuests) {
     errors.quantity = `Suất tour này nhận tối đa ${maxGuests} người lớn mỗi đơn.`;
   } else if (
-    guestPolicy?.maxAvailableGuests !== undefined &&
+    typeof guestPolicy?.maxAvailableGuests === "number" &&
+    guestPolicy.maxAvailableGuests === 0
+  ) {
+    errors.quantity = "Hết chỗ";
+  } else if (
+    typeof guestPolicy?.maxAvailableGuests === "number" &&
     guestPolicy.maxAvailableGuests > 0 &&
     qty > guestPolicy.maxAvailableGuests
   ) {
-    errors.quantity = `Ngày khởi hành đã chọn hiện chỉ còn ${guestPolicy.maxAvailableGuests} chỗ trống.`;
+    errors.quantity = `Không đủ chỗ (chỉ còn ${guestPolicy.maxAvailableGuests} chỗ)`;
   }
 
   return errors;

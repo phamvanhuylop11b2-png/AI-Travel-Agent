@@ -47,15 +47,15 @@ export function HomePage() {
           <Badge variant="default" className="w-fit">
             Khám phá Thái Nguyên & Hồ Núi Cốc
           </Badge>
-          <h1 className="max-w-2xl text-2xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="max-w-2xl text-2xl font-bold tracking-tight text-hero-text sm:text-4xl">
             Tìm kiếm khách sạn và tour du lịch đáng tin cậy
           </h1>
-          <p className="max-w-xl text-sm text-slate-100 sm:text-base">
+          <p className="max-w-xl text-sm text-hero-text-muted sm:text-base">
             Tra cứu trực tiếp danh mục dịch vụ có nguồn xác minh, so sánh hạng
             phòng và lịch trình tour rõ ràng bằng VNĐ.
           </p>
 
-          <div className="mt-2 max-w-2xl rounded-xl bg-white/95 p-2 shadow-lg">
+          <div className="hero-search-surface mt-2 max-w-2xl p-2">
             <SearchBar
               value={searchKeyword}
               onChange={setSearchKeyword}
@@ -102,13 +102,13 @@ export function HomePage() {
                       className="hero-banner-image transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="area-card-overlay" />
-                    <div className="relative z-10 flex w-full items-end justify-between p-5 text-white">
+                    <div className="relative z-10 flex w-full items-end justify-between p-5 text-hero-text">
                       <div>
                         <div className="flex items-center gap-1.5 text-lg font-bold">
-                          <MapPin className="h-5 w-5 text-teal-300" />
+                          <MapPin className="h-5 w-5 text-hero-accent" />
                           <span>{item.area}</span>
                         </div>
-                        <p className="mt-1 text-xs text-slate-200">
+                        <p className="mt-1 text-xs text-hero-text-muted">
                           {item.hotelCount} khách sạn · {item.tourCount} tour du lịch
                         </p>
                       </div>

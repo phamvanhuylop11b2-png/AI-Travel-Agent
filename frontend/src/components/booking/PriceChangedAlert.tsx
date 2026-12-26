@@ -25,17 +25,17 @@ export function PriceChangedAlert({
   return (
     <div className="price-changed-box" role="alert">
       <div className="flex items-start gap-2.5">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
         <div className="flex flex-1 flex-col gap-2 text-sm">
-          <p className="font-bold text-amber-900">
+          <p className="font-bold text-warning-strong">
             Giá dịch vụ vừa thay đổi trước khi xác nhận
           </p>
-          <p className="text-amber-800">
+          <p className="text-warning-foreground">
             Đơn chưa được tạo và hệ thống không tự động áp giá mới. Vui lòng xem
             kỹ mức giá cập nhật bên dưới trước khi xác nhận lại:
           </p>
 
-          <dl className="grid gap-1 rounded-md border border-amber-200 bg-white/80 p-3 text-sm">
+          <dl className="grid gap-1 rounded-md border border-warning-border bg-card p-3 text-sm">
             <div className="flex items-center justify-between gap-2">
               <dt className="text-muted-foreground">Tổng tiền bạn đã xem</dt>
               <dd className="font-medium text-muted-foreground line-through">
@@ -48,8 +48,8 @@ export function PriceChangedAlert({
                 {formatCurrencyVnd(details.currentUnitPriceVnd)}
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-2 border-t border-amber-100 pt-1.5">
-              <dt className="font-semibold text-amber-950">Tổng tiền mới</dt>
+            <div className="flex items-center justify-between gap-2 border-t border-warning-border pt-1.5">
+              <dt className="font-semibold text-warning-strong">Tổng tiền mới</dt>
               <dd className="text-base font-bold text-primary">
                 {formatCurrencyVnd(details.currentTotalAmountVnd)}
               </dd>
@@ -87,4 +87,3 @@ export function PriceChangedAlert({
     </div>
   );
 }
-

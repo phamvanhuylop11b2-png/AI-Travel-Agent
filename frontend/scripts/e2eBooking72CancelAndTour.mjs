@@ -48,7 +48,7 @@ export async function runCancelAndTourSyncScenarios({
     phone: "0917000111",
     email: "cancelhotel@ictu.edu.vn",
   });
-  await page.getByText(/Còn phòng \(còn \d+ phòng trống/).waitFor({ state: "visible" });
+  await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
   await page.getByRole("button", { name: "Xác nhận đặt phòng" }).click();
   await page.waitForURL(/\/bookings\/[0-9a-f-]+$/i);
   await page.getByText("Trạng thái: Đã xác nhận (CONFIRMED)").waitFor({ state: "visible" });
@@ -133,7 +133,7 @@ export async function runCancelAndTourSyncScenarios({
   const scheduleSelect = page.locator("#tour-booking-section select").last();
   await scheduleSelect.selectOption(tourDate);
   await page.locator('#tour-booking-section input[type="number"]').fill("2");
-  await page.getByText(/Còn chỗ \(còn \d+ chỗ trống/).waitFor({ state: "visible" });
+  await page.getByTestId("tour-availability-badge").filter({ hasText: /^Còn \d+ chỗ$/ }).waitFor({ state: "visible" });
 
   const initialDropdownLabel = await scheduleSelect
     .locator(`option[value="${tourDate}"]`)
@@ -164,10 +164,10 @@ export async function runCancelAndTourSyncScenarios({
     ({ d, expected }) => {
       const sel = document.querySelector("#tour-booking-section select");
       const opt = sel?.querySelector(`option[value="${d}"]`);
-      const summary = document.querySelector("#tour-booking-section")?.textContent || "";
+      const summary = document.querySelector('[data-testid="tour-availability-badge"]')?.textContent || "";
       return (
         Boolean(opt?.textContent?.includes(`Còn ${expected} chỗ`)) &&
-        summary.includes(`còn ${expected} chỗ trống`)
+        summary.includes(`Còn ${expected} chỗ`)
       );
     },
     { d: tourDate, expected: expectedSeats }

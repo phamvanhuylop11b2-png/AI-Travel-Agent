@@ -1,8 +1,12 @@
-import { AlertCircle, CheckCircle2, Loader2, RefreshCw } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, Loader2, RefreshCw } from "lucide-react";
 import type { AvailabilityCheckResult } from "@/api/bookingApi";
 import type { ServiceOption } from "@/api/serviceApi";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import {
+  resolveAvailabilityPresentation,
+  type AvailabilityPresentation,
+} from "@/utils/availabilityStatus";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { formatDateVn } from "@/utils/formatDate";
 
@@ -12,7 +16,9 @@ interface TourBookingSummaryProps {
   selectedOption: ServiceOption | null;
   startDate: string;
   quantity: number;
+  hasValidDate: boolean;
   availability: AvailabilityCheckResult | null;
+  presentation?: AvailabilityPresentation;
   loading: boolean;
   error: string | null;
   onRecheck: () => void;
@@ -24,25 +30,25 @@ export function TourBookingSummary({
   selectedOption,
   startDate,
   quantity,
+  hasValidDate,
   availability,
+  presentation,
   loading,
   error,
   onRecheck,
 }: TourBookingSummaryProps) {
-  const priceStatus = availability?.priceStatus ?? selectedOption?.priceStatus;
+  const status =
+    presentation ??
+    resolveAvailabilityPresentation({
+      serviceType: "TOUR",
+      loading,
+      hasValidDates: hasValidDate,
+      requestedQuantity: quantity,
+      priceStatus: selectedOption?.priceStatus,
+      availability,
+    });
 
-  const getUnavailableLabel = (res: AvailabilityCheckResult) => {
-    if (res.reason === "BELOW_MIN_GUESTS") {
-      return `Áp dụng từ ${res.minGuests ?? 1} khách — Liên hệ báo giá`;
-    }
-    if (res.reason === "EXCEEDS_MAX_GUESTS") {
-      return `Vượt quá tối đa ${res.maxGuests} khách`;
-    }
-    if (res.reason === "SCHEDULE_NOT_OPEN") {
-      return "Chưa mở lịch khởi hành";
-    }
-    return `Hết chỗ / Không đủ chỗ (còn ${res.remainingQuantity} chỗ)`;
-  };
+  const priceStatus = availability?.priceStatus ?? selectedOption?.priceStatus;
 
   return (
     <div className="booking-summary-box flex flex-col gap-4">
@@ -63,111 +69,139 @@ export function TourBookingSummary({
       </div>
 
       {loading ? (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div
+          className="flex items-center gap-2 text-sm text-muted-foreground"
+          role="status"
+          aria-live="polite"
+        >
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
           <span>Đang kiểm tra số chỗ và tính tổng tiền từ máy chủ...</span>
         </div>
       ) : error ? (
-        <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{error}</span>
+        <div
+          className="status-box-error flex flex-col gap-2 p-3 text-sm"
+          role="alert"
+        >
+          <div className="flex items-start gap-2">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+          <div>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={onRecheck}
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              <span>Thử lại</span>
+            </Button>
+          </div>
         </div>
-      ) : !availability ? (
-        <p className="text-sm text-muted-foreground">
-          Chọn ngày khởi hành và số người lớn hợp lệ để xem số chỗ còn lại và
-          tổng tiền dự kiến.
-        </p>
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            {availability.available ? (
-              <Badge variant="success">
+            <Badge
+              variant={status.badgeVariant}
+              data-testid="tour-availability-badge"
+            >
+              {status.kind === "AVAILABLE" ? (
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>
-                  Còn chỗ (còn {availability.remainingQuantity} chỗ trống)
-                </span>
-              </Badge>
-            ) : (
-              <Badge variant="destructive">
+              ) : status.kind === "NEED_DATES" || status.kind === "NO_SCHEDULE" ? (
+                <Info className="h-3.5 w-3.5" />
+              ) : (
                 <AlertCircle className="h-3.5 w-3.5" />
-                <span>{getUnavailableLabel(availability)}</span>
-              </Badge>
-            )}
+              )}
+              <span>{status.label}</span>
+            </Badge>
 
             {priceStatus === "REFERENCE" && (
               <Badge variant="secondary">Giá tham khảo</Badge>
             )}
-            {availability.isSimulated && (
+            {availability?.isSimulated && (
               <Badge variant="outline">Tồn chỗ mô phỏng</Badge>
             )}
           </div>
 
-          {!availability.available && availability.message && (
-            <div className="flex flex-col gap-1 rounded-md border border-red-200 bg-red-50 p-2.5 text-xs text-red-700">
-              <p className="font-medium">{availability.message}</p>
-              {availability.reason === "INSUFFICIENT_AVAILABILITY" && (
-                <p>
-                  Gợi ý: Bạn có thể đổi ngày khởi hành khác hoặc giảm số người
-                  tham gia (thông tin đã nhập vẫn được giữ nguyên).
-                </p>
-              )}
+          {status.detailMessage && (
+            <div
+              className={
+                status.kind === "SOLD_OUT"
+                  ? "status-box-error flex flex-col gap-1 p-2.5 text-xs"
+                  : "status-box-warning flex flex-col gap-1 p-2.5 text-xs"
+              }
+              data-testid="tour-availability-message"
+            >
+              <p className="font-medium">{status.detailMessage}</p>
+              {status.suggestion && <p>{status.suggestion}</p>}
             </div>
           )}
 
-          <dl className="booking-summary-list text-sm">
-            <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Tên tour</dt>
-              <dd className="text-right font-semibold text-foreground">
-                {tourName}
-              </dd>
-            </div>
-            {selectedOption && (
+          {status.kind === "NEED_DATES" && (
+            <p className="text-sm text-muted-foreground">
+              Chọn ngày khởi hành và số người lớn hợp lệ để xem số chỗ còn lại
+              và tổng tiền dự kiến.
+            </p>
+          )}
+
+          {availability && (
+            <dl className="booking-summary-list text-sm">
               <div className="booking-summary-row">
-                <dt className="text-muted-foreground">Suất tour</dt>
-                <dd className="text-right font-medium text-foreground">
-                  {selectedOption.name}
+                <dt className="text-muted-foreground">Tên tour</dt>
+                <dd className="text-right font-semibold text-foreground">
+                  {tourName}
                 </dd>
               </div>
-            )}
-            {durationDays && (
+              {selectedOption && (
+                <div className="booking-summary-row">
+                  <dt className="text-muted-foreground">Suất tour</dt>
+                  <dd className="text-right font-medium text-foreground">
+                    {selectedOption.name}
+                  </dd>
+                </div>
+              )}
+              {durationDays && (
+                <div className="booking-summary-row">
+                  <dt className="text-muted-foreground">Thời lượng</dt>
+                  <dd className="font-medium text-foreground">
+                    {durationDays} ngày
+                  </dd>
+                </div>
+              )}
               <div className="booking-summary-row">
-                <dt className="text-muted-foreground">Thời lượng</dt>
+                <dt className="text-muted-foreground">Ngày khởi hành</dt>
                 <dd className="font-medium text-foreground">
-                  {durationDays} ngày
+                  {formatDateVn(startDate)}
                 </dd>
               </div>
-            )}
-            <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Ngày khởi hành</dt>
-              <dd className="font-medium text-foreground">
-                {formatDateVn(startDate)}
-              </dd>
-            </div>
-            <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Số người lớn</dt>
-              <dd className="font-medium text-foreground">
-                {quantity} người lớn
-              </dd>
-            </div>
-            <div className="booking-summary-row">
-              <dt className="text-muted-foreground">Đơn giá / người lớn</dt>
-              <dd className="font-medium text-foreground">
-                {availability.unitPriceVnd !== null
-                  ? formatCurrencyVnd(availability.unitPriceVnd)
-                  : "Chưa xác minh"}
-              </dd>
-            </div>
-            <div className="booking-summary-row booking-summary-total">
-              <dt className="font-bold text-foreground">
-                Tổng tiền ({priceStatus === "REFERENCE" ? "giá tham khảo" : "máy chủ tính"})
-              </dt>
-              <dd className="text-lg font-bold text-primary">
-                {availability.totalAmountVnd !== null
-                  ? formatCurrencyVnd(availability.totalAmountVnd)
-                  : "Liên hệ / Chưa thể tính"}
-              </dd>
-            </div>
-          </dl>
+              <div className="booking-summary-row">
+                <dt className="text-muted-foreground">Số người lớn</dt>
+                <dd className="font-medium text-foreground">
+                  {quantity} người lớn
+                </dd>
+              </div>
+              <div className="booking-summary-row">
+                <dt className="text-muted-foreground">Đơn giá / người lớn</dt>
+                <dd className="font-medium text-foreground">
+                  {availability.unitPriceVnd !== null
+                    ? formatCurrencyVnd(availability.unitPriceVnd)
+                    : "Chưa xác minh"}
+                </dd>
+              </div>
+              <div className="booking-summary-row booking-summary-total">
+                <dt className="font-bold text-foreground">
+                  Tổng tiền (
+                  {priceStatus === "REFERENCE" ? "giá tham khảo" : "máy chủ tính"}
+                  )
+                </dt>
+                <dd className="text-lg font-bold text-primary">
+                  {availability.totalAmountVnd !== null
+                    ? formatCurrencyVnd(availability.totalAmountVnd)
+                    : "Liên hệ / Chưa thể tính"}
+                </dd>
+              </div>
+            </dl>
+          )}
         </>
       )}
     </div>

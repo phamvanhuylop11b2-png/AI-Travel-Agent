@@ -17,10 +17,10 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground hover:opacity-90",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-11 rounded-md px-6",
-        icon: "h-10 w-10",
+        default: "min-h-11 h-11 px-4 py-2 sm:min-h-10 sm:h-10",
+        sm: "min-h-11 h-11 rounded-md px-3.5 text-xs sm:min-h-8 sm:h-8 sm:px-3",
+        lg: "min-h-11 h-11 rounded-md px-6",
+        icon: "h-11 w-11 sm:h-10 sm:w-10",
       },
     },
     defaultVariants: {
@@ -51,4 +51,3 @@ export function Button({
     />
   );
 }
-

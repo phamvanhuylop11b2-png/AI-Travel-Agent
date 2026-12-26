@@ -11,6 +11,7 @@ interface UseBookingDetailResult {
   loading: boolean;
   error: string | null;
   notFound: boolean;
+  forbidden: boolean;
   retry: () => void;
 }
 
@@ -21,6 +22,7 @@ export function useBookingDetail(
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState<boolean>(false);
+  const [forbidden, setForbidden] = useState<boolean>(false);
   const [reloadKey, setReloadKey] = useState<number>(0);
 
   const retry = useCallback(() => {
@@ -32,6 +34,7 @@ export function useBookingDetail(
       setBooking(null);
       setLoading(false);
       setNotFound(true);
+      setForbidden(false);
       return;
     }
 
@@ -39,6 +42,7 @@ export function useBookingDetail(
     setLoading(true);
     setError(null);
     setNotFound(false);
+    setForbidden(false);
 
     fetchBookingById(id, controller.signal)
       .then((data) => {
@@ -49,6 +53,11 @@ export function useBookingDetail(
         setBooking(null);
         if (err instanceof ApiClientError && err.statusCode === 404) {
           setNotFound(true);
+          return;
+        }
+        if (err instanceof ApiClientError && err.statusCode === 403) {
+          setForbidden(true);
+          setError(getErrorMessage(err));
           return;
         }
         setError(getErrorMessage(err));
@@ -64,6 +73,5 @@ export function useBookingDetail(
     };
   }, [id, reloadKey]);
 
-  return { booking, loading, error, notFound, retry };
+  return { booking, loading, error, notFound, forbidden, retry };
 }
-

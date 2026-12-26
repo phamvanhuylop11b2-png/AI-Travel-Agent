@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "check:size": "node scripts/checkFileSize.js",
-    "test:e2e:72": "node scripts/e2eBooking72.mjs"
+    "test:e2e:72": "node scripts/e2eBooking72.mjs",
+    "test:e2e:73": "node scripts/e2eUi73.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",

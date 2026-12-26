@@ -55,7 +55,7 @@ export function HotelStayFields({
               {opt.name} —{" "}
               {opt.unitPriceVnd !== null
                 ? `${formatCurrencyVnd(opt.unitPriceVnd)} / đêm`
-                : "Chưa xác minh giá"}
+                : "Chưa xác minh giá – Vui lòng liên hệ"}
             </option>
           ))}
         </select>

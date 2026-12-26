@@ -51,7 +51,7 @@ export function Navbar() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
           aria-expanded={mobileMenuOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted md:hidden cursor-pointer"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted md:hidden cursor-pointer"
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

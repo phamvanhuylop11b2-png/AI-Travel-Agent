@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 
 /**
- * Vỏ khung chat AI Agent nổi ở góc phải dưới (phạm vi Giai đoạn 5: chưa kết nối AI).
+ * Vỏ khung chat AI Agent nổi ở góc phải dưới (chưa kết nối AI).
  */
 export function ChatWidgetShell() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +24,7 @@ export function ChatWidgetShell() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Đóng khung chat"
-              className="rounded-md p-1 hover:bg-white/15 cursor-pointer"
+              className="chat-close-button"
             >
               <X className="h-4 w-4" />
             </button>
@@ -50,13 +50,13 @@ export function ChatWidgetShell() {
               disabled
               placeholder="Sắp có — Chưa kết nối AI"
               aria-label="Ô nhập tin nhắn (sắp có)"
-              className="form-field h-9 flex-1 cursor-not-allowed opacity-60"
+              className="form-field h-10 flex-1"
             />
             <button
               type="button"
               disabled
               aria-label="Gửi tin nhắn (sắp có)"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-secondary text-muted-foreground cursor-not-allowed opacity-60"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-secondary text-muted-foreground cursor-not-allowed opacity-60"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -81,4 +81,3 @@ export function ChatWidgetShell() {
     </div>
   );
 }
-

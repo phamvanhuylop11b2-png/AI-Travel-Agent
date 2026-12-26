@@ -5,6 +5,7 @@ import {
   Home,
   Mail,
   Phone,
+  ShieldAlert,
   User,
   XCircle,
 } from "lucide-react";
@@ -24,7 +25,8 @@ import { formatDateTimeVn, formatDateVn } from "@/utils/formatDate";
 export function BookingSuccessPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { booking, loading, error, notFound, retry } = useBookingDetail(id);
+  const { booking, loading, error, notFound, forbidden, retry } =
+    useBookingDetail(id);
 
   if (loading) {
     return <LoadingSpinner label="Đang tải thông tin đơn đặt dịch vụ..." />;
@@ -38,6 +40,31 @@ export function BookingSuccessPage() {
         actionLabel="Quay về trang chủ"
         onAction={() => navigate(ROUTES.HOME)}
       />
+    );
+  }
+
+  if (forbidden) {
+    return (
+      <div
+        className="surface-card mx-auto flex max-w-lg flex-col items-center justify-center gap-3 px-6 py-12 text-center"
+        role="alert"
+        data-testid="booking-forbidden-state"
+      >
+        <ShieldAlert className="h-10 w-10 text-destructive" />
+        <h1 className="text-lg font-semibold text-foreground">
+          Không có quyền xem đơn đặt dịch vụ
+        </h1>
+        <p className="max-w-md text-sm text-muted-foreground">
+          {error ||
+            "Bạn không có quyền xem thông tin đơn đặt dịch vụ của người khác."}
+        </p>
+        <Button asChild size="lg" className="mt-1">
+          <Link to={ROUTES.HOME}>
+            <Home className="h-4 w-4" />
+            <span>Quay về trang chủ</span>
+          </Link>
+        </Button>
+      </div>
     );
   }
 
@@ -67,13 +94,13 @@ export function BookingSuccessPage() {
       : `Trạng thái: ${booking.status}`;
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <section className="surface-card flex flex-col items-center gap-3 p-6 text-center">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <section className="surface-card flex flex-col items-center gap-3 p-5 text-center sm:p-6">
         <div
           className={
             isCancelled
-              ? "flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600"
-              : "flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+              ? "flex h-14 w-14 items-center justify-center rounded-full bg-destructive-soft text-destructive"
+              : "flex h-14 w-14 items-center justify-center rounded-full bg-success-soft text-success"
           }
         >
           {isCancelled ? (
@@ -82,7 +109,7 @@ export function BookingSuccessPage() {
             <CheckCircle2 className="h-8 w-8" />
           )}
         </div>
-        <h1 className="text-2xl font-bold text-foreground">
+        <h1 className="text-xl font-bold text-foreground sm:text-2xl">
           {isCancelled
             ? isTour
               ? "Đơn đặt tour đã bị hủy"
@@ -115,12 +142,12 @@ export function BookingSuccessPage() {
         </div>
       </section>
 
-      <section className="surface-card flex flex-col gap-4 p-6">
+      <section className="surface-card flex flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-center gap-2 text-primary">
           {isTour ? (
-            <Compass className="h-5 w-5" />
+            <Compass className="h-5 w-5 shrink-0" />
           ) : (
-            <Building2 className="h-5 w-5" />
+            <Building2 className="h-5 w-5 shrink-0" />
           )}
           <h2 className="text-lg font-bold text-foreground">
             {isTour ? "Chi tiết đơn đặt tour" : "Chi tiết đơn đặt phòng"}
@@ -132,7 +159,7 @@ export function BookingSuccessPage() {
             <dt className="text-muted-foreground">
               {isTour ? "Tên tour" : "Khách sạn"}
             </dt>
-            <dd className="text-right font-semibold text-foreground">
+            <dd className="font-semibold text-foreground">
               {booking.service.name} ({booking.service.area})
             </dd>
           </div>
@@ -200,34 +227,34 @@ export function BookingSuccessPage() {
         </dl>
       </section>
 
-      <section className="surface-card flex flex-col gap-3 p-6">
+      <section className="surface-card flex flex-col gap-3 p-5 sm:p-6">
         <h2 className="text-lg font-bold text-foreground">Thông tin liên hệ</h2>
-        <div className="flex flex-col gap-2 text-sm text-foreground">
-          <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-primary" />
-            <span>{booking.contact.name}</span>
+        <div className="flex flex-col gap-2.5 text-sm text-foreground">
+          <div className="flex items-start gap-2">
+            <User className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span className="min-w-0 break-words">{booking.contact.name}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4 text-primary" />
-            <span>{booking.contact.phone}</span>
+          <div className="flex items-start gap-2">
+            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span className="min-w-0 break-all">{booking.contact.phone}</span>
           </div>
           {booking.contact.email && (
-            <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-primary" />
-              <span>{booking.contact.email}</span>
+            <div className="flex items-start gap-2">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <span className="min-w-0 break-all">{booking.contact.email}</span>
             </div>
           )}
         </div>
       </section>
 
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild size="lg">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+        <Button asChild size="lg" className="w-full sm:w-auto">
           <Link to={ROUTES.HOME}>
             <Home className="h-4 w-4" />
             <span>Quay về trang chủ</span>
           </Link>
         </Button>
-        <Button variant="outline" size="lg" asChild>
+        <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
           <Link to={isTour ? ROUTES.TOURS : ROUTES.HOTELS}>
             {isTour ? "Xem thêm tour du lịch" : "Xem thêm khách sạn"}
           </Link>
@@ -236,4 +263,3 @@ export function BookingSuccessPage() {
     </div>
   );
 }
-
