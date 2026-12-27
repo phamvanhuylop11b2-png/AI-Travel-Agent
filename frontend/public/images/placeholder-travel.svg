@@ -1,16 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f766e" />
-      <stop offset="100%" stop-color="#134e4a" />
+    <linearGradient id="tr-bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8FF"/>
+      <stop offset="55%" stop-color="#F3E8FF"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="tr-pin" x1="340" y1="110" x2="460" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#sky)" />
-  <circle cx="620" cy="120" r="52" fill="#99f6e4" fill-opacity="0.25" />
-  <path d="M0 365 L180 230 L340 330 L520 190 L800 355 L800 500 L0 500 Z" fill="#115e59" />
-  <path d="M0 405 L240 285 L430 380 L650 265 L800 390 L800 500 L0 500 Z" fill="#0d9488" fill-opacity="0.65" />
-  <text x="400" y="452" text-anchor="middle" fill="#ccfbf1" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">
-    Hình ảnh minh họa dịch vụ du lịch
-  </text>
+  <rect width="800" height="450" fill="url(#tr-bg)"/>
+  <circle cx="400" cy="225" r="140" fill="#E9D5FF" opacity="0.45"/>
+  <path d="M0 340 Q220 255 420 320 T800 295 L800 450 L0 450 Z" fill="#DDD6FE" opacity="0.7"/>
+  <path d="M400 118 C348 118 306 160 306 212 C306 276 400 342 400 342 C400 342 494 276 494 212 C494 160 452 118 400 118 Z" fill="url(#tr-pin)"/>
+  <circle cx="400" cy="208" r="34" fill="#FFFFFF"/>
+  <path d="M400 184 L407 201 L424 208 L407 215 L400 232 L393 215 L376 208 L393 201 Z" fill="#7C3AED"/>
 </svg>
-

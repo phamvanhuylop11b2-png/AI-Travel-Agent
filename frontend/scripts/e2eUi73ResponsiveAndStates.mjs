@@ -168,13 +168,13 @@ export async function runResponsiveAndStateScenarios({
         await shotSaver.savePage(page, "after_17_tablet_768_hotels.png");
       }
       if (vp.width === 360 && r.name === "Home") {
-        const menuBtn = page.locator('button[aria-label="Mở menu"]');
+        const menuBtn = page.locator('button[aria-label="Mở menu điều hướng"]');
         const mbRect = await menuBtn.boundingBox();
         assert.ok(mbRect && mbRect.width >= 44 && mbRect.height >= 44, "Nút menu >= 44x44");
         await menuBtn.click();
         await page.locator(".mobile-nav-drawer").waitFor({ state: "visible" });
         await shotSaver.savePage(page, "after_14_mobile_360_menu.png");
-        await page.locator('button[aria-label="Đóng menu"]').click();
+        await page.locator('button[aria-label="Đóng menu điều hướng"]').click();
         assert.equal(await page.locator(".mobile-nav-drawer").count(), 0);
       }
       if (vp.width === 360 && r.name === "HotelDetail") {

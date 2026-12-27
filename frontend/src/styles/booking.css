@@ -1,0 +1,110 @@
+@layer components {
+  .option-card-selected {
+    border-color: var(--primary-light);
+    background-color: var(--purple-bg);
+    box-shadow: var(--shadow-selected);
+  }
+
+  .booking-summary-box {
+    border: 1px solid var(--purple-border);
+    border-radius: var(--radius-card);
+    background-color: var(--background-secondary);
+    padding: var(--space-card);
+  }
+
+  .booking-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+  }
+
+  .booking-summary-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .booking-summary-row > dt {
+    flex-shrink: 0;
+  }
+
+  .booking-summary-row > dd {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-summary-total {
+    border-top: 1px solid var(--purple-border);
+    margin-top: 0.25rem;
+    padding-top: 0.75rem;
+  }
+
+  .exception-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    border-radius: var(--radius-button);
+    border: 1px solid var(--destructive-border);
+    background-color: var(--destructive-soft);
+    padding: 0.875rem;
+  }
+
+  .status-box-error {
+    border-radius: var(--radius-button);
+    border: 1px solid var(--destructive-border);
+    background-color: var(--destructive-soft);
+    color: var(--destructive-strong);
+  }
+
+  .status-box-warning {
+    border-radius: var(--radius-button);
+    border: 1px solid var(--warning-border);
+    background-color: var(--warning-soft);
+    color: var(--warning-foreground);
+  }
+
+  .status-box-info {
+    border-radius: var(--radius-button);
+    border: 1px solid var(--info-border);
+    background-color: var(--info-soft);
+    color: var(--info-foreground);
+  }
+
+  .price-changed-box {
+    border-radius: var(--radius-button);
+    border: 1px solid var(--warning-border);
+    background-color: var(--warning-soft);
+    padding: 1rem;
+  }
+
+  .recovery-panel {
+    border-radius: var(--radius-button);
+    border: 1px solid var(--warning);
+    background-color: var(--warning-soft-strong);
+    padding: 1rem;
+  }
+
+  .skeleton-pulse {
+    background: linear-gradient(
+      90deg,
+      var(--purple-soft) 25%,
+      var(--purple-bg) 50%,
+      var(--purple-soft) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+

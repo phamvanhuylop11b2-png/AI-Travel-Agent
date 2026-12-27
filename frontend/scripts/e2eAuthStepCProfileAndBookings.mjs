@@ -187,7 +187,7 @@ export async function runStepCProfileBookingsCompat({
   await pageA.selectOption("#my-bookings-status-filter", "CANCELLED");
   await pageA.getByText("Tổng cộng: 1 đơn").waitFor({ state: "visible" });
   const cancelledCard = pageA.getByTestId("my-booking-card").first();
-  await cancelledCard.getByText("Đã hủy (CANCELLED)").waitFor({ state: "visible" });
+  await cancelledCard.getByText("Đã hủy", { exact: true }).waitFor({ state: "visible" });
   const expectedHistVnd = new Intl.NumberFormat("vi-VN").format(cancelledTarget.totalAmountVnd);
   assert.ok((await cancelledCard.textContent())?.includes(expectedHistVnd), "Đơn hủy phải giữ nguyên tổng tiền lịch sử");
   await pageA.selectOption("#my-bookings-status-filter", "CONFIRMED");

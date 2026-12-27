@@ -56,7 +56,7 @@ export function HotelBookingSummary({
         </h3>
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           onClick={onRecheck}
           disabled={loading}
@@ -73,7 +73,7 @@ export function HotelBookingSummary({
           aria-live="polite"
         >
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          <span>Đang kiểm tra phòng trống và tính tổng tiền từ máy chủ...</span>
+          <span>Đang kiểm tra phòng trống và tính chi phí dự kiến...</span>
         </div>
       ) : error ? (
         <div
@@ -184,9 +184,9 @@ export function HotelBookingSummary({
               </div>
               <div className="booking-summary-row booking-summary-total">
                 <dt className="font-bold text-foreground">
-                  Tổng tiền (
-                  {priceStatus === "REFERENCE" ? "giá tham khảo" : "máy chủ tính"}
-                  )
+                  {priceStatus === "REFERENCE"
+                    ? "Tổng tiền dự kiến (giá tham khảo)"
+                    : "Tổng tiền"}
                 </dt>
                 <dd className="text-lg font-bold text-primary">
                   {availability.totalAmountVnd !== null

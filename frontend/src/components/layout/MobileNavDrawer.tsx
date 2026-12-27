@@ -2,6 +2,7 @@ import {
   Building2,
   ClipboardList,
   Compass,
+  Grid2x2,
   Home,
   KeyRound,
   LogIn,
@@ -22,7 +23,8 @@ import { getUserInitials } from "@/utils/validateAuthForm";
 const NAV_ITEMS = [
   { to: ROUTES.HOME, label: "Trang chủ", icon: Home, end: true },
   { to: ROUTES.HOTELS, label: "Khách sạn", icon: Building2, end: false },
-  { to: ROUTES.TOURS, label: "Tour", icon: Compass, end: false },
+  { to: ROUTES.TOURS, label: "Tour du lịch", icon: Compass, end: false },
+  { to: ROUTES.SERVICES, label: "Dịch vụ", icon: Grid2x2, end: true },
 ];
 
 interface MobileNavDrawerProps {
@@ -43,10 +45,13 @@ export function MobileNavDrawer({
   onLogout,
 }: MobileNavDrawerProps) {
   const isAdmin = user?.role === "ADMIN";
+  const showDrawerAdminBadge =
+    isAdmin && !user?.fullName.toLowerCase().includes("quản trị");
 
   return (
     <nav
-      className="mobile-nav-drawer flex flex-col gap-1 md:hidden"
+      id="mobile-navigation-drawer"
+      className="mobile-nav-drawer flex flex-col gap-1 lg:hidden"
       aria-label="Điều hướng di động"
       data-testid="mobile-nav-drawer"
     >
@@ -61,7 +66,7 @@ export function MobileNavDrawer({
             cn("nav-link-item w-full", isActive && "nav-link-item-active")
           }
         >
-          <Icon className="h-4 w-4" />
+          <Icon className="h-4 w-4 text-primary" />
           <span>{label}</span>
         </NavLink>
       ))}
@@ -96,9 +101,9 @@ export function MobileNavDrawer({
                 <span className="truncate text-sm font-semibold text-foreground">
                   {user.fullName}
                 </span>
-                {isAdmin && (
+                {showDrawerAdminBadge && (
                   <Badge
-                    variant="default"
+                    variant="secondary"
                     className="shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px]"
                   >
                     Quản trị
@@ -119,7 +124,7 @@ export function MobileNavDrawer({
                 cn("nav-link-item w-full", isActive && "nav-link-item-active")
               }
             >
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-4 w-4 text-primary" />
               <span>Trang quản trị</span>
             </NavLink>
           )}
@@ -132,7 +137,7 @@ export function MobileNavDrawer({
               cn("nav-link-item w-full", isActive && "nav-link-item-active")
             }
           >
-            <User className="h-4 w-4" />
+            <User className="h-4 w-4 text-primary" />
             <span>Thông tin cá nhân</span>
           </NavLink>
 
@@ -144,7 +149,7 @@ export function MobileNavDrawer({
                 cn("nav-link-item w-full", isActive && "nav-link-item-active")
               }
             >
-              <ClipboardList className="h-4 w-4" />
+              <ClipboardList className="h-4 w-4 text-primary" />
               <span>Đơn đặt của tôi</span>
             </NavLink>
           )}
@@ -154,7 +159,7 @@ export function MobileNavDrawer({
             onClick={onClose}
             className="nav-link-item w-full"
           >
-            <KeyRound className="h-4 w-4" />
+            <KeyRound className="h-4 w-4 text-primary" />
             <span>Đổi mật khẩu</span>
           </Link>
 
@@ -173,7 +178,7 @@ export function MobileNavDrawer({
           className="grid grid-cols-2 gap-2 px-1 pt-1"
           data-testid="mobile-guest-auth-actions"
         >
-          <Button variant="outline" size="lg" asChild className="w-full">
+          <Button variant="secondary" size="lg" asChild className="w-full">
             <Link to={ROUTES.LOGIN} onClick={onClose}>
               <LogIn className="h-4 w-4" />
               <span>Đăng nhập</span>
@@ -190,4 +195,3 @@ export function MobileNavDrawer({
     </nav>
   );
 }
-

@@ -62,10 +62,12 @@ export function TourBookingForm({
           )}
         </div>
         <p className="text-sm text-muted-foreground">
+          Chọn suất tour, ngày khởi hành, số lượng khách và nhập thông tin liên
+          hệ để hoàn tất đặt tour{" "}
           <strong className="text-foreground">{tourName}</strong>
           {ctrl.selection.selectedOption?.unitPriceVnd !== null &&
           ctrl.selection.selectedOption?.unitPriceVnd !== undefined
-            ? ` — Đơn giá tham khảo: ${formatCurrencyVnd(ctrl.selection.selectedOption.unitPriceVnd)} / người lớn.`
+            ? ` (đơn giá tham khảo ${formatCurrencyVnd(ctrl.selection.selectedOption.unitPriceVnd)} / người lớn).`
             : "."}{" "}
           {conditions ?? ""}
         </p>

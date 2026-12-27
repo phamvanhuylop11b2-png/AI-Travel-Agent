@@ -243,7 +243,7 @@ export function ProfileInfoForm() {
         </div>
 
         {editing && (
-          <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <div className="flex flex-wrap items-center justify-start gap-2 pt-2 xl:justify-end">
             <Button
               type="button"
               variant="outline"

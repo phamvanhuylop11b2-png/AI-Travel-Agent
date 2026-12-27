@@ -188,7 +188,11 @@ export async function runSearchAndStyleScenarios({
     };
   });
 
-  assert.equal(tokenCheck.primary, "#0f766e", "Primary Teal phải giữ nguyên #0f766e");
+  assert.equal(
+    tokenCheck.primary.toLowerCase(),
+    "#5b21b6",
+    "Primary Purple mới phải chuẩn hóa là #5B21B6"
+  );
   assert.ok(tokenCheck.success && tokenCheck.warning && tokenCheck.info && tokenCheck.destructiveSoft);
   assert.equal(tokenCheck.bodyFont, tokenCheck.inputFont, "Font input phải đồng nhất với body");
   assert.equal(tokenCheck.bodyFont, tokenCheck.buttonFont, "Font button phải đồng nhất với body");

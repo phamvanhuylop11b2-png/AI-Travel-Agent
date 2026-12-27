@@ -1,4 +1,4 @@
-import { Building2, CalendarDays, Compass, MapPin } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Compass, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { ServiceSummary } from "@/api/serviceApi";
 import { SafeImage } from "@/components/common/SafeImage";
@@ -26,12 +26,12 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <Link
       to={`/services/${service.id}`}
-      className="surface-card service-card-link"
+      className="surface-card service-card-link group"
     >
       <div className="service-card-media">
         <SafeImage src={service.imageUrl} alt={imageAlt} />
         <div className="absolute left-3 top-3">
-          <Badge variant={isHotel ? "default" : "secondary"}>
+          <Badge variant={isHotel ? "default" : "secondary"} className={!isHotel ? "badge-surface-overlay" : undefined}>
             {isHotel ? (
               <Building2 className="h-3.5 w-3.5" />
             ) : (
@@ -55,7 +55,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           <span className="truncate">{service.area}</span>
         </div>
 
-        <h3 className="line-clamp-2 text-base font-semibold text-foreground">
+        <h3 className="line-clamp-2 text-[17px] font-semibold leading-snug text-foreground">
           {service.name}
         </h3>
 
@@ -65,7 +65,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </p>
         )}
 
-        <div className="mt-auto flex flex-col gap-1.5 border-t border-border pt-3">
+        <div className="mt-auto flex flex-col gap-2 border-t border-purple-border pt-3">
           {service.fromPriceVnd !== null ? (
             <>
               <div className="flex flex-wrap items-baseline gap-1">
@@ -105,6 +105,11 @@ export function ServiceCard({ service }: ServiceCardProps) {
               </Badge>
             </div>
           )}
+
+          <div className="flex items-center justify-end gap-1 pt-0.5 text-xs font-semibold text-primary">
+            <span>Xem chi tiết</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </div>
         </div>
       </div>
     </Link>

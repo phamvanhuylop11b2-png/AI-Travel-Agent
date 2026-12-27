@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerAccount } from "@/api/authApi";
 import { ApiClientError, getErrorMessage } from "@/api/httpClient";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { PasswordInput } from "@/components/common/PasswordInput";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
@@ -91,14 +92,14 @@ export function RegisterPage() {
 
   return (
     <div className="auth-page-shell">
-      <div className="auth-card flex flex-col gap-5">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold text-foreground">
+      <div className="auth-card flex flex-col gap-3">
+        <div className="flex flex-col items-center gap-1 text-center">
+          <BrandLogo compact />
+          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
             Đăng ký tài khoản
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Tạo tài khoản khách hàng để lưu thông tin đặt phòng, đặt tour nhanh
-            hơn và tra cứu lịch sử đơn dễ dàng.
+          <p className="text-xs text-muted-foreground sm:text-sm">
+            Tạo tài khoản để đặt phòng, đặt tour và theo dõi lịch sử đơn dễ dàng.
           </p>
         </div>
 
@@ -113,7 +114,7 @@ export function RegisterPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2.5" noValidate>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="register-full-name"
@@ -131,7 +132,7 @@ export function RegisterPage() {
               autoComplete="name"
               placeholder="Nguyễn Văn An"
               className={cn(
-                "form-field",
+                "form-field auth-form-input",
                 fieldErrors.fullName && "form-field-error"
               )}
             />
@@ -157,7 +158,7 @@ export function RegisterPage() {
               autoComplete="email"
               placeholder="name@example.com"
               className={cn(
-                "form-field",
+                "form-field auth-form-input",
                 fieldErrors.email && "form-field-error"
               )}
             />
@@ -186,7 +187,7 @@ export function RegisterPage() {
               autoComplete="tel"
               placeholder="0912345678"
               className={cn(
-                "form-field",
+                "form-field auth-form-input",
                 fieldErrors.phone && "form-field-error"
               )}
             />
@@ -209,14 +210,16 @@ export function RegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               disabled={submitting}
               autoComplete="new-password"
-              placeholder={`Tối thiểu ${PASSWORD_MIN_LENGTH} ký tự`}
+              placeholder="Nhập mật khẩu"
+              className="auth-form-input"
               hasError={Boolean(fieldErrors.password)}
             />
-            <span className="text-xs text-muted-foreground">
-              Tối thiểu {PASSWORD_MIN_LENGTH} ký tự (hỗ trợ cụm mật khẩu dài).
-            </span>
-            {fieldErrors.password && (
+            {fieldErrors.password ? (
               <span className="field-error-text">{fieldErrors.password}</span>
+            ) : (
+              <span className="text-xs text-muted-foreground">
+                Mật khẩu cần ít nhất {PASSWORD_MIN_LENGTH} ký tự.
+              </span>
             )}
           </div>
 
@@ -235,6 +238,7 @@ export function RegisterPage() {
               disabled={submitting}
               autoComplete="new-password"
               placeholder="Nhập lại mật khẩu"
+              className="auth-form-input"
               hasError={Boolean(fieldErrors.confirmPassword)}
             />
             {fieldErrors.confirmPassword && (
@@ -260,7 +264,7 @@ export function RegisterPage() {
           </Button>
         </form>
 
-        <div className="flex flex-col gap-2.5 border-t border-border pt-4 text-center text-sm">
+        <div className="flex flex-col gap-1.5 border-t border-border pt-3 text-center text-sm">
           <p className="text-muted-foreground">
             Đã có tài khoản?{" "}
             <Link

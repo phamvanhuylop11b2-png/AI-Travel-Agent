@@ -24,9 +24,28 @@ export function UserMenu({ user }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const isAdmin = user.role === "ADMIN";
   const initials = getUserInitials(user.fullName);
+  const showDropdownAdminBadge =
+    isAdmin && !user.fullName.toLowerCase().includes("quản trị");
+
+  useEffect(() => {
+    const onMobileMenuToggle = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      if (detail?.open) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("travel-ai:mobile-menu-toggle", onMobileMenuToggle);
+    return () => {
+      window.removeEventListener(
+        "travel-ai:mobile-menu-toggle",
+        onMobileMenuToggle
+      );
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +61,11 @@ export function UserMenu({ user }: UserMenuProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.stopPropagation();
         setOpen(false);
+        window.requestAnimationFrame(() => {
+          triggerRef.current?.focus();
+        });
       }
     };
 
@@ -68,40 +91,46 @@ export function UserMenu({ user }: UserMenuProps) {
   return (
     <div ref={containerRef} className="relative" data-testid="navbar-user-menu">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls="user-account-menu"
         aria-label="Mở menu tài khoản"
+        title={user.fullName}
         className="user-menu-trigger"
         data-testid="user-menu-trigger"
       >
         <span className="user-avatar user-avatar-sm" aria-hidden="true">
           {initials}
         </span>
-        <span className="max-w-[5.5rem] truncate lg:max-w-[9.5rem]">
+        <span className="hidden max-w-[10rem] truncate lg:inline xl:max-w-[13rem]">
           {user.fullName}
         </span>
-        {isAdmin && (
-          <Badge
-            variant="default"
-            className="shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px]"
-          >
-            Quản trị
-          </Badge>
-        )}
         <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
       </button>
 
       {open && (
         <div
+          id="user-account-menu"
           role="menu"
           className="user-menu-dropdown"
           data-testid="user-menu-dropdown"
         >
           <div className="border-b border-border px-3 py-2">
-            <div className="truncate text-sm font-semibold text-foreground">
-              {user.fullName}
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate text-sm font-semibold text-foreground">
+                {user.fullName}
+              </span>
+              {showDropdownAdminBadge && (
+                <Badge
+                  variant="secondary"
+                  className="shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px]"
+                >
+                  Quản trị
+                </Badge>
+              )}
             </div>
             <div className="truncate text-xs text-muted-foreground">
               {user.email}

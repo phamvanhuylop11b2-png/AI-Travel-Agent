@@ -121,7 +121,7 @@ export function ServiceFilterBar({
               key={preset.label}
               type="button"
               size="sm"
-              variant={isSelected ? "default" : "outline"}
+              variant={isSelected ? "default" : "secondary"}
               onClick={() =>
                 onChange({ minPrice: preset.minPrice, maxPrice: preset.maxPrice })
               }

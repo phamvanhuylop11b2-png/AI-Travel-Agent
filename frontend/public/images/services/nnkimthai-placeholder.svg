@@ -1,25 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ảnh minh họa tạm Khách sạn Kim Thái">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="bg-kt" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1e3a8a" />
-      <stop offset="100%" stop-color="#312e81" />
+    <linearGradient id="kt-sky" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8FF"/>
+      <stop offset="55%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="kt-grad" x1="220" y1="86" x2="580" y2="378" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="60%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-kt)" />
-  <rect x="290" y="130" width="220" height="205" rx="10" fill="#eff6ff" opacity="0.93" />
-  <rect x="240" y="205" width="50" height="130" rx="6" fill="#dbeafe" opacity="0.7" />
-  <rect x="510" y="190" width="55" height="145" rx="6" fill="#dbeafe" opacity="0.7" />
-  <g fill="#2563eb">
-    <rect x="320" y="160" width="32" height="24" rx="3" />
-    <rect x="384" y="160" width="32" height="24" rx="3" />
-    <rect x="448" y="160" width="32" height="24" rx="3" />
-    <rect x="320" y="205" width="32" height="24" rx="3" />
-    <rect x="384" y="205" width="32" height="24" rx="3" />
-    <rect x="448" y="205" width="32" height="24" rx="3" />
+  <rect width="800" height="450" fill="url(#kt-sky)"/>
+  <circle cx="176" cy="112" r="60" fill="#DDD6FE" opacity="0.55"/>
+  <circle cx="650" cy="134" r="44" fill="#F5D0FE" opacity="0.55"/>
+  <!-- Twin Wing Urban Hotel -->
+  <rect x="206" y="156" width="128" height="222" rx="18" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2"/>
+  <rect x="466" y="156" width="128" height="222" rx="18" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2"/>
+  <rect x="308" y="88" width="184" height="290" rx="22" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <rect x="308" y="88" width="184" height="28" rx="14" fill="url(#kt-grad)"/>
+  <!-- Windows Center -->
+  <g fill="#F3E8FF" stroke="#A78BFA" stroke-width="1.5">
+    <rect x="336" y="138" width="52" height="32" rx="7"/>
+    <rect x="412" y="138" width="52" height="32" rx="7"/>
+    <rect x="336" y="186" width="52" height="32" rx="7"/>
+    <rect x="412" y="186" width="52" height="32" rx="7"/>
+    <rect x="336" y="234" width="52" height="32" rx="7"/>
+    <rect x="412" y="234" width="52" height="32" rx="7"/>
+    <rect x="232" y="188" width="54" height="28" rx="6"/>
+    <rect x="232" y="232" width="54" height="28" rx="6"/>
+    <rect x="232" y="276" width="54" height="28" rx="6"/>
+    <rect x="514" y="188" width="54" height="28" rx="6"/>
+    <rect x="514" y="232" width="54" height="28" rx="6"/>
+    <rect x="514" y="276" width="54" height="28" rx="6"/>
   </g>
-  <rect x="372" y="265" width="56" height="70" rx="4" fill="#1e3a8a" />
-  <path d="M0 365 Q220 340 440 365 T800 355 L800 500 L0 500 Z" fill="#1d4ed8" opacity="0.55" />
-  <text x="400" y="425" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Khách sạn Kim Thái</text>
-  <text x="400" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#dbeafe">Ảnh minh họa tạm — 03 Hoàng Văn Thụ, Đô thị Thái Nguyên</text>
+  <!-- Arched Modern Lobby -->
+  <path d="M362 378 V324 C362 303 379 286 400 286 C421 286 438 303 438 324 V378 Z" fill="url(#kt-grad)"/>
+  <path d="M376 378 V330 C376 316 387 305 400 305 C413 305 424 316 424 330 V378 Z" fill="#FAF8FF"/>
+  <rect x="148" y="378" width="504" height="8" rx="4" fill="#7C3AED" opacity="0.35"/>
 </svg>
-

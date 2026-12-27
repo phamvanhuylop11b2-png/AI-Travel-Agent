@@ -1,21 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ảnh minh họa tạm Khách sạn Habana">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="bg-hb" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#166534" />
-      <stop offset="100%" stop-color="#14532d" />
+    <linearGradient id="hb-bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#FAE8FF"/>
+    </linearGradient>
+    <linearGradient id="hb-tower" x1="270" y1="68" x2="530" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F3E8FF"/>
+    </linearGradient>
+    <linearGradient id="hb-band" x1="270" y1="68" x2="530" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="55%" stop-color="#A21CAF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-hb)" />
-  <path d="M0 330 Q180 265 360 320 T800 305 L800 500 L0 500 Z" fill="#15803d" opacity="0.65" />
-  <rect x="285" y="150" width="230" height="185" rx="12" fill="#f0fdf4" opacity="0.93" />
-  <g fill="#16a34a">
-    <rect x="315" y="180" width="70" height="22" rx="4" />
-    <rect x="415" y="180" width="70" height="22" rx="4" />
-    <rect x="315" y="222" width="70" height="22" rx="4" />
-    <rect x="415" y="222" width="70" height="22" rx="4" />
-  </g>
-  <rect x="368" y="270" width="64" height="65" rx="6" fill="#166534" />
-  <text x="400" y="425" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Khách sạn Habana</text>
-  <text x="400" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#dcfce7">Ảnh minh họa tạm — 318 Quang Trung, Đô thị Thái Nguyên</text>
+  <rect width="800" height="450" fill="url(#hb-bg)"/>
+  <circle cx="620" cy="118" r="76" fill="#F5D0FE" opacity="0.45"/>
+  <circle cx="190" cy="310" r="64" fill="#DDD6FE" opacity="0.4"/>
+  <!-- Contemporary Glass Tower Hotel -->
+  <rect x="275" y="76" width="250" height="302" rx="24" fill="url(#hb-tower)" stroke="#C4B5FD" stroke-width="2.5"/>
+  <rect x="275" y="76" width="250" height="34" rx="16" fill="url(#hb-band)"/>
+  <!-- Terraced Glass Balconies -->
+  <rect x="304" y="132" width="192" height="28" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+  <rect x="304" y="176" width="192" height="28" rx="8" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <rect x="304" y="220" width="192" height="28" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+  <rect x="304" y="264" width="192" height="28" rx="8" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <!-- Side Lounge Wing -->
+  <rect x="172" y="248" width="103" height="130" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+  <rect x="192" y="274" width="64" height="34" rx="8" fill="#F3E8FF"/>
+  <rect x="525" y="226" width="103" height="152" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+  <rect x="545" y="254" width="64" height="36" rx="8" fill="#F3E8FF"/>
+  <!-- Entrance Portal -->
+  <rect x="358" y="312" width="84" height="66" rx="14" fill="#5B21B6"/>
+  <rect x="372" y="324" width="56" height="54" rx="8" fill="#FFFFFF"/>
+  <rect x="128" y="378" width="544" height="8" rx="4" fill="#A78BFA" opacity="0.45"/>
 </svg>
-

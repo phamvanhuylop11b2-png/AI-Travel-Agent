@@ -162,7 +162,7 @@ export async function runAuthBookingAndUiScenarios({
     const mobCtx = await browser.newContext({ viewport: { width, height: 844 } });
     const mobPage = await mobCtx.newPage();
     await mobPage.goto(webUrl, { waitUntil: "networkidle" });
-    await mobPage.getByRole("button", { name: "Mở menu" }).click();
+    await mobPage.getByRole("button", { name: "Mở menu điều hướng" }).click();
     await mobPage.getByTestId("mobile-nav-drawer").waitFor({ state: "visible" });
 
     const metrics = await mobPage.evaluate(() => {

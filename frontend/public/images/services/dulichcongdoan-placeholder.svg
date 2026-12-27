@@ -1,20 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ảnh minh họa tạm Khách sạn Du lịch Công Đoàn Hồ Núi Cốc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="bg-cd" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f766e" />
-      <stop offset="100%" stop-color="#134e4a" />
+    <linearGradient id="cd-sky" x1="0" y1="0" x2="800" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8FF"/>
+      <stop offset="60%" stop-color="#F3E8FF"/>
+      <stop offset="100%" stop-color="#E9D5FF"/>
+    </linearGradient>
+    <linearGradient id="cd-water" x1="0" y1="310" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="cd-roof" x1="210" y1="150" x2="590" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="60%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-cd)" />
-  <circle cx="650" cy="110" r="46" fill="#99f6e4" opacity="0.28" />
-  <path d="M0 320 Q200 260 420 315 T800 300 L800 500 L0 500 Z" fill="#115e59" />
-  <path d="M0 375 Q180 350 380 380 T800 365 L800 500 L0 500 Z" fill="#0d9488" opacity="0.55" />
-  <rect x="270" y="185" width="260" height="145" rx="10" fill="#f0fdfa" opacity="0.92" />
-  <rect x="305" y="215" width="40" height="32" rx="4" fill="#0f766e" />
-  <rect x="380" y="215" width="40" height="32" rx="4" fill="#0f766e" />
-  <rect x="455" y="215" width="40" height="32" rx="4" fill="#0f766e" />
-  <rect x="372" y="270" width="56" height="60" rx="4" fill="#134e4a" />
-  <text x="400" y="425" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Khách sạn Du lịch Công Đoàn Hồ Núi Cốc</text>
-  <text x="400" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ccfbf1">Ảnh minh họa tạm — Khu du lịch Hồ Núi Cốc, xã Đại Phúc, Thái Nguyên</text>
+  <rect width="800" height="450" fill="url(#cd-sky)"/>
+  <circle cx="170" cy="108" r="46" fill="#FDE68A" opacity="0.55"/>
+  <!-- Soft Lake Hills -->
+  <path d="M0 300 Q140 210 310 275 T640 250 T800 285 L800 340 L0 340 Z" fill="#DDD6FE" opacity="0.7"/>
+  <!-- Calm Lakeside Water -->
+  <rect x="0" y="324" width="800" height="126" fill="url(#cd-water)"/>
+  <path d="M120 364 H280 M470 382 H670 M220 404 H420 M520 420 H690" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  <!-- Lakeside Resort Villa -->
+  <rect x="220" y="188" width="360" height="140" rx="18" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+  <path d="M196 196 L400 128 L604 196 Z" fill="url(#cd-roof)"/>
+  <rect x="252" y="218" width="74" height="44" rx="10" fill="#F3E8FF" stroke="#A78BFA" stroke-width="1.5"/>
+  <rect x="474" y="218" width="74" height="44" rx="10" fill="#F3E8FF" stroke="#A78BFA" stroke-width="1.5"/>
+  <rect x="352" y="220" width="96" height="108" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M368 258 H432 M400 220 V328" stroke="#7C3AED" stroke-width="2" opacity="0.65"/>
+  <!-- Lakeside Deck -->
+  <rect x="190" y="322" width="420" height="14" rx="7" fill="#5B21B6" opacity="0.85"/>
+  <circle cx="164" cy="298" r="26" fill="#A78BFA" opacity="0.7"/>
+  <circle cx="636" cy="296" r="28" fill="#A78BFA" opacity="0.7"/>
 </svg>
-

@@ -49,9 +49,9 @@ export function HotelBookingForm({
           </h2>
         </div>
         <p className="text-sm text-muted-foreground">
-          Điền lịch lưu trú và thông tin liên hệ tại{" "}
-          <strong className="text-foreground">{hotelName}</strong>. Tổng tiền và
-          tình trạng phòng trống được tính trực tiếp từ máy chủ.
+          Chọn loại phòng, thời gian lưu trú và nhập thông tin liên hệ để hoàn
+          tất đặt phòng tại{" "}
+          <strong className="text-foreground">{hotelName}</strong>.
         </p>
       </div>
 

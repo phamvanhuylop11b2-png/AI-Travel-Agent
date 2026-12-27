@@ -88,7 +88,7 @@ export function MyBookingsPage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-foreground">
@@ -126,8 +126,8 @@ export function MyBookingsPage() {
             className="form-field"
           >
             <option value="ALL">Tất cả trạng thái</option>
-            <option value="CONFIRMED">Đã xác nhận (CONFIRMED)</option>
-            <option value="CANCELLED">Đã hủy (CANCELLED)</option>
+            <option value="CONFIRMED">Đã xác nhận</option>
+            <option value="CANCELLED">Đã hủy</option>
           </select>
         </div>
 
@@ -145,8 +145,8 @@ export function MyBookingsPage() {
             className="form-field"
           >
             <option value="ALL">Tất cả dịch vụ</option>
-            <option value="HOTEL">Khách sạn (HOTEL)</option>
-            <option value="TOUR">Tour du lịch (TOUR)</option>
+            <option value="HOTEL">Khách sạn</option>
+            <option value="TOUR">Tour du lịch</option>
           </select>
         </div>
       </section>

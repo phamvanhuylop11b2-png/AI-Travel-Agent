@@ -51,7 +51,7 @@ export async function runCancelAndTourSyncScenarios({
   await page.getByTestId("hotel-availability-badge").filter({ hasText: /^Còn \d+ phòng$/ }).waitFor({ state: "visible" });
   await page.getByRole("button", { name: "Xác nhận đặt phòng" }).click();
   await page.waitForURL(/\/bookings\/[0-9a-f-]+$/i);
-  await page.getByText("Trạng thái: Đã xác nhận (CONFIRMED)").waitFor({ state: "visible" });
+  await page.getByText("Trạng thái: Đã xác nhận").waitFor({ state: "visible" });
   const hotelBookingId = page.url().split("/").pop();
 
   const afterBookStay = (
@@ -110,7 +110,7 @@ export async function runCancelAndTourSyncScenarios({
   // Reload trang chi tiết đơn -> hiển thị trạng thái Đã hủy (CANCELLED)
   await page.reload({ waitUntil: "networkidle" });
   await page.getByText("Đơn đặt phòng đã bị hủy").waitFor({ state: "visible" });
-  await page.getByText("Trạng thái: Đã hủy (CANCELLED)").waitFor({ state: "visible" });
+  await page.getByText("Trạng thái: Đã hủy").waitFor({ state: "visible" });
   shots.push(await captureShot(page, "e2e_72_08_hotel_cancelled_page.png"));
 
   // ================= Dropdown số chỗ tour sau recheck() + Hủy đơn tour =================
@@ -203,6 +203,6 @@ export async function runCancelAndTourSyncScenarios({
 
   await page.reload({ waitUntil: "networkidle" });
   await page.getByText("Đơn đặt tour đã bị hủy").waitFor({ state: "visible" });
-  await page.getByText("Trạng thái: Đã hủy (CANCELLED)").waitFor({ state: "visible" });
+  await page.getByText("Trạng thái: Đã hủy").waitFor({ state: "visible" });
   shots.push(await captureShot(page, "e2e_72_10_tour_cancelled_page.png"));
 }

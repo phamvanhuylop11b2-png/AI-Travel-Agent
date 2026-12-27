@@ -9,6 +9,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginAccount } from "@/api/authApi";
 import { getErrorMessage } from "@/api/httpClient";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { PasswordInput } from "@/components/common/PasswordInput";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
@@ -93,9 +94,12 @@ export function LoginPage() {
 
   return (
     <div className="auth-page-shell">
-      <div className="auth-card flex flex-col gap-5">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold text-foreground">Đăng nhập</h1>
+      <div className="auth-card flex flex-col gap-4">
+        <div className="flex flex-col items-center gap-1.5 text-center">
+          <BrandLogo compact />
+          <h1 className="mt-0.5 text-2xl font-semibold text-foreground">
+            Đăng nhập
+          </h1>
           <p className="text-sm text-muted-foreground">
             Đăng nhập để theo dõi đơn đặt dịch vụ và quản lý thông tin tài khoản.
           </p>
@@ -134,7 +138,7 @@ export function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="login-email"
@@ -152,7 +156,7 @@ export function LoginPage() {
               autoComplete="username"
               placeholder="name@example.com"
               className={cn(
-                "form-field",
+                "form-field auth-form-input",
                 fieldErrors.email && "form-field-error"
               )}
             />
@@ -176,6 +180,7 @@ export function LoginPage() {
               disabled={submitting}
               autoComplete="current-password"
               placeholder="Nhập mật khẩu của bạn"
+              className="auth-form-input"
               hasError={Boolean(fieldErrors.password)}
             />
             {fieldErrors.password && (

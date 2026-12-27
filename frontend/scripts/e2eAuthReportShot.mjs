@@ -23,9 +23,9 @@ export async function captureApiAndDbVerificationShot({
     <head><meta charset="utf-8" /></head>
     <body style="margin:0;padding:24px;background:#f8fafc;font-family:'Segoe UI',system-ui,sans-serif;color:#0f172a">
       <div style="max-width:1120px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;box-shadow:0 4px 16px rgba(15,23,42,0.06)">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #5B21B6;padding-bottom:12px;margin-bottom:16px">
           <div>
-            <h1 style="margin:0;font-size:20px;color:#0f766e">Minh chứng kiểm thử PostgreSQL &amp; Backend Auth API</h1>
+            <h1 style="margin:0;font-size:20px;color:#5B21B6">Minh chứng kiểm thử PostgreSQL &amp; Backend Auth API</h1>
             <p style="margin:4px 0 0;font-size:13px;color:#475569">CSDL kiểm thử cô lập: <strong>${summary.testDb}</strong> · Thời điểm: ${summary.timestamp} (đã ẩn hoàn toàn mật khẩu, token &amp; cookie)</p>
           </div>
           <span style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px">PASS 100%</span>

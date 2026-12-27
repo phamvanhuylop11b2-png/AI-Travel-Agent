@@ -1,19 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ảnh minh họa tạm Tour ATK Định Hóa và Hồ Núi Cốc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="bg-atk" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3f6212" />
-      <stop offset="100%" stop-color="#1e293b" />
+    <linearGradient id="atk-sky" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8FF"/>
+      <stop offset="55%" stop-color="#F3E8FF"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="atk-hill1" x1="0" y1="220" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B5FD"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="atk-hill2" x1="0" y1="270" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-atk)" />
-  <polygon points="90,340 260,155 430,340" fill="#4d7c0f" opacity="0.7" />
-  <polygon points="340,340 545,135 740,340" fill="#365314" opacity="0.82" />
-  <polygon points="400,195 305,255 495,255" fill="#fef08a" opacity="0.92" />
-  <rect x="330" y="255" width="140" height="55" fill="#fefce8" opacity="0.92" />
-  <rect x="348" y="310" width="14" height="40" fill="#ca8a04" />
-  <rect x="438" y="310" width="14" height="40" fill="#ca8a04" />
-  <path d="M0 360 Q240 342 460 362 T800 352 L800 500 L0 500 Z" fill="#0f172a" opacity="0.58" />
-  <text x="400" y="422" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Tour Thái Nguyên 1 ngày — ATK Định Hóa &amp; Hồ Núi Cốc</text>
-  <text x="400" y="456" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ecfccb">Ảnh minh họa tạm — Di tích lịch sử ATK Định Hóa &amp; Hồ Núi Cốc</text>
+  <rect width="800" height="450" fill="url(#atk-sky)"/>
+  <circle cx="628" cy="108" r="52" fill="#FDE68A" opacity="0.65"/>
+  <!-- Layered Northern Highland Hills -->
+  <path d="M0 296 Q160 165 340 245 T680 205 L800 250 L800 450 L0 450 Z" fill="#DDD6FE"/>
+  <path d="M0 330 Q210 210 430 290 T800 272 L800 450 L0 450 Z" fill="url(#atk-hill1)" opacity="0.72"/>
+  <path d="M0 374 Q230 302 470 352 T800 330 L800 450 L0 450 Z" fill="url(#atk-hill2)" opacity="0.88"/>
+  <!-- Heritage Stilt Pavilion Silhouette -->
+  <g transform="translate(290, 198)">
+    <path d="M10 64 L110 10 L210 64 Z" fill="#FFFFFF" stroke="#5B21B6" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="44" y="64" width="132" height="58" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+    <rect x="88" y="80" width="44" height="42" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/>
+    <line x1="60" y1="122" x2="60" y2="152" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <line x1="160" y1="122" x2="160" y2="152" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Winding Travel Trail -->
+  <path d="M350 450 C370 404 445 398 465 362" stroke="#FAF8FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10" opacity="0.85"/>
 </svg>
-

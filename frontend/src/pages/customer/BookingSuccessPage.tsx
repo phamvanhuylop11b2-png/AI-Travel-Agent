@@ -4,6 +4,7 @@ import {
   ClipboardList,
   Compass,
   Home,
+  Info,
   Mail,
   Phone,
   ShieldAlert,
@@ -11,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { CopyCodeButton } from "@/components/common/CopyCodeButton";
 import {
   EmptyState,
   ErrorState,
@@ -21,6 +23,10 @@ import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/appConfig";
 import { useAuth } from "@/hooks/useAuth";
 import { useBookingDetail } from "@/hooks/useBookingDetail";
+import {
+  formatBookingSourceLabel,
+  formatBookingStatusLabel,
+} from "@/utils/formatBookingLabels";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { formatDateTimeVn, formatDateVn } from "@/utils/formatDate";
 
@@ -83,6 +89,7 @@ export function BookingSuccessPage() {
   const isTour = booking.service.type === "TOUR";
   const isCancelled = booking.status === "CANCELLED";
   const isConfirmed = booking.status === "CONFIRMED";
+  const isReferencePrice = booking.option.priceStatus === "REFERENCE";
 
   const statusBadgeVariant = isCancelled
     ? "destructive"
@@ -90,11 +97,8 @@ export function BookingSuccessPage() {
       ? "success"
       : "warning";
 
-  const statusLabel = isCancelled
-    ? `Trạng thái: Đã hủy (${booking.status})`
-    : isConfirmed
-      ? `Trạng thái: Đã xác nhận (${booking.status})`
-      : `Trạng thái: ${booking.status}`;
+  const statusLabel = `Trạng thái: ${formatBookingStatusLabel(booking.status)}`;
+  const sourceLabel = formatBookingSourceLabel(booking.source);
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -129,19 +133,22 @@ export function BookingSuccessPage() {
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
           <Badge variant={statusBadgeVariant}>{statusLabel}</Badge>
-          <Badge variant="outline">Nguồn đặt: {booking.source}</Badge>
-          {booking.option.priceStatus === "REFERENCE" && (
+          <Badge variant="outline">{sourceLabel}</Badge>
+          {isReferencePrice && (
             <Badge variant="secondary">Giá tham khảo</Badge>
           )}
         </div>
 
-        <div className="mt-2 w-full rounded-lg border border-border bg-muted px-4 py-3">
-          <div className="text-xs text-muted-foreground">
-            {isTour ? "Mã đơn đặt tour" : "Mã đơn đặt phòng"}
+        <div className="mt-2 flex w-full flex-col items-center justify-between gap-2.5 rounded-xl border border-purple-border bg-purple-bg/70 px-4 py-3 sm:flex-row sm:text-left">
+          <div className="min-w-0">
+            <div className="text-xs text-muted-foreground">
+              {isTour ? "Mã đơn đặt tour" : "Mã đơn đặt phòng"}
+            </div>
+            <div className="mt-0.5 select-all break-all font-mono text-sm font-bold text-primary">
+              {booking.id}
+            </div>
           </div>
-          <div className="mt-0.5 break-all font-mono text-sm font-bold text-primary">
-            {booking.id}
-          </div>
+          <CopyCodeButton code={booking.id} />
         </div>
       </section>
 
@@ -216,7 +223,9 @@ export function BookingSuccessPage() {
             </dd>
           </div>
           <div className="booking-summary-row booking-summary-total">
-            <dt className="font-bold text-foreground">Tổng tiền đã chốt</dt>
+            <dt className="font-bold text-foreground">
+              {isReferencePrice ? "Tổng tiền dự kiến" : "Tổng tiền đã xác nhận"}
+            </dt>
             <dd className="text-lg font-bold text-primary">
               {formatCurrencyVnd(booking.totalAmountVnd)}
             </dd>
@@ -228,6 +237,19 @@ export function BookingSuccessPage() {
             </dd>
           </div>
         </dl>
+
+        {isReferencePrice && !isCancelled && (
+          <div
+            className="status-box-info flex items-start gap-2.5 p-3.5 text-xs leading-relaxed"
+            data-testid="reference-price-notice"
+          >
+            <Info className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              Đơn đặt đã được ghi nhận trên hệ thống. Giá dịch vụ mang tính tham
+              khảo và có thể cần xác nhận với nhà cung cấp.
+            </span>
+          </div>
+        )}
       </section>
 
       <section className="surface-card flex flex-col gap-3 p-5 sm:p-6">

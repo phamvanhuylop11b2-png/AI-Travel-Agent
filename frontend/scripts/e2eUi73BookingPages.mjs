@@ -248,7 +248,7 @@ export async function runBookingSuccessResponsiveScenarios({
     360: "after_22_booking_tour_cancelled_360.png",
     savePage: shotSaver.savePage,
   });
-  record("TC-73-22", "Responsive đơn CANCELLED (Hotel & Tour)", "10/10 lượt 0px tràn ngang, hiển thị rõ nhãn Đã hủy (CANCELLED)");
+  record("TC-73-22", "Responsive đơn CANCELLED (Hotel & Tour)", "10/10 lượt 0px tràn ngang, hiển thị rõ nhãn Đã hủy");
 
   return { hotel, atk, hotelBookingUrl };
 }

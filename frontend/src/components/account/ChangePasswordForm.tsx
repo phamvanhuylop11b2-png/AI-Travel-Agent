@@ -140,7 +140,7 @@ export function ChangePasswordForm() {
               onChange={(e) => setNewPassword(e.target.value)}
               disabled={submitting}
               autoComplete="new-password"
-              placeholder={`Tối thiểu ${PASSWORD_MIN_LENGTH} ký tự`}
+              placeholder="Nhập mật khẩu mới"
               hasError={Boolean(fieldErrors.newPassword)}
             />
             {fieldErrors.newPassword && (
@@ -173,7 +173,7 @@ export function ChangePasswordForm() {
           </div>
         </div>
 
-        <div className="flex justify-end pt-1">
+        <div className="flex justify-start pt-1 xl:justify-end">
           <Button
             type="submit"
             disabled={submitting}

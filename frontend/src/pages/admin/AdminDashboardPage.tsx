@@ -21,7 +21,7 @@ export function AdminDashboardPage() {
               <ShieldCheck className="h-5 w-5 text-primary" />
               <span>Quản trị Dịch vụ & Tồn chỗ (UI-07)</span>
             </CardTitle>
-            <Badge variant="default">Quản trị (ADMIN)</Badge>
+            <Badge variant="secondary">Quản trị (ADMIN)</Badge>
           </div>
           <CardDescription>
             Khu vực quản lý danh mục tour/khách sạn, phương án đặt và điều chỉnh

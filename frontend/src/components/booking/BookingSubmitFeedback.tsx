@@ -73,7 +73,7 @@ export function BookingSubmitFeedback({
         <Button
           type="submit"
           size="lg"
-          className="w-full sm:w-auto"
+          className="h-12 w-full px-7 text-[15px] sm:w-auto sm:min-w-[220px]"
           disabled={submitDisabled}
         >
           {submitting ? (

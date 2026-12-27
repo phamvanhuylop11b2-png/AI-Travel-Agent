@@ -9,9 +9,16 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { BookingDetail } from "@/api/bookingApi";
+import { CopyCodeButton } from "@/components/common/CopyCodeButton";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FALLBACK_IMAGE_URL } from "@/constants/appConfig";
+import { cn } from "@/utils/classNames";
+import {
+  formatBookingSourceLabel,
+  formatBookingStatusLabel,
+  formatBookingTypeLabel,
+} from "@/utils/formatBookingLabels";
 import { formatCurrencyVnd } from "@/utils/formatCurrency";
 import { formatDateTimeVn, formatDateVn } from "@/utils/formatDate";
 
@@ -26,10 +33,14 @@ export function MyBookingCard({ booking }: MyBookingCardProps) {
 
   const isTour = booking.service.type === "TOUR";
   const isCancelled = booking.status === "CANCELLED";
+  const isReferencePrice = booking.option.priceStatus === "REFERENCE";
 
   return (
     <article
-      className="booking-history-card"
+      className={cn(
+        "booking-history-card",
+        isCancelled && "booking-history-card-cancelled"
+      )}
       data-testid="my-booking-card"
       data-booking-id={booking.id}
     >
@@ -38,6 +49,7 @@ export function MyBookingCard({ booking }: MyBookingCardProps) {
           src={imgSrc}
           alt={booking.service.name}
           loading="lazy"
+          className={cn(isCancelled && "opacity-75 grayscale-[25%]")}
           onError={() => {
             if (imgSrc !== FALLBACK_IMAGE_URL) {
               setImgSrc(FALLBACK_IMAGE_URL);
@@ -47,30 +59,34 @@ export function MyBookingCard({ booking }: MyBookingCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:p-5">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge variant={isTour ? "info" : "secondary"}>
                 {isTour ? (
-                  <>
-                    <Compass className="h-3.5 w-3.5" />
-                    <span>Tour (TOUR)</span>
-                  </>
+                  <Compass className="h-3.5 w-3.5" />
                 ) : (
-                  <>
-                    <Building2 className="h-3.5 w-3.5" />
-                    <span>Khách sạn (HOTEL)</span>
-                  </>
+                  <Building2 className="h-3.5 w-3.5" />
                 )}
+                <span>{formatBookingTypeLabel(booking.service.type)}</span>
               </Badge>
               <Badge variant={isCancelled ? "destructive" : "success"}>
-                {isCancelled ? "Đã hủy (CANCELLED)" : "Đã xác nhận (CONFIRMED)"}
+                {formatBookingStatusLabel(booking.status)}
               </Badge>
-              <Badge variant="outline">Nguồn: {booking.source}</Badge>
+              <Badge variant="outline">
+                {formatBookingSourceLabel(booking.source)}
+              </Badge>
             </div>
-            <span className="font-mono text-xs text-muted-foreground break-all">
-              Mã đơn: {booking.id}
-            </span>
+          </div>
+
+          <div className="flex flex-col items-start gap-2 rounded-xl border border-purple-border bg-purple-bg/60 px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start">
+            <div className="min-w-0 text-xs">
+              <span className="text-muted-foreground">Mã đơn: </span>
+              <span className="select-all break-all font-mono text-[13px] font-medium text-foreground">
+                {booking.id}
+              </span>
+            </div>
+            <CopyCodeButton code={booking.id} compact />
           </div>
 
           <div>
@@ -108,15 +124,28 @@ export function MyBookingCard({ booking }: MyBookingCardProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+        <div className="flex flex-col items-start gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-start sm:gap-6 xl:justify-between">
           <div>
-            <div className="text-xs text-muted-foreground">Tổng tiền</div>
-            <div className="text-lg font-bold text-primary">
+            <div className="text-xs text-muted-foreground">
+              {isReferencePrice ? "Tổng tiền dự kiến" : "Tổng tiền"}
+            </div>
+            <div
+              className={cn(
+                "text-lg font-bold",
+                isCancelled
+                  ? "text-muted-foreground line-through"
+                  : "text-primary"
+              )}
+            >
               {formatCurrencyVnd(booking.totalAmountVnd)}
             </div>
           </div>
 
-          <Button asChild variant="outline" size="default">
+          <Button
+            asChild
+            variant={isCancelled ? "secondary" : "default"}
+            size="default"
+          >
             <Link to={`/bookings/${booking.id}`}>
               <span>Xem chi tiết</span>
               <ArrowRight className="h-4 w-4" />

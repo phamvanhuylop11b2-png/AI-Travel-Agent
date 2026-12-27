@@ -3,81 +3,160 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--background);
   }
 
-  .app-header {
+  /* Navbar nổi với viền Gradient tím-hồng-cam 1px, sticky khi cuộn */
+  .app-header-wrap {
     position: sticky;
     top: 0;
-    z-index: 30;
-    background-color: var(--overlay-surface-strong);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    z-index: 40;
+    padding: 0.75rem 0.75rem 0.25rem;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .app-header-wrap {
+      padding: 0.875rem 0.75rem 0.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-header-wrap {
+      padding: 1rem 1.25rem 0.25rem;
+    }
+  }
+
+  .app-header-pill {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    border-radius: var(--radius-navbar);
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      var(--gradient-border) border-box;
+    box-shadow: var(--shadow-navbar);
+  }
+
+  @media (min-width: 1280px) {
+    .app-header-pill {
+      width: min(88%, 1480px);
+    }
+  }
+
+  .app-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 3.875rem;
+    padding: 0 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .app-header-inner {
+      min-height: 4.25rem;
+      padding: 0 0.875rem;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-header-inner {
+      min-height: 4.5rem;
+      padding: 0 1.5rem;
+      gap: 0.75rem;
+    }
   }
 
   .app-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 1rem;
   }
 
+  @media (min-width: 768px) {
+    .app-container {
+      padding: 0 1.5rem;
+    }
+  }
+
   .app-main {
     flex: 1;
-    padding: 1.5rem 0 5.5rem;
+    padding: 1.25rem 0 6.5rem;
+    animation: pageFadeIn 220ms ease-out;
   }
 
   @media (min-width: 640px) {
     .app-main {
-      padding: 1.5rem 0 4rem;
+      padding: 1.75rem 0 5.5rem;
     }
   }
 
   .app-footer {
-    border-top: 1px solid var(--border);
-    background-color: var(--card);
-    padding: 2rem 0 4.75rem;
-  }
-
-  .hero-banner {
     position: relative;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-    min-height: 360px;
-    display: flex;
-    align-items: flex-end;
-    background-color: var(--primary-strong);
+    background-color: var(--background-secondary);
+    padding: 2rem 0 calc(2.75rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .hero-banner-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-banner-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      var(--overlay-dark-strong) 10%,
-      var(--overlay-dark-mid) 55%,
-      var(--overlay-dark-light) 100%
-    );
-  }
-
-  .hero-banner-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    padding: 1.5rem;
+  .footer-nav-safe {
+    padding-right: calc(4.75rem + env(safe-area-inset-right, 0px));
   }
 
   @media (min-width: 640px) {
-    .hero-banner-content {
-      padding: var(--space-section);
+    .footer-nav-safe {
+      padding-right: calc(6rem + env(safe-area-inset-right, 0px));
     }
+  }
+
+  @media (min-width: 1440px) {
+    .footer-nav-safe {
+      padding-right: 0;
+    }
+  }
+
+  /* Nút mở Trợ lý AI gọn trên Header khi viewport quá thấp (Zoom 200% <= 520px height) */
+  .header-ai-compact-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 0.625rem;
+    border: 1px solid var(--purple-border);
+    background-image: var(--gradient-primary);
+    color: var(--primary-foreground);
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-height: 520px) {
+    .header-ai-compact-btn {
+      display: inline-flex;
+    }
+  }
+
+  .app-footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--gradient-border);
+    opacity: 0.55;
+  }
+
+  .section-heading {
+    font-size: var(--text-section);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--foreground);
   }
 
   .service-grid {
@@ -105,8 +184,21 @@
   }
 
   .mobile-nav-drawer {
-    border-top: 1px solid var(--border);
-    background-color: var(--card);
+    border-top: 1px solid var(--purple-border);
+    background-color: var(--surface);
+    border-bottom-left-radius: var(--radius-navbar);
+    border-bottom-right-radius: var(--radius-navbar);
     padding: 0.75rem 1rem 1rem;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
